@@ -55,6 +55,16 @@
     font-display: swap;
 }
 
+/* the menu tree's lines (─ │ ├ └ and the space): space mono has none, so they came from whatever mono the
+   system had, in its own widths. these few from dejavu sans mono, made exactly as wide as a space mono letter,
+   so each column of the tree can light up on its own (licence in assets/fonts) */
+@font-face {
+    font-family: "docs tree";
+    src: url("../assets/fonts/docs-tree.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: block;
+}
+
 /* the names the rules below use, the same as on the other sites, and the fonts handed to the theme */
 :root {
     /* the layers, the same on every site: bootstrap's z-index scale (the usual one), with the full-screen
@@ -413,66 +423,9 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     color: var(--md-default-fg-color--light);
 }
 
-/* NAV ON PHONES AND TABLETS: in the menu drawer, numbered rows split by thin lines, like the portfolio's
-   project list (a sliding drawer suits rows better than a tree) */
-@media screen and (max-width: 76.234375em) {
-
-    /* the numbers count every page from the top of the menu */
-    .md-nav--primary {
-        counter-reset: page -1;
-    }
-
-    /* a row: square, a line above it, the number in front */
-    .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link {
-        counter-increment: page;
-        margin: 0;
-        padding: 0.5em 0.7em;
-        border-top: var(--line);
-        border-radius: 0;
-        font-weight: 600;
-
-        /* the number: small mono, softer */
-        &::before {
-            content: counter(page, decimal-leading-zero);
-            margin-right: 0.8em;
-            font: 400 0.75em var(--font-mono);
-            color: var(--md-default-fg-color--light);
-        }
-    }
-
-    /* the page you're on: a filled row, the colours flipped (the theme rule is (0,3,0)) */
-    body .md-nav--primary .md-nav__item .md-nav__link--active {
-        background-color: var(--foreground);
-        color: var(--background);
-    }
-
-    /* its number flips too (beats the number's own rule above) */
-    body .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link--active::before {
-        color: inherit;
-    }
-
-    /* the section names: small mono capitals with a star, like the labels on the other sites */
-    .md-nav--primary .md-nav__item--section > .md-nav__link {
-        margin-top: 1.1em;
-        font: 700 0.55rem / 1.6 var(--font-mono);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--md-default-fg-color--light);
-
-        /* the star in front */
-        &::before {
-            content: "✳\fe0e\00a0";
-        }
-    }
-
-    /* the last row of the menu closes with a line, like the first one opens with one */
-    .md-nav--primary > .md-nav__list {
-        border-bottom: var(--line);
-    }
-}
-
-/* NAV ON DESKTOP: the menu as the docs folder, drawn like `tree` (the names are the files', zensical.toml) */
-@media screen and (min-width: 76.25em) {
+/* NAV: the menu as the docs folder, drawn like `tree` (the names are the files', zensical.toml), in the
+   sidebar and in the drawer on phones and tablets alike */
+@media screen {
 
     /* the whole menu in space mono, small enough that the longest name fits the sidebar */
     .md-nav--primary,
@@ -511,13 +464,63 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         line-height: 2;
         white-space: nowrap;
 
-        /* the branch in front: ├── for a row with more under it */
+        /* each column of the branch has its own colour, so the path to what you point at can light up:
+           --branch-stem is the line down on the left (│ ├ └), --branch-arm the ── after it, --branch-file-stem
+           and --branch-file-arm the same for a file inside a folder. all dim until something lights them */
+        --branch-stem: var(--md-default-fg-color--light);
+        --branch-arm: var(--md-default-fg-color--light);
+        --branch-file-stem: var(--md-default-fg-color--light);
+        --branch-file-arm: var(--md-default-fg-color--light);
+
+        /* the branch in front: ├── for a row with more under it, painted column by column (one cell is 1ch) */
         &::before {
             content: "├── ";
             flex: none;
             white-space: pre;
-            color: var(--md-default-fg-color--light);
+            font-family: "docs tree", var(--font-mono);
+            font-weight: 400;
+            background: linear-gradient(to right, var(--branch-stem) 0 1ch, var(--branch-arm) 1ch 4ch, var(--branch-file-stem) 4ch 5ch, var(--branch-file-arm) 5ch);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
+    }
+
+    /* THE LIT PATH: pointing at a page (or folder) lights the lines from ~/docs down to it */
+    /* the folder name on top, where every path starts */
+    .md-nav--primary > .md-nav__list:has(.md-nav__link:is(:hover, :focus-visible))::before {
+        color: var(--foreground);
+    }
+
+    /* while a path is lit, the other lines fade further back, so the path stands out */
+    .md-nav--primary:has(.md-nav__link:is(:hover, :focus-visible)) .md-nav__link {
+        --branch-stem: var(--md-default-fg-color--lighter);
+        --branch-arm: var(--md-default-fg-color--lighter);
+        --branch-file-stem: var(--md-default-fg-color--lighter);
+        --branch-file-arm: var(--md-default-fg-color--lighter);
+    }
+
+    /* a top-level row you point at, or the folder holding what you point at: its whole ├── */
+    .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:is(:hover, :focus-visible),
+    .md-nav--primary > .md-nav__list > .md-nav__item:has(> .md-nav > .md-nav__list > .md-nav__item > .md-nav__link:is(:hover, :focus-visible)) > .md-nav__link {
+        --branch-stem: var(--foreground);
+        --branch-arm: var(--foreground);
+    }
+
+    /* the rows above it at the top level, files in their folders too: only the line passing down on the left */
+    .md-nav--primary > .md-nav__list > .md-nav__item:has(~ .md-nav__item .md-nav__link:is(:hover, :focus-visible)) .md-nav__link {
+        --branch-stem: var(--foreground);
+    }
+
+    /* a file you point at inside a folder: its own ├── (not the folder line on its left, that runs on past it) */
+    .md-nav--primary .md-nav__item--section .md-nav__item > .md-nav__link:is(:hover, :focus-visible) {
+        --branch-file-stem: var(--foreground);
+        --branch-file-arm: var(--foreground);
+    }
+
+    /* the files above it in the same folder: the folder's line passing down to it */
+    .md-nav--primary .md-nav__item--section .md-nav__item:has(~ .md-nav__item > .md-nav__link:is(:hover, :focus-visible)) > .md-nav__link {
+        --branch-file-stem: var(--foreground);
     }
 
     /* the last row of the folder: └── */
@@ -582,19 +585,9 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     flex: 0 1 auto;
 }
 
-/* the drawer's arrows stay at the end of their rows, now that the names no longer push them there */
-.md-nav--primary .md-nav__link .md-nav__icon {
-    margin-left: auto;
-}
-
 /* pointing at a page in the menu: its branch (or number) lights up and a caret blinks after its name, like
    the prompt waiting on that file; nothing moves */
 .md-nav--primary .md-nav__item:not(.md-nav__item--section, .md-nav--secondary *) > .md-nav__link:is(:hover, :focus-visible) {
-
-    /* the branch in front (the number in the drawer): as bright as the name */
-    &::before {
-        color: inherit;
-    }
 
     /* the caret after the name: a block the height of the letters, blinking like the preloader's */
     &::after {
@@ -603,7 +596,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         align-self: center;
         width: 0.5em;
         height: 1em;
-        /* right after the name, also in the drawer's rows, which spread their parts out (the auto margin takes the room) */
+        /* right after the name (the auto margin takes any room the row has left over) */
         margin: 0 auto 0 0.35em;
         background-color: currentColor;
         animation: caret-blink 1s steps(1) infinite;
@@ -617,13 +610,71 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     color: var(--foreground);
 }
 
-/* its folder lights up with it, so the whole path from ~/docs down to the file shows */
-.md-nav--primary .md-nav__item--section:has(> .md-nav > .md-nav__list > .md-nav__item > .md-nav__link:is(:hover, :focus-visible)) > .md-nav__link {
-    color: var(--foreground);
+/* THE MENUS ON PHONES AND TABLETS: the drawer and the page's headings as square boxes with the site's line,
+   like every other box here, and the tree a size fingers can hit */
+@media screen and (max-width: 76.234375em) {
 
-    /* the folder's own branch */
-    &::before {
+    /* the drawer: square, with the site's line, on the page colour */
+    body .md-sidebar--primary {
+        border: var(--line);
+        border-radius: 0;
+        background-color: var(--background);
+    }
+
+    /* open, it lifts onto the hard grey shadow of the blog's raised cards instead of the theme's soft one
+       (the theme's rule is (0,4,0), this one comes later) */
+    [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+        box-shadow: 0.15rem 0.15rem 0 var(--line-color);
+    }
+
+    /* the tree the sidebar's size (the longest name just fits the drawer), its rows taller so each name is
+       easy to tap */
+    .md-nav--primary .md-nav__link {
+        line-height: 2.6;
+    }
+
+    /* room around the tree inside the box */
+    .md-nav--primary > .md-nav__list {
+        padding: 0.6rem;
+    }
+
+    /* the folders stay open, like in the sidebar: a tree shows everything (the theme folds them shut) */
+    .md-nav--primary .md-nav__item--section > .md-nav__toggle ~ .md-nav {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    /* no indent of the theme's for a folder's files: the tree's own lines indent them already */
+    body .md-nav--primary .md-nav .md-nav__list {
+        margin: 0;
+    }
+
+    /* so a folder's name is only a name, tapping it does nothing */
+    .md-nav--primary .md-nav__item--section > .md-nav__link {
+        pointer-events: none;
+    }
+
+    /* the page's headings, from the round button: the same square box */
+    body .md-sidebar--secondary .md-sidebar__inner {
+        border: var(--line);
+        border-radius: 0;
+        box-shadow: 0.15rem 0.15rem 0 var(--line-color);
+        background-color: var(--background);
+    }
+
+    /* the button itself: a ring in the text colour on the page, like the theme button (beats the theme's (0,2,0)) */
+    body .md-sidebar--secondary .md-sidebar-button {
+        border: var(--line-width) solid var(--foreground);
+        box-shadow: none;
+        background-color: var(--background);
         color: var(--foreground);
+    }
+
+    /* pointed at, or with the headings open: filled in, the colours flipped, like the footer's chips */
+    body .md-sidebar--secondary .md-sidebar-button:is(:hover, :focus) {
+        background-color: var(--foreground);
+        color: var(--background);
     }
 }
 
