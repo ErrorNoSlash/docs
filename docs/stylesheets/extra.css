@@ -1,7 +1,10 @@
-/* the look of hello.errornoslash.be, contact.errornoslash.be and the blog on top of the zensical theme:
-   the same colours, the same two fonts, square boxes with thin lines and only a few round things (the nav
-   pills and the search). only the design changes here, the layout and everything the theme does stay the
-   same. keep this file last in extra_css, a few rules only win by coming later than the theme's */
+/* the look of hello.errornoslash.be, contact.errornoslash.be and the blog on top of zensical's own layout:
+   the same colours and fonts, square boxes with thin lines, numbered rows like the portfolio, and the
+   footer bar, preloader, cursor, theme circle and rotate notice of the other sites. the layout and
+   everything zensical does stay the same. keep this file last in extra_css, a few rules only win by coming
+   later than the theme's.
+   zensical's rem is 20px (more on big screens); the parts copied from the other sites (made for a 16px rem)
+   set font-size: 16px on their own box and use em, so they come out exactly as big as there */
 
 /* FONTS (served from this site, the same files as the other sites, licences in assets/fonts) */
 /* outfit, for the text */
@@ -12,7 +15,7 @@
     font-display: swap;
 }
 
-/* outfit semibold, for bold text and the nav */
+/* outfit semibold, for bold text and the menus */
 @font-face {
     font-family: "Outfit";
     src: url("../assets/fonts/outfit-600.woff2") format("woff2");
@@ -36,7 +39,7 @@
     font-display: swap;
 }
 
-/* space mono, for code and keys */
+/* space mono, for code, numbers and labels */
 @font-face {
     font-family: "Space Mono";
     src: url("../assets/fonts/space-mono-400.woff2") format("woff2");
@@ -57,7 +60,10 @@
     --md-text-font: "Outfit";
     --md-code-font: "Space Mono";
     --font-display: "Outfit", "Arial Black", Arial, sans-serif;
+    --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
     --line-width: 0.0625rem;
+    /* the round ends of the few pills */
+    --pill-radius: 3.125rem;
     /* motion: quick at the start, a soft landing */
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -72,7 +78,7 @@ body[data-md-color-scheme="slate"][data-md-color-primary="black"] {
     --card-background: #2a2a2a;
     --line-color: #8a8a8a;
 
-    /* the text, and its softer shades (labels, the nav, borders) */
+    /* the text, and its softer shades (labels, the menus, borders) */
     --md-default-fg-color: var(--foreground);
     --md-default-fg-color--light: #ecececa6;
     --md-default-fg-color--lighter: #ececec59;
@@ -83,8 +89,6 @@ body[data-md-color-scheme="slate"][data-md-color-primary="black"] {
     --md-default-bg-color--light: #040507b3;
     --md-default-bg-color--lighter: #0405074d;
     --md-default-bg-color--lightest: #0405071f;
-    --md-footer-bg-color: var(--background);
-    --md-footer-bg-color--dark: var(--background);
 
     /* the search panel lives in a shadow root and only reads these (rgb triples, not hex) */
     --color-foreground: 236 236 236;
@@ -112,8 +116,6 @@ body[data-md-color-scheme="default"][data-md-color-primary="black"] {
     --md-default-bg-color--light: #e4e4e4b3;
     --md-default-bg-color--lighter: #e4e4e44d;
     --md-default-bg-color--lightest: #e4e4e41f;
-    --md-footer-bg-color: var(--background);
-    --md-footer-bg-color--dark: var(--background);
 
     /* the search panel, light like the page */
     --color-foreground: 26 26 26;
@@ -137,6 +139,12 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     /* the header text and icons */
     --md-primary-fg-color: var(--background);
     --md-primary-bg-color: var(--foreground);
+    /* the footer: the page colours, its text the text colour */
+    --md-footer-bg-color: var(--background);
+    --md-footer-bg-color--dark: var(--background);
+    --md-footer-fg-color: var(--foreground);
+    --md-footer-fg-color--light: var(--md-default-fg-color--light);
+    --md-footer-fg-color--lighter: var(--md-default-fg-color--lighter);
     /* ==marked== text */
     --md-typeset-mark-color: var(--card-background);
     /* code: the surface colour, like the inline chips on the blog */
@@ -168,12 +176,78 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     color: var(--background);
 }
 
-/* HEADER */
-/* the header: a thin line under it instead of a shadow */
+/* THEME SWITCH (javascripts/theme.js, the blog's): for the length of a switch nothing fades and nothing
+   moves, so the page is restyled once and the picture in the circle stays still while it grows */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+    animation-play-state: paused !important;
+}
+
+/* the old colours stay as they are under the circle */
+::view-transition-old(root) {
+    animation: none;
+}
+
+/* the new colours grow out of the theme button as a circle (theme.js sets where, how big and how long) */
+::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: theme-reveal var(--reveal-time, 0.6s) var(--ease-out) both;
+}
+
+/* from nothing at the button to the far corner of the screen */
+@keyframes theme-reveal {
+    from {
+        clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+    }
+
+    to {
+        clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+    }
+}
+
+/* after a switch, the icon that comes in rises into the button turning, like the portfolio's sun and moon
+   (it waits while the circle grows, theme-switching pauses it) */
+.theme-turned [data-md-component="palette"] label:not([hidden]) svg {
+    animation: theme-icon-in 0.45s var(--ease-out) both;
+}
+
+/* from under the button's edge, turned, to its place */
+@keyframes theme-icon-in {
+    from {
+        opacity: 0;
+        transform: translateY(110%) rotate(-60deg);
+    }
+}
+
+/* HEADER: zensical's header, cut into cells by thin lines like the nav bars of the other sites */
+/* a thin line under it instead of a shadow, and the bar as tall as its cells */
 .md-header,
 .md-header--shadow {
     border-bottom: var(--line);
     box-shadow: none;
+}
+
+/* the cells reach from top to bottom, so their lines do too */
+.md-header__inner {
+    align-items: stretch;
+    padding-block: 0;
+}
+
+/* the logo: a cell of its own with a line on its right */
+.md-header__button.md-logo {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 0.8rem 0 0.4rem;
+    border-right: var(--line);
+}
+
+/* the menu button on smaller screens, the title, the theme button and the search: centred in their cell */
+.md-header__inner > :is(.md-header__button.md-icon, .md-header__title, .md-header__option, .md-search) {
+    align-self: center;
 }
 
 /* the site name: outfit, heavy, in capitals like the titles on the other sites */
@@ -184,9 +258,44 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     text-transform: uppercase;
 }
 
-/* the logo is a white drawing: black on the light page */
-body[data-md-color-scheme="default"] .md-logo img {
-    filter: brightness(0);
+/* the page's name, which takes the site name's place once you scroll: a prompt, like the other sites' nav */
+.md-header__topic[data-md-component="header-topic"] {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: lowercase;
+
+    /* the command before it, inside the name's box so a narrow screen cuts it off with "…" too */
+    & .md-ellipsis::before {
+        content: "dias@docs:~$ less";
+    }
+}
+
+/* the theme button: a round button with the text colour's line, one of the few round things */
+[data-md-component="palette"] label.md-icon:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin: 0 0.4rem;
+    padding: 0;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* its icon a little smaller, so it sits inside the ring */
+[data-md-component="palette"] label.md-icon svg {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+/* the search: a square cell with the site's line on the surface colour, like the search on the canvas */
+.md-search__button {
+    border: var(--line);
+    border-radius: 0;
+    background-color: var(--surface);
+    font-family: var(--font-mono);
 }
 
 /* HEADINGS */
@@ -202,7 +311,26 @@ body[data-md-color-scheme="default"] .md-logo img {
 .md-typeset h1 {
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
+}
+
+/* the sections of a page are numbered, the same numbers as in "on this page" */
+.md-content__inner {
+    counter-reset: section;
+}
+
+/* one more section */
+.md-content__inner > h2 {
+    counter-increment: section;
+
+    /* its number: small mono in front, like the numbered rows of the portfolio */
+    &::before {
+        content: counter(section, decimal-leading-zero);
+        margin-right: 0.6em;
+        font: 400 0.45em var(--font-mono);
+        vertical-align: 0.35em;
+        color: var(--md-default-fg-color--light);
+    }
 }
 
 /* bold text: semibold outfit, so it stands out without shouting */
@@ -219,38 +347,155 @@ body[data-md-color-scheme="default"] .md-logo img {
     text-underline-offset: 0.2em;
 }
 
-/* pointing at a link: the line gets thicker */
+/* pointing at a link: the line gets a little thicker, nothing else */
 .md-typeset a:is(:hover, :focus-visible) {
     text-decoration-thickness: 0.12em;
 }
 
-/* the ¶ next to a heading, the grid card arrows and the copy buttons: no line */
+/* the ¶ next to a heading, the copy buttons and the welcome cards: no line */
 .md-typeset :is(.headerlink, .md-clipboard),
 .md-typeset .grid.cards a {
     text-decoration: none;
 }
 
-/* NAV */
-/* the page you're on in the left nav: a filled pill, the colours flipped (the theme rule is (0,3,0)) */
+/* BREADCRUMBS: a path, like a terminal prompt (~/welcome/systems/) */
+.md-path {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: lowercase;
+}
+
+/* the folders on one line, each with its slash */
+.md-path__list,
+.md-path__item {
+    display: flex;
+    align-items: baseline;
+}
+
+/* the home folder in front of the path */
+.md-path__list::before {
+    content: "~/";
+    margin-right: 0.1em;
+    color: var(--md-default-fg-color--light);
+}
+
+/* a slash after every folder instead of the theme's arrow between them */
+.md-path__item:not(:first-child)::before {
+    content: none;
+}
+
+/* the slash */
+.md-path__item::after {
+    content: "/";
+    margin-inline: 0.15em;
+    color: var(--md-default-fg-color--light);
+}
+
+/* NAV: the menu on the left as numbered rows split by thin lines, like the portfolio's project list */
+/* the numbers count every page from the top of the menu */
+.md-nav--primary {
+    counter-reset: page -1;
+}
+
+/* a row: square, a line above it, the number in front */
+.md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link {
+    counter-increment: page;
+    margin: 0;
+    padding: 0.5em 0.7em;
+    border-top: var(--line);
+    border-radius: 0;
+    font-weight: 600;
+
+    /* the number: small mono, softer */
+    &::before {
+        content: counter(page, decimal-leading-zero);
+        margin-right: 0.8em;
+        font: 400 0.75em var(--font-mono);
+        color: var(--md-default-fg-color--light);
+    }
+}
+
+/* pointing at a row: only the line under its name, nothing moves */
+.md-nav--primary .md-nav__link:is(:hover, :focus-visible) .md-ellipsis {
+    text-decoration: underline;
+    text-decoration-thickness: var(--line-width);
+    text-underline-offset: 0.2em;
+}
+
+/* the page you're on: a filled row, the colours flipped (the theme rule is (0,3,0)) */
 body .md-nav--primary .md-nav__item .md-nav__link--active {
     background-color: var(--foreground);
     color: var(--background);
 }
 
-/* the section names in the left nav: small capitals in outfit, like the labels on the other sites */
+/* its number flips too (beats the number's own rule above) */
+body .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link--active::before {
+    color: inherit;
+}
+
+/* the section names: small mono capitals with a star, like the labels on the other sites */
 .md-nav--primary .md-nav__item--section > .md-nav__link {
-    font: 800 0.6rem / 1.6 var(--font-display);
+    margin-top: 1.1em;
+    font: 700 0.55rem / 1.6 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--md-default-fg-color--light);
+
+    /* the star in front */
+    &::before {
+        content: "✳\00a0";
+    }
 }
 
-/* the heading you're reading in the table of contents: the text colour with a line under it */
+/* the last row of the menu closes with a line, like the first one opens with one */
+.md-nav--primary > .md-nav__list {
+    border-bottom: var(--line);
+}
+
+/* ON THIS PAGE: numbered rows too, the sub-sections numbered under their section (03.01) */
+/* every list starts counting again, so a sub-list counts its own rows under its section's number */
+.md-nav--secondary .md-nav__list {
+    counter-reset: toc;
+}
+
+/* a row: the number in front, a line above it */
+.md-nav--secondary .md-nav__item > .md-nav__link {
+    counter-increment: toc;
+    display: flex;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0.4em 0;
+    border-top: var(--line);
+    border-radius: 0;
+
+    /* the number: small mono, softer */
+    &::before {
+        content: counters(toc, ".", decimal-leading-zero);
+        flex: none;
+        font: 400 0.75em / 1.9 var(--font-mono);
+        color: var(--md-default-fg-color--light);
+    }
+}
+
+/* the heading you're reading: bold, with the line under it */
 body .md-nav--secondary .md-nav__item .md-nav__link--active {
     color: var(--foreground);
+    font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: var(--line-width);
     text-underline-offset: 0.2em;
+}
+
+/* "on this page": small mono capitals with a star, like the section names on the left */
+.md-nav--secondary > .md-nav__title {
+    font: 700 0.55rem / 1.6 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    /* the star in front */
+    &::before {
+        content: "✳\00a0";
+    }
 }
 
 /* BOXES */
@@ -311,28 +556,6 @@ body .md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::be
     background-color: var(--foreground);
 }
 
-/* the grid cards on the welcome page: square cells with the site's line that lift with a hard shadow,
-   like the cards on the portfolio */
-body .md-typeset .grid.cards > ul > li {
-    border: var(--line);
-    background-color: var(--surface);
-    box-shadow: none;
-    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
-}
-
-/* pointing at a card (mouse only): it lifts up and left, a hard shadow in the text colour underneath */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    body .md-typeset .grid.cards > ul > li:hover {
-        transform: translate(-0.25rem, -0.25rem);
-        box-shadow: 0.25rem 0.25rem 0 var(--foreground);
-    }
-}
-
-/* the thin rule inside a card: the site's line */
-.md-typeset .grid.cards > ul > li > hr {
-    border-bottom-color: var(--line-color);
-}
-
 /* keys (++ctrl+k++): a small square key in space mono with the site's line */
 .md-typeset kbd {
     border: var(--line);
@@ -340,12 +563,522 @@ body .md-typeset .grid.cards > ul > li {
     font-size: 0.75em;
 }
 
-/* MOBILE DRAWER */
-/* the drawer that holds the nav on phones: the page colour with the site's line on its edge */
+/* WELCOME CARDS: square cells with the site's line, the whole card is the link */
+/* a card: the surface colour inside the line, the place its link stretches over */
+body .md-typeset .grid.cards > ul > li {
+    position: relative;
+    border: var(--line);
+    background-color: var(--surface);
+    box-shadow: none;
+    transition: border-color 0.15s;
+}
+
+/* the card's "read the docs" link covers the whole card, so a click anywhere opens the project */
+.md-typeset .grid.cards > ul > li > p:last-child > a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* pointing at a card or tabbing to it: its line takes the text colour, nothing moves */
+body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
+    border-color: var(--foreground);
+}
+
+/* the thin rule inside a card: the site's line */
+.md-typeset .grid.cards > ul > li > hr {
+    border-bottom-color: var(--line-color);
+}
+
+/* PREVIOUS / NEXT: the blog's "more posts" cards, square cells with the direction small on top */
+/* the two cards side by side, a gap between them */
+.md-footer__inner {
+    gap: 1rem;
+    padding: 1rem 0.8rem;
+}
+
+/* one card: the surface colour inside the site's line */
+.md-footer__link {
+    flex: 1 1 0;
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: var(--line);
+    background-color: var(--surface);
+    transition: border-color 0.15s;
+
+    /* pointing at a card or tabbing to it: its line takes the text colour, nothing moves */
+    &:is(:hover, :focus-visible) {
+        border-color: var(--foreground);
+        opacity: 1;
+    }
+}
+
+/* the arrow buttons go, the direction says it */
+.md-footer__button {
+    display: none;
+}
+
+/* the direction and the name, one under the other, over the whole card */
+.md-footer__title {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+}
+
+/* "previous" or "next": small mono capitals on the first line */
+.md-footer__direction {
+    position: static;
+    display: block;
+    font: 700 0.55rem / 1.6 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.65;
+}
+
+/* the page's name: heavy, in capitals, like the names on the blog's cards */
+.md-footer__title .md-ellipsis {
+    font: 900 0.9rem / 1.3 var(--font-display);
+    text-transform: uppercase;
+}
+
+/* the next page's card lines up on the right, like its arrow did */
+.md-footer__link--next .md-footer__title {
+    text-align: right;
+}
+
+/* phones: zensical hides the previous page's name there; the cards stack instead, both names whole */
+@media screen and (max-width: 44.984375em) {
+    .md-footer__inner {
+        flex-direction: column;
+    }
+
+    /* both cards over the whole width, as tall as their text (not grown from nothing, as in a row) */
+    .md-footer__inner .md-footer__link {
+        flex: none;
+        width: auto;
+        margin: 0;
+    }
+
+    /* the previous page's name shows again */
+    .md-footer__link--prev .md-footer__title {
+        display: block;
+    }
+}
+
+/* FOOTER (partials/copyright.html): the socials as a row of square cells, then the footer bar of the
+   other sites. a 16px base, so it comes out as big as there */
+.md-footer-meta {
+    border-top: var(--line);
+    background-color: var(--background);
+    font-size: 16px;
+}
+
+/* the socials above the bar, both in the middle */
+.md-footer-meta__inner {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 1em;
+    padding: 1.25em 0.875em 0.5em;
+
+    /* the narrowest phones: less room on the sides, so the bar keeps its one line */
+    @media (max-width: 19.375em) {
+        padding-inline: 0.5em;
+    }
+}
+
+/* the bar as wide as the page, the theme's own copyright text out of the way */
+.md-copyright {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* the socials: square cells next to each other that share their lines, like the blog's */
+.md-social {
+    display: flex;
+    gap: 0;
+    padding: 0;
+}
+
+/* one social cell: a square with a thin line */
+.md-social__link {
+    display: grid;
+    place-items: center;
+    width: 2.875em;
+    height: 2.875em;
+    margin: 0;
+    border: var(--line);
+    transition: border-color 0.15s, background-color 0.15s;
+
+    /* every cell after the first loses its left line, so two cells never draw a double line */
+    & + & {
+        border-left: none;
+    }
+
+    /* its icon */
+    & svg {
+        width: 1.125em;
+        max-height: 1.125em;
+        fill: currentColor;
+    }
+
+    /* pointing at a cell or tabbing to it: the surface colour fills it, nothing moves */
+    &:is(:hover, :focus-visible) {
+        background-color: var(--surface);
+    }
+}
+
+/* the footer bar: the portfolio's, as it is there (a 16px base, so em here is rem there) */
+.footer-pill {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em 1em;
+    padding: 0.375em 0.375em 0.375em 1em;
+    border-radius: var(--pill-radius);
+    background: var(--foreground);
+    color: var(--background);
+
+    /* desktop: everything centred in the bar, with even room on both ends */
+    @media (min-width: 761px) {
+        justify-content: center;
+        gap: 1.25em;
+        padding-inline: 0.375em;
+    }
+
+    /* the narrowest phones (a folded phone is 280px wide): a little less room, so it still fits on one line */
+    @media (max-width: 19.375em) {
+        gap: 0.5em;
+        padding-left: 0.75em;
+    }
+
+    /* narrower still: the two halves stack, centred, in a bar with softer corners instead of a long oval */
+    @media (max-width: 17.1875em) {
+        justify-content: center;
+        padding: 0.5em;
+        border-radius: 1.25em;
+    }
+
+    /* each half on one line: the name and the year lined up on their text, the chips side by side */
+    & > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375em;
+    }
+
+    /* the name: heavy capitals in outfit, like the titles, only small */
+    & b {
+        font: 900 0.875em / 1 var(--font-display);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    /* the year: small mono, faded */
+    & small {
+        font: 400 0.6875em var(--font-mono);
+        opacity: 0.55;
+    }
+
+    /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at.
+       the text flips halfway through, like the other pills, so the word never fades away */
+    & .footer-chip {
+        padding-inline: 0.65em;
+        border-radius: var(--pill-radius);
+        background: var(--background);
+        box-shadow: inset 0 0 0 var(--line-width) var(--background);
+        color: var(--foreground);
+        font: 700 0.75em / 1.625 var(--font-display);
+        letter-spacing: 0.02em;
+        text-decoration: none;
+        transition: background-color 0.3s, color 0s 0.15s;
+
+        /* the narrowest phones: a little slimmer */
+        @media (max-width: 19.375em) {
+            padding-inline: 0.5em;
+        }
+
+        /* reached with the keyboard */
+        &:focus-visible {
+            background: transparent;
+            color: var(--background);
+        }
+
+        /* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: transparent;
+                color: var(--background);
+            }
+        }
+    }
+}
+
+/* PRELOADER (the blog's, only the first time in this browser: javascripts/preloader.js) */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    padding: clamp(0.5em, 2vw, 1.5em);
+    background: var(--background);
+    color: var(--foreground);
+    font: 700 16px / 1.7 var(--font-mono);
+    transition: opacity 0.45s, visibility 0s 0.45s;
+
+    /* done: it fades out (preloader.js removes it after) */
+    &.is-done {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    /* the frame with a line, like the page frame on the other sites */
+    .preloader-frame {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 1em;
+        border: var(--line);
+    }
+
+    /* the line, the bar and the count, one under the other */
+    .preloader-box {
+        width: min(22em, 100%);
+    }
+
+    /* the command line */
+    .preloader-text {
+        margin: 0 0 0.75em;
+        white-space: nowrap;
+    }
+
+    /* the empty bar */
+    .preloader-bar {
+        height: 1.375em;
+        padding: 0.1875em;
+        border: var(--line-width) solid var(--foreground);
+        border-radius: var(--pill-radius);
+    }
+
+    /* the part of the bar that fills up */
+    .preloader-fill {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: var(--pill-radius);
+        background: var(--foreground);
+    }
+
+    /* the percentage: big, in outfit */
+    .preloader-count {
+        margin: 0.5em 0 0;
+        text-align: right;
+        font: 900 clamp(3em, 12vw, 6em) / 1 var(--font-display);
+        letter-spacing: -0.045em;
+    }
+}
+
+/* the blinking block after a command (the preloader and the rotate notice) */
+:is(.preloader, .rotate-notice) .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 0.25em;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+/* the caret: on, then off */
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* set by the script in the head when the preloader already played, so it never shows twice */
+.has-loaded .preloader {
+    display: none;
+}
+
+/* ROTATE NOTICE (the contact site's): only on touch devices that are short and wide (a phone turned
+   sideways), never for a desktop window or the keyboard opening in portrait */
+.rotate-notice {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 96;
+    padding: 0.5em;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 16px / 1.5 var(--font-mono);
+    touch-action: none;
+    overscroll-behavior: contain;
+
+    /* the frame: the site's line around the icon and the text, side by side in the middle */
+    .rotate-notice-frame {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5em;
+        padding: 1em;
+        border: var(--line);
+    }
+
+    /* the phone: a rounded outline that turns upright and back */
+    .rotate-notice-icon {
+        position: relative;
+        flex: none;
+        width: 2.75em;
+        height: 5em;
+        border: 0.125em solid var(--foreground);
+        border-radius: 0.6em;
+        animation: rotate-phone 2.8s ease-in-out infinite;
+
+        /* the speaker at the top of the phone */
+        & span {
+            position: absolute;
+            top: 0.375em;
+            left: 50%;
+            width: 0.875em;
+            height: 0.125em;
+            background: var(--foreground);
+            transform: translateX(-50%);
+        }
+    }
+
+    /* the three lines of text sit tight */
+    .rotate-notice-text p {
+        margin: 0;
+    }
+
+    /* the command line */
+    .rotate-notice-prompt {
+        font-weight: 700;
+    }
+
+    /* the big line */
+    .rotate-notice-title {
+        margin: 0.375em 0 0.25em;
+        font: 900 clamp(1.75em, 6vw, 2.75em) / 1 var(--font-display);
+        letter-spacing: -0.03em;
+    }
+
+    /* the small hint under it, softer */
+    .rotate-notice-hint {
+        font-size: 0.75em;
+        opacity: 0.7;
+    }
+}
+
+/* a phone held sideways: ask to rotate it back */
+@media (orientation: landscape) and (hover: none) and (pointer: coarse) and (min-width: 520px) and (max-width: 950px) and (max-height: 500px) {
+    .rotate-notice {
+        display: flex;
+    }
+}
+
+/* rotate-phone: turns the phone on the rotate notice upright and back */
+@keyframes rotate-phone {
+
+    0%,
+    15% {
+        transform: rotate(-90deg);
+    }
+
+    45%,
+    85% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(-90deg);
+    }
+}
+
+/* CURSOR (the blog's, mouse only): one small square right on the pointer (javascripts/cursor.js). in px,
+   the same size as there */
+.cursor-dot {
+    display: none;
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    /* inverts what is under it, so it shows on light and dark parts alike; a filter on its own few
+       pixels, not a blend mode, so the browser does not redraw the whole page every frame */
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    will-change: transform;
+    /* only width, height and margin animate, and only briefly */
+    transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s;
+}
+
+/* over a link or button: the square grows a little, nothing else changes */
+body.cursor-on-link .cursor-dot {
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+}
+
+/* mouse only: the real cursor hides once the custom one has appeared, also on the page edges left and
+   right of the body (that part belongs to the html element) */
+@media (hover: hover) and (pointer: fine) {
+
+    :root:has(body.cursor-visible),
+    body.cursor-visible * {
+        cursor: none !important;
+    }
+
+    /* the custom cursor shows */
+    body.cursor-visible .cursor-dot {
+        display: block;
+    }
+
+    /* the mouse has left the window: the cursor fades out */
+    body.cursor-away .cursor-dot {
+        opacity: 0;
+    }
+}
+
+/* LOGO: the logo is a white drawing, black on the light page */
+body[data-md-color-scheme="default"] .md-logo img {
+    filter: brightness(0);
+}
+
+/* MOBILE DRAWER: the menu on smaller screens is the same rows; its title gets the surface colour and a line */
 @media screen and (max-width: 76.234375em) {
     .md-nav--primary .md-nav__title {
         background-color: var(--surface);
         box-shadow: none;
         border-bottom: var(--line);
+    }
+
+    /* the logo cell's line only where the header shows the logo (from tablet width), not next to the menu button */
+    .md-header__button.md-logo {
+        border-right: none;
+    }
+}
+
+/* LESS MOTION: no blinking carets or turning icons, the cursor changes size at once, nothing fades */
+@media (prefers-reduced-motion: reduce) {
+    :is(.preloader, .rotate-notice) .caret,
+    .rotate-notice-icon,
+    .theme-turned [data-md-component="palette"] label:not([hidden]) svg {
+        animation: none;
+    }
+
+    /* the cursor, the cards and the chips change at once */
+    .cursor-dot,
+    .md-footer__link,
+    .md-social__link,
+    .md-typeset .grid.cards > ul > li,
+    .footer-pill .footer-chip {
+        transition: none;
     }
 }

@@ -38,7 +38,8 @@ nav = [
 extra_css = ["stylesheets/extra.css"]
 
 # sets extra js for customization
-extra_javascript = ["javascripts/extra.js"]
+# the blog's cursor and preloader (unchanged copies), the circle theme switch and the footer bar
+extra_javascript = ["javascripts/preloader.js", "javascripts/cursor.js", "javascripts/theme.js", "javascripts/docs.js"]
 
 # ----------------------------------------------------------------------------
 # Theme options

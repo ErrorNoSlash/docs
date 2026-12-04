@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 
-{#- Social share card (og:image) for docs.errornoslash.be -#}
+{#- the head: the share card, the fonts and whether the preloader already played -#}
 {% block extrahead %}
+  {#- social share card (og:image) for docs.errornoslash.be -#}
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://docs.errornoslash.be/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -9,4 +10,58 @@
   <meta property="og:image:alt" content="Documentation — docs.errornoslash.be">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://docs.errornoslash.be/assets/social-card.png">
+  <meta name="theme-color" content="#040507">
+
+  {#- runs before the page is drawn: whether the preloader already played in this browser (javascripts/preloader.js,
+      the same check as on the blog) -#}
+  <script>
+    try {
+      if (window.name === "preloaderSeen" || sessionStorage.getItem("preloaderSeen") || localStorage.getItem("preloaderSeen")) document.documentElement.classList.add("has-loaded");
+      const navigation = performance.getEntriesByType("navigation")[0];
+      if (navigation && navigation.type === "back_forward") document.documentElement.classList.add("has-loaded");
+    } catch (error) { }
+  </script>
+  <noscript><style>.preloader { display: none; }</style></noscript>
+
+  {#- the fonts the first screen needs, the same files as the other sites (stylesheets/extra.css) -#}
+  <link rel="preload" href="{{ 'assets/fonts/outfit-400.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="{{ 'assets/fonts/outfit-900.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="{{ 'assets/fonts/space-mono-700.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
+{% endblock %}
+
+{#- the top of the page, before anything is drawn: the preloader covers the page from the very first paint
+    (it is removed once it has played, so instant loading never brings it back) -#}
+{% block header %}
+  {#- preloader: only the first time in this browser (javascripts/preloader.js), like the other sites -#}
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-frame">
+      <div class="preloader-box">
+        <p class="preloader-text">dias@stas:~/docs $ loading<span class="caret"></span></p>
+        <div class="preloader-bar"><span class="preloader-fill" id="preloader-fill"></span></div>
+        <p class="preloader-count"><span id="preloader-count">0</span>%</p>
+      </div>
+    </div>
+  </div>
+
+  {{ super() }}
+{% endblock %}
+
+{#- the end of the page, outside what instant loading swaps, so these stay put from page to page. the scripts
+    that use them come after them -#}
+{% block scripts %}
+  {#- custom cursor, mouse only: one small square (javascripts/cursor.js, the blog's) -#}
+  <div class="cursor-dot" data-cursor-dot></div>
+
+  {#- a phone held sideways: asks to turn it upright (the contact site's notice, css only) -#}
+  <div class="rotate-notice">
+    <div class="rotate-notice-frame">
+      <div class="rotate-notice-icon" aria-hidden="true"><span></span></div>
+      <div class="rotate-notice-text">
+        <p class="rotate-notice-prompt">dias@docs:~$ rotate<span class="caret"></span></p>
+        <p class="rotate-notice-title">turn your phone upright</p>
+        <p class="rotate-notice-hint">[ this site is made for portrait ]</p>
+      </div>
+    </div>
+  </div>
+  {{ super() }}
 {% endblock %}
