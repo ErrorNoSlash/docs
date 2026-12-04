@@ -19,3 +19,24 @@ window.addEventListener("pointermove", function (e) {
 document.addEventListener("mouseout", function (e) {
     if (!e.relatedTarget) document.body.classList.add("cursor-away");
 });
+
+/* menus and dialogs that open in the browser's top layer (the blog's menu on small screens, the docs' search)
+   are drawn over every z-index. so the square lives in that layer too, as a manual popover (which never closes
+   anything else), and is lifted back on top right after anything could have opened there */
+function liftCursor() {
+    try {
+        if (cursorDot.matches(":popover-open")) cursorDot.hidePopover();
+        cursorDot.showPopover();
+    } catch (error) { }
+}
+
+if (typeof cursorDot.showPopover === "function") {
+    cursorDot.setAttribute("popover", "manual");
+    liftCursor();
+    ["click", "keydown"].forEach(function (type) {
+        document.addEventListener(type, function () { requestAnimationFrame(liftCursor); }, true);
+    });
+    document.addEventListener("toggle", function (e) {
+        if (e.target !== cursorDot) requestAnimationFrame(liftCursor);
+    }, true);
+}

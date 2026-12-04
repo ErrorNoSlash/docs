@@ -18,19 +18,20 @@ Copyright &copy; 2026 Dias Stas
 """
 
 # site navigation
+# the menu is drawn as the docs folder (stylesheets/extra.css, NAV), so its names are the files' names
 nav = [
-  { "Welcome" = "index.md" },
-  { "Websites" = [
-    { "Personal website" = "personal-website.md" },
-    { "Contact" = "contact.md" },
-    { "Blog" = "blog.md" },
+  { "index.md" = "index.md" },
+  { "websites" = [
+    { "personal-website.md" = "personal-website.md" },
+    { "contact.md" = "contact.md" },
+    { "blog.md" = "blog.md" },
   ] },
-  { "Systems" = [
-    { "SlashyOS" = "slashyos.md" },
-    { "Homelab" = "homelab.md" },
+  { "systems" = [
+    { "slashyos.md" = "slashyos.md" },
+    { "homelab.md" = "homelab.md" },
   ] },
-  { "Servers" = [
-    { "DS Network" = "ds-network.md" },
+  { "servers" = [
+    { "ds-network.md" = "ds-network.md" },
   ] },
 ]
 
@@ -98,6 +99,7 @@ features = [
     # next/previous page links in the footer
 
     # attach index pages directly to sections
+    "navigation.footer",
     "navigation.indexes",
 
     # load internal links via XHR instead of full page reloads

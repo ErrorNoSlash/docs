@@ -1,57 +1,144 @@
-<div align="center">
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/banner-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Documentation - project write-ups at docs.errornoslash.be" width="100%"></picture>
 
-<img src="assets/banner.svg" alt="docs" width="100%">
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/motd-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/motd-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/motd-dark.svg"><img src="assets/motd-light.svg" alt="Project write-ups that outgrew their READMEs end up here." width="100%"></picture>
+</p>
 
-Live at **[docs.errornoslash.be](https://docs.errornoslash.be)**
+<p align="center">
+  <a href="https://docs.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-docs-dark.svg"><img src="assets/link-docs-light.svg" alt="docs" height="40"></picture></a>
+  <a href="https://github.com/ErrorNoSlash/docs/actions/workflows/docs.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-deploys-dark.svg"><img src="assets/link-deploys-light.svg" alt="deploys" height="40"></picture></a>
+  <a href="https://zensical.org"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-zensical-dark.svg"><img src="assets/link-zensical-light.svg" alt="zensical" height="40"></picture></a>
+</p>
 
-Project write-ups that outgrow their READMEs end up here.
-
-</div>
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/terminal-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/terminal-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg"><img src="assets/terminal-light.svg" alt="A terminal running ls ~/docs, less, grep, zensical build and git push" width="100%"></picture>
+</p>
 
 ---
 
-## What's inside
+## ✳︎ Pages
 
-| Section | Description |
-|-|-|
-| [Welcome](https://docs.errornoslash.be) | Landing page and project index |
-| [Personal website](https://docs.errornoslash.be/personal-website/) | My portfolio at hello.errornoslash.be |
-| [Contact](https://docs.errornoslash.be/contact/) | My link-in-bio page at contact.errornoslash.be |
-| [Blog](https://docs.errornoslash.be/blog/) | My Zola blog at blog.errornoslash.be |
-| [SlashyOS](https://docs.errornoslash.be/slashyos/) | My multi-host NixOS flake configuration |
-| [Homelab](https://docs.errornoslash.be/homelab/) | My home server: NixOS, Docker, sops, Tailscale |
-| [DS Network](https://docs.errornoslash.be/ds-network/) | My Minecraft network and its whitelist |
+<p align="center">
+  <a href="https://docs.errornoslash.be/personal-website/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-website-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-website-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-website-dark.svg"><img src="assets/page-website-light.svg" alt="website: the portfolio, four screens, no build step" width="50%"></picture></a><a href="https://docs.errornoslash.be/contact/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-contact-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-contact-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-contact-dark.svg"><img src="assets/page-contact-light.svg" alt="contact: the link page and its little terminal" width="50%"></picture></a><br><a href="https://docs.errornoslash.be/blog/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-blog-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-blog-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-blog-dark.svg"><img src="assets/page-blog-light.svg" alt="blog: zola, the terminus theme and my own look" width="50%"></picture></a><a href="https://docs.errornoslash.be/slashyos/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-slashyos-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-slashyos-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-slashyos-dark.svg"><img src="assets/page-slashyos-light.svg" alt="slashyos: my nixos flake for desktop and laptop" width="50%"></picture></a><br><a href="https://docs.errornoslash.be/homelab/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-homelab-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-homelab-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-homelab-dark.svg"><img src="assets/page-homelab-light.svg" alt="homelab: nixos, docker, sops and tailscale" width="50%"></picture></a><a href="https://docs.errornoslash.be/ds-network/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/page-network-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/page-network-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/page-network-dark.svg"><img src="assets/page-network-light.svg" alt="network: the minecraft network and its whitelist" width="50%"></picture></a>
+</p>
 
-More sections land here as projects mature.
+## ✳︎ How it works
 
-## Stack
+<p align="center">
+  <a href="https://docs.errornoslash.be"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/how-it-works-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/how-it-works-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works-light.svg" alt="how-it-works.md: markdown in docs/, built by Zensical in GitHub Actions, the look of my other sites, deployed to GitHub Pages" width="100%"></picture></a>
+</p>
 
-- [**Zensical**](https://zensical.org) — static site generator from the Material for MkDocs team
-- **GitHub Actions** → **GitHub Pages** — every push to `main` rebuilds and deploys automatically
-- **Cloudflare DNS** — `docs.errornoslash.be` → GitHub Pages
+## ✳︎ zensical.toml
 
-## Structure
+<p align="center">
+  <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/zensical-toml-m-dark.svg"><source media="(max-width: 600px)" srcset="assets/zensical-toml-m-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/zensical-toml-dark.svg"><img src="assets/zensical-toml-light.svg" alt="zensical.toml: the site name, the fonts, the menu as a file tree, the colours and the features" width="100%"></picture>
+</p>
+
+<details>
+<summary>✳︎ Run it locally</summary>
+
+<br>
+
+Zensical is one Python package. Serve the site with live reload at `http://localhost:8000`:
+
+```fish
+pip install zensical
+zensical serve
+```
+
+`zensical build --clean` writes the finished site to `site/`, which is what GitHub Actions publishes.
+
+</details>
+
+<details>
+<summary>✳︎ Add a page</summary>
+
+<br>
+
+1. **Write it** as `docs/<project>.md`, in an editor or in [Pages CMS](https://pagescms.org) (it opens the docs as plain Markdown, `.pages.yml`). Start with a `# Title`, a short intro and a `!!! info "Repository"` box, like the other pages.
+2. **Put it in the menu**: add `{ "<project>.md" = "<project>.md" }` to `nav` in `zensical.toml`, under its folder (`websites`, `systems` or `servers`). The menu shows it as a file in the tree.
+3. **Give it a card** on the welcome page (`docs/index.md`), and a card here: add it to `PAGES` in [`assets/build.py`](assets/build.py) and run `python3 assets/build.py`.
+4. **Push.** GitHub Actions builds and deploys it in about a minute.
+
+</details>
+
+<details>
+<summary>✳︎ Customize</summary>
+
+<br>
+
+| to change | edit |
+| --- | --- |
+| the pages | `docs/*.md` |
+| the menu and its order | `nav` in `zensical.toml` |
+| colours, fonts, lines, the tree and the grep box | `docs/stylesheets/extra.css` |
+| the preloader, cursor and rotate notice | `overrides/main.html` (their scripts in `docs/javascripts/`) |
+| the footer bar | `overrides/partials/copyright.html` and FOOTER in `extra.css` |
+| the search panel's look | `docs/javascripts/search.js` |
+| this README's cards | `assets/build.py`, then `python3 assets/build.py` |
+
+</details>
+
+<details>
+<summary>✳︎ Structure</summary>
+
+<br>
 
 ```
-├── zensical.toml              # site config, theme, palette
-├── .github/workflows/docs.yml # build & deploy pipeline
+.
+├── zensical.toml              # site config: name, menu, theme, palette, features
+├── .pages.yml                 # Pages CMS: the docs as plain Markdown
+├── .github/workflows/docs.yml # build and deploy on every push to main
 ├── overrides/
-│   ├── main.html              # adds the preloader, cursor and rotate notice of my other sites
+│   ├── main.html              # the preloader, cursor and rotate notice of my other sites
 │   └── partials/copyright.html # the name and year in the footer bar
-└── docs/
-    ├── index.md               # welcome page
-    ├── personal-website.md    # the portfolio
-    ├── contact.md             # the contact page
-    ├── blog.md                # the blog
-    ├── slashyos.md            # SlashyOS documentation
-    ├── homelab.md             # the home server
-    ├── ds-network.md          # the Minecraft network
-    ├── stylesheets/extra.css  # the look of my other sites on zensical's layout
-    ├── javascripts/
-    │   ├── preloader.js       # the blog's preloader (unchanged copy)
-    │   ├── cursor.js          # the blog's cursor (unchanged copy)
-    │   ├── theme.js           # the theme switch, as a circle like on my other sites
-    │   ├── search.js          # the search panel in the site's look
-    │   └── docs.js            # the year in the footer bar
-    └── assets/                # logo, favicon, banner, fonts
+├── docs/
+│   ├── index.md               # the welcome page, a card per project
+│   ├── personal-website.md    # the portfolio
+│   ├── contact.md             # the contact page
+│   ├── blog.md                # the blog
+│   ├── slashyos.md            # SlashyOS
+│   ├── homelab.md             # the home server
+│   ├── ds-network.md          # the Minecraft network
+│   ├── stylesheets/extra.css  # the look of my other sites on zensical's layout
+│   ├── javascripts/
+│   │   ├── preloader.js       # the blog's preloader (unchanged copy)
+│   │   ├── cursor.js          # the blog's cursor (unchanged copy)
+│   │   ├── theme.js           # the theme switch, as a circle like on my other sites
+│   │   ├── search.js          # the search panel in the site's look
+│   │   └── docs.js            # the footer year and the file name in "on this page"
+│   └── assets/                # logo, favicon, share card, fonts
+└── assets/                    # this README's SVGs, build.py, and its fonts in src/
 ```
+
+</details>
+
+<details>
+<summary>✳︎ How this README works</summary>
+
+<br>
+
+No widgets, no third-party cards. Like the [mc-site](https://github.com/ErrorNoSlash/mc-site) README, the banner and the terminal are hand-written SVGs, animated with SMIL and a little CSS, in a dark and a light version that follow your system theme, and a narrow version for phones. The site's fonts (Outfit and Space Mono) are embedded in each one, only the letters they need.
+
+| piece | what moves |
+| --- | --- |
+| **banner** | the DS blocks pop in and flicker, the prompt types commands in the docs folder, the title glitches, the marquee scrolls over graph paper |
+| **terminal** | types five commands and prints their output, then starts over |
+| **the rest** | the motd, the page cards, `how-it-works.md`, `zensical.toml` and the buttons rise in once, the cursors blink |
+
+They're generated by [`assets/build.py`](assets/build.py) (Python 3 and `fonttools`): change `COMMANDS`, `SESSION`, `MARQUEE`, `MOTD`, `PAGES` or `FOOTER` and run `python3 assets/build.py`.
+
+Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1 (licences in `assets/src/` and `docs/assets/fonts/`).
+
+</details>
+
+---
+
+<p align="center">
+  <a href="https://contact.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-copy-dark.svg"><img src="assets/footer-copy-light.svg" alt="©Dias Stas" height="44"></picture></a>
+  <a href="https://hello.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-website-dark.svg"><img src="assets/footer-website-light.svg" alt="website" height="44"></picture></a>
+  <a href="https://blog.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-blog-dark.svg"><img src="assets/footer-blog-light.svg" alt="blog" height="44"></picture></a>
+  <a href="https://contact.errornoslash.be"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-contact-dark.svg"><img src="assets/footer-contact-light.svg" alt="contact" height="44"></picture></a>
+  <a href="https://gitlab.com/ErrorN0Slash"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-gitlab-dark.svg"><img src="assets/footer-gitlab-light.svg" alt="gitlab" height="44"></picture></a>
+  <a href="https://mastodon.social/@slashy" rel="me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-mastodon-dark.svg"><img src="assets/footer-mastodon-light.svg" alt="mastodon" height="44"></picture></a>
+</p>
