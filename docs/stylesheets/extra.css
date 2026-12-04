@@ -945,18 +945,20 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
         fill: currentColor;
     }
 
-    /* reached with the keyboard */
-    &:focus-visible {
+}
+
+/* a social chip reached with the keyboard: an outline, its icon in the bar's colour. the prefix beats zensical's
+   own link colours there (.md-typeset a:hover, which would paint the icon the bar's own colour) */
+html .md-footer-meta.md-typeset .md-social__link:focus-visible {
+    background: transparent;
+    color: var(--background);
+}
+
+/* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
+@media (hover: hover) and (pointer: fine) {
+    html .md-footer-meta.md-typeset .md-social__link:hover {
         background: transparent;
         color: var(--background);
-    }
-
-    /* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
-    @media (hover: hover) and (pointer: fine) {
-        &:hover {
-            background: transparent;
-            color: var(--background);
-        }
     }
 }
 
