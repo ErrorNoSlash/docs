@@ -2,23 +2,61 @@
 
 This is my personal documentation hub — a single place where my projects get written up properly, instead of living scattered across READMEs.
 
-It's early days. As projects mature, their documentation lands here as its own section, with the repository README staying as a short summary that links back to this site.
+Every project gets its own section here, with the repository README staying as a short summary that links back to this site.
 
 ## Projects
 
 <div class="grid cards" markdown>
 
+-   :material-web:{ .lg .middle } **Personal website**
+
+    ---
+
+    My portfolio: four full screens in plain HTML, CSS and JavaScript, no build step, in a brutalist black-and-white style.
+
+    [:octicons-arrow-right-24: Read the docs](personal-website.md)
+
+-   :material-card-account-mail:{ .lg .middle } **Contact**
+
+    ---
+
+    My link-in-bio page: every way to reach me, plus a small terminal to browse the links by typing.
+
+    [:octicons-arrow-right-24: Read the docs](contact.md)
+
+-   :material-post:{ .lg .middle } **Blog**
+
+    ---
+
+    Zola with the Terminus theme and my own colours on top, written in Markdown or Pages CMS, deployed by GitHub Actions.
+
+    [:octicons-arrow-right-24: Read the docs](blog.md)
+
 -   :material-snowflake:{ .lg .middle } **SlashyOS**
 
     ---
 
-    A multi-host NixOS flake configuration for my desktop and laptop — flake-parts, niri, Noctalia, and Stylix theming from boot splash to terminal.
+    A multi-host NixOS flake configuration for my desktop and laptop: flake-parts, niri, Noctalia, and Stylix theming from boot splash to terminal.
 
     [:octicons-arrow-right-24: Read the docs](slashyos.md)
 
-</div>
+-   :material-server:{ .lg .middle } **Homelab**
 
-*More projects coming as they're built and documented.*
+    ---
+
+    My home server: NixOS for the machine, Docker for the apps, secrets in sops, and admin pages only at home or over Tailscale.
+
+    [:octicons-arrow-right-24: Read the docs](homelab.md)
+
+-   :material-minecraft:{ .lg .middle } **DS Network**
+
+    ---
+
+    A Minecraft network for Java and Bedrock, with a whitelist you ask to join on the site and I approve from my phone.
+
+    [:octicons-arrow-right-24: Read the docs](ds-network.md)
+
+</div>
 
 ## About this site
 

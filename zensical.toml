@@ -20,7 +20,18 @@ Copyright &copy; 2026 Dias Stas
 # site navigation
 nav = [
   { "Welcome" = "index.md" },
-  { "SlashyOS" = "slashyos.md" },
+  { "Websites" = [
+    { "Personal website" = "personal-website.md" },
+    { "Contact" = "contact.md" },
+    { "Blog" = "blog.md" },
+  ] },
+  { "Systems" = [
+    { "SlashyOS" = "slashyos.md" },
+    { "Homelab" = "homelab.md" },
+  ] },
+  { "Servers" = [
+    { "DS Network" = "ds-network.md" },
+  ] },
 ]
 
 # sets extra css for customization
@@ -39,6 +50,8 @@ extra_javascript = ["javascripts/extra.js"]
 
 # directory for template overrides - https://zensical.org/docs/customization/#extending-the-theme
 custom_dir = "overrides"
+# the fonts are served from this site, like on the other sites (stylesheets/extra.css), not from google fonts
+font = false
 
 # site favicon
 favicon = "assets/favicon.png"
@@ -132,11 +145,6 @@ logo = "assets/homelab-logo.png"
 
 #[project.theme.icon]
 #logo = "lucide/smile"
-
-# fonts used by site
-[project.theme.font]
-text = "Outfit"
-code = "JetBrains Mono"
 
 # sets colors - https://zensical.org/docs/setup/colors/
 # the first entry is the default, so dark stays default for first-time visitors.
