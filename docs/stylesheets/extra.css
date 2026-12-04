@@ -65,6 +65,34 @@
     font-display: block;
 }
 
+/* the menu tree's column colours as real colours, so they fade instead of jumping (see NAV) */
+@property --branch-stem {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+/* the ── after it */
+@property --branch-arm {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+/* the line down for a file in a folder */
+@property --branch-file-stem {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+/* and its ── */
+@property --branch-file-arm {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
 /* the names the rules below use, the same as on the other sites, and the fonts handed to the theme */
 :root {
     /* the layers, the same on every site: bootstrap's z-index scale (the usual one), with the full-screen
@@ -446,11 +474,13 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         color: var(--md-default-fg-color--light);
     }
 
-    /* the sections sit right under each other, like folders in a tree: no room between them or around lists */
+    /* the rows sit right against each other, like lines in a terminal: no room between them or around lists,
+       so the tree's lines join up from row to row and the pointer never falls in a gap between two rows */
     .md-nav--primary .md-nav__item--section,
     .md-nav--primary .md-nav__item--section > .md-nav,
     .md-nav--primary .md-nav__list {
         margin: 0;
+        gap: 0;
     }
 
     /* one row: one line, no box; the branch, then the name */
@@ -472,7 +502,11 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         --branch-file-stem: var(--md-default-fg-color--light);
         --branch-file-arm: var(--md-default-fg-color--light);
 
-        /* the branch in front: ├── for a row with more under it, painted column by column (one cell is 1ch) */
+        /* the columns fade from dim to lit and back, so moving down the menu the path glides along with you */
+        transition: --branch-stem 0.2s var(--ease-out), --branch-arm 0.2s var(--ease-out), --branch-file-stem 0.2s var(--ease-out), --branch-file-arm 0.2s var(--ease-out), color 0.2s var(--ease-out);
+
+        /* the branch in front: ├── for a row with more under it, painted column by column (one cell is 1ch).
+           the tree font's lines run past the row and the box cuts them at its edges, so they join the next row */
         &::before {
             content: "├── ";
             flex: none;
@@ -487,7 +521,12 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     }
 
     /* THE LIT PATH: pointing at a page (or folder) lights the lines from ~/docs down to it */
-    /* the folder name on top, where every path starts */
+    /* the folder name on top, where every path starts: it fades with the rest */
+    .md-nav--primary > .md-nav__list::before {
+        transition: color 0.2s var(--ease-out);
+    }
+
+    /* lit */
     .md-nav--primary > .md-nav__list:has(.md-nav__link:is(:hover, :focus-visible))::before {
         color: var(--foreground);
     }
@@ -569,9 +608,9 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         background-color: transparent;
         color: var(--foreground);
 
-        /* the name itself */
+        /* the name itself (filled to the row's own height, so this row is as tall as the others) */
         & .md-ellipsis {
-            padding: 0.05rem 0.25rem;
+            padding: 0 0.25rem;
             background-color: var(--foreground);
             color: var(--background);
             font-weight: 700;
@@ -932,6 +971,71 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
     /* the arrow */
     & .md-ellipsis::after {
         content: " →";
+    }
+}
+
+/* on phones the line is smaller, so both names fit on one line more often */
+@media screen and (max-width: 44.984375em) {
+
+    /* the direction */
+    .md-footer__direction {
+        font-size: 0.4rem;
+    }
+
+    /* the file's name */
+    .md-footer__title .md-ellipsis {
+        font-size: 0.5rem;
+    }
+
+    /* less room between the two and around them */
+    .md-footer__inner {
+        gap: 0.3rem 0.8rem;
+        padding-top: 0.4rem;
+    }
+}
+
+/* BACK TO TOP: a ring in the text colour on the page, like the theme button and the headings button, with a
+   small mono label and the same arrow as previous / next */
+body .md-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    height: 1.9rem;
+    padding: 0 0.8rem;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: var(--pill-radius);
+    box-shadow: none;
+    background-color: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--foreground);
+    font: 700 0.5rem / 1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s, transform 0.25s var(--ease-out), opacity 0.25s;
+
+    /* the theme's round arrow goes */
+    & svg {
+        display: none;
+    }
+
+    /* the arrow, in the label's font */
+    &::before {
+        content: "↑";
+    }
+}
+
+/* pointed at: filled in, the colours flipped, like the footer's chips */
+body .md-top:focus-visible {
+    background-color: var(--foreground);
+    color: var(--background);
+}
+
+/* (with a mouse only, so it doesn't stay filled after a tap) */
+@media (hover: hover) and (pointer: fine) {
+    body .md-top:hover {
+        background-color: var(--foreground);
+        color: var(--background);
     }
 }
 
@@ -1369,7 +1473,15 @@ body[data-md-color-scheme="default"] .md-logo img {
     .cursor-dot::before,
     .cursor-dot::after,
     .md-social__link,
-    .md-typeset .grid.cards > ul > li {
+    .md-typeset .grid.cards > ul > li,
+    .md-nav--primary .md-nav__link,
+    .md-nav--primary > .md-nav__list::before,
+    body .md-top {
         transition: none;
+    }
+
+    /* the menu's hover caret stays lit (the same selector as the hover, so this later one wins) */
+    .md-nav--primary .md-nav__item:not(.md-nav__item--section, .md-nav--secondary *) > .md-nav__link:is(:hover, :focus-visible)::after {
+        animation: none;
     }
 }
