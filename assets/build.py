@@ -1,20 +1,101 @@
 """python3 assets/build.py -> rebuilds the animated SVGs for this README, in a dark and a light version
-(and a narrow one for phones). The same building blocks as the mc-site README (github.com/ErrorNoSlash/mc-site),
-with the docs site's touches: its fonts (Outfit and Space Mono), the DS logo drawn in blocks, and graph paper
-under the marquee.
+(and a narrow one for phones). The same building blocks as the mc-site README, and the same file in the docs,
+portfolio, Contact and blog repos: only the SITE block below changes (this README's words), the rest is shared.
 
 Animations are SMIL (<animate>/<set>) plus a little CSS, which GitHub renders inside <img>.
 The fonts (Outfit and Space Mono, both SIL OFL) are embedded, because an <img> can't load any.
 Monospace text uses textLength, so every character is exactly CW wide whatever font ends up drawing it,
 and the typed text, the clip and the cursor always line up.
 
-Needs only Python 3. Inputs live in assets/src/ (the font subsets and their licences).
+Needs Python 3 and fontTools (pip install fonttools brotli). Inputs live in assets/src/ (the font subsets
+and their licences).
 """
+
+# ---------------------------------------------------------------- this README's words
+SITE = dict(
+    label="Documentation - project write-ups at docs.errornoslash.be",
+    # the banner: the prompt types and deletes these, like the sites' tab title
+    prompt="dias@docs:~$ ",
+    commands=["less homelab.md", "ls ~/docs", "grep '^##' slashyos.md", "zensical serve", "git push"],
+    commands_m=["less homelab.md", "ls ~/docs", "zensical serve", "git push"],
+    title="DOCUMENTATION",
+    sub=["project write-ups · docs.errornoslash.be", "zensical · github pages · pages cms"],
+    sub_m=["project write-ups", "zensical · github pages"],
+    marquee="WEBSITE * CONTACT * BLOG * SLASHYOS * HOMELAB * DS NETWORK * ",
+    motd="Project write-ups that outgrew their READMEs end up here.",
+    motd_m=["Project write-ups that", "outgrew their READMEs", "end up here."],
+    # the terminal
+    term_title="dias@docs: ~",
+    term_label="A terminal: the docs folder, a page, its headings, the build and the deploy",
+    session=[
+        ("$", "ls ~/docs"),
+        ("dir", "index.md  websites/  systems/  servers/"),
+        ("$", "less systems/homelab.md"),
+        (">", "HOMELAB · nixos for the machine, docker for the apps, all of it in git"),
+        ("$", "grep '^##' homelab.md"),
+        (">", "## Two repos · ## Secrets · ## The front door · ## Services · ..."),
+        ("$", "zensical build --clean"),
+        (">", "Build finished in 0.4s · no issues found"),
+        ("$", "git push"),
+        (">", "deployed to docs.errornoslash.be by github actions"),
+    ],
+    session_m=[
+        ("$", "ls ~/docs"),
+        ("dir", "index.md  websites/  systems/"),
+        ("$", "less homelab.md"),
+        (">", "HOMELAB · nixos, docker, git"),
+        ("$", "grep '^##' homelab.md"),
+        (">", "## Two repos · ## Secrets · ..."),
+        ("$", "zensical build --clean"),
+        (">", "Build finished in 0.4s"),
+        ("$", "git push"),
+        (">", "deployed to docs.errornoslash.be"),
+    ],
+    # the page cards: (number, big word, address, what it is, file)
+    page_dir="~/docs",
+    pages=[
+        ("01", "website", "docs.errornoslash.be/personal-website", "the portfolio: four screens, no build step", "docs/personal-website.md"),
+        ("02", "contact", "docs.errornoslash.be/contact", "the link page and its little terminal", "docs/contact.md"),
+        ("03", "blog", "docs.errornoslash.be/blog", "zola, the terminus theme and my own look", "docs/blog.md"),
+        ("04", "slashyos", "docs.errornoslash.be/slashyos", "my nixos flake for desktop and laptop", "docs/slashyos.md"),
+        ("05", "homelab", "docs.errornoslash.be/homelab", "nixos, docker, sops and tailscale", "docs/homelab.md"),
+        ("06", "network", "docs.errornoslash.be/ds-network", "the minecraft network and its whitelist", "docs/ds-network.md"),
+    ],
+    # the two windows under the cards
+    windows={
+        "how-it-works": dict(
+            title="dias@docs: ~/docs", title_m="~/docs", keychars=13, keychars_m=8,
+            label="How it works: markdown, Zensical, the look of the other sites, GitHub Pages",
+            rows=[("$", "cat how-it-works.md"), ("#", "# markdown in, a docs site out, on every push"),
+                  ("kv", ("write", "markdown in docs/ · an editor or pages cms")), ("kv", ("build", "zensical · in github actions")),
+                  ("kv", ("look", "extra.css + overrides/ · my other sites")), ("kv", ("deploy", "github pages · docs.errornoslash.be")),
+                  ("$link", "open docs.errornoslash.be ↗")],
+            rows_m=[("$", "cat how-it-works.md"), ("#", "# markdown in, a site out"), ("kv", ("write", "markdown, pages cms")),
+                    ("kv", ("build", "zensical")), ("kv", ("look", "my other sites")), ("kv", ("deploy", "github pages")),
+                    ("$link", "open docs.errornoslash.be ↗")],
+        ),
+        "zensical-toml": dict(
+            title="dias@docs: ~/docs", title_m="dias@docs: ~", keychars=13, keychars_m=11,
+            label="zensical.toml: the site name, the fonts, the menu as a file tree, the colours and the features",
+            rows=[("$", "cat zensical.toml"), ("kv", ("site_name", "Documentation")), ("kv", ("fonts", "outfit + space mono, served by the site")),
+                  ("kv", ("nav", "the docs folder, drawn as a tree")), ("kv", ("palette", "dark #040507 · light #e4e4e4")),
+                  ("kv", ("features", "instant pages · search · footer links"))],
+            rows_m=[("$", "cat zensical.toml"), ("kv", ("site_name", "Documentation")), ("kv", ("fonts", "outfit + mono")),
+                    ("kv", ("nav", "a file tree")), ("kv", ("palette", "#040507 #e4e4e4"))],
+        ),
+    },
+    # the buttons under the motd (the first one is filled)
+    links=[("docs", "docs ↗"), ("deploys", "deploys ↗"), ("zensical", "zensical ↗")],
+)
+
+# ---------------------------------------------------------------- the engine
+# the same in every repo (docs, portfolio, Contact, blog), and the same building blocks as the mc-site README.
+# only the SITE block above changes from repo to repo.
 
 import base64
 from pathlib import Path
 
-from fontTools.ttLib import TTFont  # only to measure the title font, so a title never runs out of its box
+from fontTools.ttLib import TTFont  # only to measure the title font, so a word never runs out of its box
 
 HERE = Path(__file__).parent
 SRC = HERE / "src"
@@ -30,7 +111,7 @@ def b64(name):
     return base64.b64encode((SRC / name).read_bytes()).decode()
 
 
-# the site's fonts (ASCII only, a few KB each). each SVG embeds only the ones it draws with:
+# the sites' fonts (ASCII only, a few KB each). each SVG embeds only the ones it draws with:
 # space mono for every card, its bold where text is bold, outfit where there is a big word
 MONO_FONT = f"@font-face{{font-family:Mono;font-weight:400;src:url(data:font/woff2;base64,{b64('space-mono-400.woff2')}) format('woff2')}}"
 BOLD_FONT = f"@font-face{{font-family:Mono;font-weight:700;src:url(data:font/woff2;base64,{b64('space-mono-700.woff2')}) format('woff2')}}"
@@ -52,6 +133,7 @@ def disp_width(text, size):
 def fit(text, room, largest):
     """The largest size up to `largest` at which text fits in `room`."""
     return min(largest, room / (disp_width(text, 1) or 1))
+
 
 # the DS dot matrix from the contact and profile banners, drawn here as blocks
 DOTS = [
@@ -97,6 +179,9 @@ def blink(dur="1s"):
     return f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="{dur}" repeatCount="indefinite" calcMode="discrete"/>'
 
 
+TYPE, DELETE, HOLD, GAP = 0.11, 0.055, 1.8, 0.45
+
+
 def typing(commands, tx, py, cw, size, fill, cursor_fill, idp):
     """The prompt that types a command, holds it, deletes it and moves on (like the sites' tab title)."""
     windows, now = [], 0.0
@@ -128,13 +213,14 @@ def graph_paper(t, y, h, W, mobile=False):
             f'<rect x="0" y="{y}" width="{W}" height="{h}" fill="{t["soft"]}"/><rect x="0" y="{y}" width="{W}" height="{h}" fill="url(#{pid})"/>')
 
 
-def marquee_row(t, theme, W, split, H, mobile=False):
+def marquee_row(t, W, split, H, mobile=False):
     msize, mcw = 22, 13.2
-    phrase_w = len(MARQUEE) * mcw
+    phrase = SITE["marquee"]
+    phrase_w = len(phrase) * mcw
     reps = int(W * 2 / phrase_w) + 2
     my = split + (H - split) / 2 + 8
-    halo = f' stroke="{t["bg"]}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"'
-    text = "".join(mono_text(f"{20 + r * phrase_w:.1f}", f"{my:.1f}", MARQUEE, msize, mcw, t["fg"], halo) for r in range(reps))
+    halo = f' stroke="{t["soft"]}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"'
+    text = "".join(mono_text(f"{20 + r * phrase_w:.1f}", f"{my:.1f}", phrase, msize, mcw, t["fg"], halo) for r in range(reps))
     cid = "mmq" if mobile else "mq"
     return (f'<clipPath id="{cid}"><rect x="1" y="{split + .5}" width="{W - 2}" height="{H - split - 1.5}"/></clipPath>'
             f'<g clip-path="url(#{cid})">{graph_paper(t, split, H - split, W, mobile)}'
@@ -144,21 +230,14 @@ def marquee_row(t, theme, W, split, H, mobile=False):
 
 # ---------------------------------------------------------------- banner
 
-PROMPT = "dias@docs:~$ "
-# what you'd type in the docs folder, typed and deleted like the tab title on the sites
-COMMANDS = ["less homelab.md", "ls ~/docs", "grep '^##' slashyos.md", "zensical serve", "git push"]
-TYPE, DELETE, HOLD, GAP = 0.11, 0.055, 1.8, 0.45
-MARQUEE = "WEBSITE * CONTACT * BLOG * SLASHYOS * HOMELAB * DS NETWORK * "
-TITLE = "DOCUMENTATION"
-
-
-def banner(t, theme):
+def banner(t):
     W, H = 1200, 400
     split = 320
     cw, size = 15.6, 26
     px, py = 390, 92
     ty = 202
-    tx = px + len(PROMPT) * cw
+    prompt, title = SITE["prompt"], SITE["title"]
+    tx = px + len(prompt) * cw
 
     # the DS logo in blocks: they pop in along the diagonal, then flicker now and then
     blocks = []
@@ -174,15 +253,16 @@ def banner(t, theme):
     """
 
     # the title in outfit, sized to fit, with two sliced echoes that glitch sideways every few seconds
-    tsize = fit(TITLE, W - 386 - 40, 86)
+    tsize = fit(title, W - 386 - 40, 86)
     cap = ty - tsize * .7
     tattr = f'font-family="{DISPLAY}" font-size="{tsize:.1f}" font-weight="900"'
+    a_y, a_h, b_y, b_h = cap - 2, tsize * .24, cap + tsize * .42, tsize * .16
     title_svg = f"""
-    <clipPath id="sliceA"><rect x="380" y="{cap - 2:.1f}" width="800" height="{tsize * .24:.1f}"/></clipPath>
-    <clipPath id="sliceB"><rect x="380" y="{cap + tsize * .42:.1f}" width="800" height="{tsize * .16:.1f}"/></clipPath>
-    <text x="386" y="{ty}" {tattr} fill="{t['fg']}" class="title">{TITLE}</text>
-    <g clip-path="url(#sliceA)"><rect class="echoA" x="380" y="{cap - 2:.1f}" width="800" height="{tsize * .24:.1f}" fill="{t['bg']}"/><text class="echoA" x="386" y="{ty}" {tattr} fill="{t['echo']}">{TITLE}</text></g>
-    <g clip-path="url(#sliceB)"><rect class="echoB" x="380" y="{cap + tsize * .42:.1f}" width="800" height="{tsize * .16:.1f}" fill="{t['bg']}"/><text class="echoB" x="386" y="{ty}" {tattr} fill="{t['fg']}">{TITLE}</text></g>
+    <clipPath id="sliceA"><rect x="380" y="{a_y:.1f}" width="800" height="{a_h:.1f}"/></clipPath>
+    <clipPath id="sliceB"><rect x="380" y="{b_y:.1f}" width="800" height="{b_h:.1f}"/></clipPath>
+    <text x="386" y="{ty}" {tattr} fill="{t['fg']}" class="title">{esc(title)}</text>
+    <g clip-path="url(#sliceA)"><rect class="echoA" x="380" y="{a_y:.1f}" width="800" height="{a_h:.1f}" fill="{t['bg']}"/><text class="echoA" x="386" y="{ty}" {tattr} fill="{t['echo']}">{esc(title)}</text></g>
+    <g clip-path="url(#sliceB)"><rect class="echoB" x="380" y="{b_y:.1f}" width="800" height="{b_h:.1f}" fill="{t['bg']}"/><text class="echoB" x="386" y="{ty}" {tattr} fill="{t['fg']}">{esc(title)}</text></g>
     """
     title_css = """
       .title { animation: rise .8s .3s cubic-bezier(.2,.8,.2,1) both; }
@@ -194,50 +274,40 @@ def banner(t, theme):
       @keyframes glitchB { 0%, 100% { opacity: 0; transform: none; } 81% { opacity: 1; transform: translateX(-16px); } 84% { opacity: 1; transform: translateX(10px); } 87% { opacity: 0; transform: none; } }
       .sub { animation: rise .7s 1s cubic-bezier(.2,.8,.2,1) both; }
     """
-    sub = [
-        mono_text(390, 250, "project write-ups · docs.errornoslash.be", 24, 14.4, t["text"]),
-        mono_text(390, 286, "zensical · github pages · pages cms", 24, 14.4, t["text"]),
-    ]
+    sub = [mono_text(390, 250 + 36 * i, line, 24, 14.4, t["text"]) for i, line in enumerate(SITE["sub"])]
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W + 10} {H + 10}" role="img" aria-label="Documentation - project write-ups at docs.errornoslash.be">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W + 10} {H + 10}" role="img" aria-label="{esc(SITE['label'])}">
   <style>{FONTS}{block_css}{title_css}</style>
   <rect x="9.5" y="9.5" width="{W}" height="{H}" fill="{t['line']}"/>
   <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{t['bg']}" stroke="{t['line']}"/>
   <line x1="0" y1="{split}" x2="{W}" y2="{split}" stroke="{t['line']}"/>
   <line x1="340" y1="40" x2="340" y2="{split - 40}" stroke="{t['line']}"/>
   <g>{''.join(blocks)}</g>
-  {mono_text(px, py, PROMPT, size, cw, t['text'])}
-  {typing(COMMANDS, tx, py, cw, size, t['fg'], t['text'], 'cmd')}
+  {mono_text(px, py, prompt, size, cw, t['text'])}
+  {typing(SITE['commands'], tx, py, cw, size, t['fg'], t['text'], 'cmd')}
   {title_svg}
   <g class="sub">{''.join(sub)}</g>
-  {marquee_row(t, theme, W, split, H)}
+  {marquee_row(t, W, split, H)}
 </svg>
 """
 
 
 # ---------------------------------------------------------------- terminal
 
-SESSION = [
-    ("$", "ls ~/docs"),
-    ("dir", "index.md  websites/  systems/  servers/"),
-    ("$", "less systems/homelab.md"),
-    (">", "HOMELAB · nixos for the machine, docker for the apps, all of it in git"),
-    ("$", "grep '^##' homelab.md"),
-    (">", "## Two repos · ## Secrets · ## The front door · ## Services · ..."),
-    ("$", "zensical build --clean"),
-    (">", "Build finished in 0.4s · no issues found"),
-    ("$", "git push"),
-    (">", "deployed to docs.errornoslash.be by github actions"),
-]
+def window_buttons(t, bar, bs):
+    """The three round buttons of a window's title bar."""
+    return (f'<g fill="none" stroke="{t["text"]}" stroke-width="1.5">'
+            f'<circle cx="{25.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/><circle cx="{47.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/>'
+            f'<circle cx="{69.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/></g>')
 
 
 def terminal(t, session=None, W=1200, cw=14.4, size=24, lh=42, top=96, left=36, bar=44, bs=1.0):
-    SESSION_ = session or SESSION
-    H = top + len(SESSION_) * lh + lh + 16
+    session = session or SITE["session"]
+    H = top + len(session) * lh + lh + 16
     TYPE_T, PAUSE, OUT_PAUSE, END_HOLD = 0.07, 0.35, 0.5, 6.0
 
     events, now = [], 0.9
-    for kind, s in SESSION_:
+    for kind, s in session:
         events.append((kind, s, now))
         now += len(s) * TYPE_T + PAUSE if kind == "$" else OUT_PAUSE
     final_prompt_t = now
@@ -274,15 +344,13 @@ def terminal(t, session=None, W=1200, cw=14.4, size=24, lh=42, top=96, left=36, 
     cursor = (f'<rect x="{left + 2 * cw}" y="{top - size * .83:.1f}" width="{cw * 0.9:.1f}" height="{size * 1.08:.1f}" fill="{t["text"]}">'
               f'{discrete("x", clean(cursor_x), cycle)}{discrete("y", clean(cursor_y), cycle)}{blink()}</rect>')
 
-    title = "dias@docs: ~"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="A terminal: the docs folder, a page, its headings, the build and the deploy">
+    title = SITE["term_title"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(SITE['term_label'])}">
   <style>{MONO_FONT}{BOLD_FONT}</style>
   <rect x="9.5" y="9.5" width="{W - 10}" height="{H - 10}" fill="{t['line']}"/>
   <rect x="0.5" y="0.5" width="{W - 10}" height="{H - 10}" fill="{t['bg']}" stroke="{t['line']}"/>
   <rect x="0.5" y="0.5" width="{W - 10}" height="{bar}" fill="{t['soft']}" stroke="{t['line']}"/>
-  <g fill="none" stroke="{t['text']}" stroke-width="1.5">
-    <circle cx="{25.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/><circle cx="{47.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/><circle cx="{69.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/>
-  </g>
+  {window_buttons(t, bar, bs)}
   {mono_text((W - 10) / 2 - len(title) * 5.4 * bs, bar / 2 + 6 * bs, title, 17 * bs, 10.8 * bs, t['text'])}
   {''.join(lines)}
   {cursor}
@@ -312,9 +380,7 @@ def window(t, W, H, title, body, label, shadow=10, bar=44, right="", vbw=None, o
   <rect x="{shadow - .5}" y="{shadow - .5}" width="{w}" height="{h}" fill="{t['line']}"/>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" fill="{t['bg']}" stroke="{t['line']}"/>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{bar}" fill="{t['soft']}" stroke="{t['line']}"/>
-  <g fill="none" stroke="{t['text']}" stroke-width="1.5">
-    <circle cx="{25.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/><circle cx="{47.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/><circle cx="{69.5 * bs:.1f}" cy="{bar / 2:.1f}" r="{5.5 * bs:.1f}"/>
-  </g>
+  {window_buttons(t, bar, bs)}
   {mono_text(w / 2 - len(title) * 5.4 * bs, bar / 2 + 6 * bs, title, 17 * bs, 10.8 * bs, t['text'])}
   {right}
   {body}
@@ -323,28 +389,19 @@ def window(t, W, H, title, body, label, shadow=10, bar=44, right="", vbw=None, o
 """
 
 
-PAGES = [
-    ("01", "website", "docs.errornoslash.be/personal-website", "the portfolio: four screens, no build step", "docs/personal-website.md"),
-    ("02", "contact", "docs.errornoslash.be/contact", "the link page and its little terminal", "docs/contact.md"),
-    ("03", "blog", "docs.errornoslash.be/blog", "zola, the terminus theme and my own look", "docs/blog.md"),
-    ("04", "slashyos", "docs.errornoslash.be/slashyos", "my nixos flake for desktop and laptop", "docs/slashyos.md"),
-    ("05", "homelab", "docs.errornoslash.be/homelab", "nixos, docker, sops and tailscale", "docs/homelab.md"),
-    ("06", "network", "docs.errornoslash.be/ds-network", "the minecraft network and its whitelist", "docs/ds-network.md"),
-]
-
-
 def page_card(t, num, name, url, desc, src, side="left"):
     W, H = 595, 300
     num_svg = mono_text(W - 10 - 22 - len(num) * 12, 28, num, 20, 12, t["fg"], ' font-weight="700"')
     acw = min(12.6, (W - 10 - 64) / (len(url) + 2))
     body = [
-        f'<text x="30" y="128" font-family="{DISPLAY}" font-size="{fit(name, W - 10 - 60, 72):.1f}" font-weight="900" fill="{t["fg"]}">{name}</text>',
+        f'<text x="30" y="128" font-family="{DISPLAY}" font-size="{fit(name, W - 10 - 60, 72):.1f}" font-weight="900" fill="{t["fg"]}">{esc(name)}</text>',
         mono_text(32, 172, url + " ↗", acw / .6, acw, t["fg"]),
-        mono_text(32, 208, desc, 18, 10.8, t["text"]),
+        mono_text(32, 208, desc, 18, min(10.8, (W - 10 - 64) / len(desc)), t["text"]),
         f'<line x1="30" y1="232" x2="{W - 40}" y2="232" stroke="{t["line"]}" stroke-dasharray="4 6"/>',
-        mono_text(32, 264, "src  " + src, 17, 10.2, t["text"]),
+        mono_text(32, 264, "src  " + src, 17, min(10.2, (W - 10 - 64) / (len(src) + 5)), t["text"]),
     ]
-    return window(t, W, H, f"~/docs/{name}", "".join(body), f"{name}: {desc}", right=num_svg, vbw=600, ox=0 if side == "left" else 5, fonts=FONTS)
+    return window(t, W, H, f"{SITE['page_dir']}/{name}", "".join(body), f"{name}: {desc}", right=num_svg, vbw=600,
+                  ox=0 if side == "left" else 5, fonts=FONTS)
 
 
 def text_window(t, title, rows, label, cursor_prompt=True, W=1200, cw=14.4, size=24, lh=42, gap=14, top=96, left=36, keychars=13, bar=44, bs=1.0):
@@ -384,47 +441,6 @@ def text_window(t, title, rows, label, cursor_prompt=True, W=1200, cw=14.4, size
     return window(t, W, H, title, "".join(out), label, bar=bar, bs=bs)
 
 
-def how_it_works(t):
-    rows = [
-        ("$", "cat how-it-works.md"),
-        ("#", "# markdown in, a docs site out, on every push"),
-        ("kv", ("write", "markdown in docs/ · an editor or pages cms")),
-        ("kv", ("build", "zensical · in github actions")),
-        ("kv", ("look", "extra.css + overrides/ · my other sites")),
-        ("kv", ("deploy", "github pages · docs.errornoslash.be")),
-        ("$link", "open docs.errornoslash.be ↗"),
-    ]
-    return text_window(t, "dias@docs: ~/docs", rows, "How it works: markdown, Zensical, the look of the other sites, GitHub Pages")
-
-
-def zensical_toml(t):
-    rows = [
-        ("$", "cat zensical.toml"),
-        ("kv", ("site_name", "Documentation")),
-        ("kv", ("fonts", "outfit + space mono, served by the site")),
-        ("kv", ("nav", "the docs folder, drawn as a tree")),
-        ("kv", ("palette", "dark #040507 · light #e4e4e4")),
-        ("kv", ("features", "instant pages · search · footer links")),
-    ]
-    return text_window(t, "dias@docs: ~/docs", rows, "zensical.toml: the site name, fonts, menu, colours and features")
-
-
-LINKS = [
-    ("docs", "docs ↗"),
-    ("deploys", "deploys ↗"),
-    ("zensical", "zensical ↗"),
-]
-
-FOOTER = [
-    ("copy", "©Dias Stas"),
-    ("website", "website ↗"),
-    ("blog", "blog ↗"),
-    ("contact", "contact ↗"),
-    ("gitlab", "gitlab ↗"),
-    ("mastodon", "mastodon ↗"),
-]
-
-
 def pill(t, text, inverted=False):
     cw, size, pad, sh = 13.2, 22, 22, 5
     w = len(text) * cw + pad * 2
@@ -442,9 +458,6 @@ def pill(t, text, inverted=False):
 """
 
 
-MOTD = "Project write-ups that outgrew their READMEs end up here."
-
-
 def motd(t):
     """The tagline under the banner: a bordered row with a `$ cat motd` cell."""
     W, sh = 1200, 10
@@ -452,10 +465,11 @@ def motd(t):
     cw, size = 14.4, 24
     cell = 236
     label = "$ cat motd"
+    text = SITE["motd"]
     tx = cell + 24
-    tw = len(MOTD) * cw
+    tw = len(text) * cw
     top = 34
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h + sh + top}" role="img" aria-label="{esc(MOTD)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h + sh + top}" role="img" aria-label="{esc(text)}">
   <style>{MONO_FONT}{BOLD_FONT}{RISE}</style>
   <g transform="translate(0 {top})"><g class="rise">
   <rect x="{sh - .5}" y="{sh - .5}" width="{w}" height="{h}" fill="{t['line']}"/>
@@ -463,7 +477,7 @@ def motd(t):
   <rect x="0.5" y="0.5" width="{cell}" height="{h - 1}" fill="{t['soft']}" stroke="{t['line']}"/>
   {mono_text(26, h / 2 + 8, label, size, cw, t['text'])}
   {blink_cursor(26 + len(label) * cw + 6, h / 2 - 12, cw * .9, 26, t['text'])}
-  {mono_text(tx, h / 2 + 8, MOTD, size, cw * min(1, (w - tx - 24) / tw), t['fg'], ' font-weight="700"')}
+  {mono_text(tx, h / 2 + 8, text, size, cw * min(1, (w - tx - 24) / tw), t['fg'], ' font-weight="700"')}
   </g></g>
 </svg>
 """
@@ -476,58 +490,17 @@ def motd(t):
 MW = 600
 M = dict(W=MW, cw=13.2, size=22, lh=38, top=88, left=26, bar=50, bs=1.3)
 
-SESSION_M = [
-    ("$", "ls ~/docs"),
-    ("dir", "index.md  websites/  systems/"),
-    ("$", "less homelab.md"),
-    (">", "HOMELAB · nixos, docker, git"),
-    ("$", "grep '^##' homelab.md"),
-    (">", "## Two repos · ## Secrets · ..."),
-    ("$", "zensical build --clean"),
-    (">", "Build finished in 0.4s"),
-    ("$", "git push"),
-    (">", "deployed to docs.errornoslash.be"),
-]
-
-
-def terminal_m(t):
-    return terminal(t, session=SESSION_M, **M)
-
-
-def how_it_works_m(t):
-    rows = [
-        ("$", "cat how-it-works.md"),
-        ("#", "# markdown in, a site out"),
-        ("kv", ("write", "markdown, pages cms")),
-        ("kv", ("build", "zensical")),
-        ("kv", ("look", "my other sites")),
-        ("kv", ("deploy", "github pages")),
-        ("$link", "open docs.errornoslash.be ↗"),
-    ]
-    return text_window(t, "~/docs", rows, "How it works", keychars=8, gap=12, **M)
-
-
-def zensical_toml_m(t):
-    rows = [
-        ("$", "cat zensical.toml"),
-        ("kv", ("site_name", "Documentation")),
-        ("kv", ("fonts", "outfit + mono")),
-        ("kv", ("nav", "a file tree")),
-        ("kv", ("palette", "#040507 #e4e4e4")),
-    ]
-    return text_window(t, "dias@docs: ~", rows, "zensical.toml", keychars=11, gap=12, **M)
-
 
 def motd_m(t):
     W, sh, top = MW, 8, 22
     w = W - sh
-    lines = ["Project write-ups that", "outgrew their READMEs", "end up here."]
+    lines = SITE["motd_m"]
     cw, size, lh = 15.6, 26, 40
     head = 60
     h = head + 26 + len(lines) * lh
     label = "$ cat motd"
-    body = "".join(mono_text(26, head + 22 + (i + 1) * lh - 10, ln, size, cw, t["fg"], ' font-weight="700"') for i, ln in enumerate(lines))
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h + sh + top}" role="img" aria-label="{esc(MOTD)}">
+    body = "".join(mono_text(26, head + 22 + (i + 1) * lh - 10, ln, size, min(cw, (w - 52) / len(ln)), t["fg"], ' font-weight="700"') for i, ln in enumerate(lines))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h + sh + top}" role="img" aria-label="{esc(SITE['motd'])}">
   <style>{MONO_FONT}{BOLD_FONT}{RISE}</style>
   <g transform="translate(0 {top})"><g class="rise">
   <rect x="{sh - .5}" y="{sh - .5}" width="{w}" height="{h}" fill="{t['line']}"/>
@@ -541,30 +514,30 @@ def motd_m(t):
 """
 
 
-def banner_m(t, theme):
+def banner_m(t):
     W, H, split = MW, 420, 352
     k = 0.8
     ox, oy = 30 - (99 - 8) * k, 40 - (115 - 8) * k
     blocks = "".join(f'<rect x="{ox + (x - 8) * k:.1f}" y="{oy + (y - 8) * k:.1f}" width="{16 * k:.1f}" height="{16 * k:.1f}"/>' for x, y in DOTS)
-    tattr = f'font-family="{DISPLAY}" font-size="{fit(TITLE, W - 234 - 24, 58):.1f}" font-weight="900"'
+    title = SITE["title"]
+    tattr = f'font-family="{DISPLAY}" font-size="{fit(title, W - 234 - 24, 58):.1f}" font-weight="900"'
     cw, size, py = 14.4, 24, 292
-    tx = 30 + len(PROMPT) * cw
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W + 8} {H + 8}" role="img" aria-label="Documentation - project write-ups at docs.errornoslash.be">
+    prompt = SITE["prompt"]
+    tx = 30 + len(prompt) * cw
+    sub = "".join(mono_text(30, 202 + 36 * i, line, 24, min(14.4, (W - 60) / len(line)), t['text']) for i, line in enumerate(SITE["sub_m"]))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W + 8} {H + 8}" role="img" aria-label="{esc(SITE['label'])}">
   <style>{FONTS}{RISE} .d {{ fill: {t['fg']}; }}</style>
   <rect x="7.5" y="7.5" width="{W}" height="{H}" fill="{t['line']}"/>
   <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="{t['bg']}" stroke="{t['line']}"/>
   <line x1="0" y1="{split}" x2="{W}" y2="{split}" stroke="{t['line']}"/>
   <g class="d">{blocks}</g>
   <line x1="214" y1="40" x2="214" y2="128" stroke="{t['line']}"/>
-  <text x="234" y="106" {tattr} fill="{t['fg']}" class="rise">{TITLE}</text>
+  <text x="234" y="106" {tattr} fill="{t['fg']}" class="rise">{esc(title)}</text>
   <line x1="30" y1="160" x2="{W - 30}" y2="160" stroke="{t['line']}" stroke-dasharray="4 6"/>
-  <g class="rise">
-  {mono_text(30, 202, "project write-ups", 24, 14.4, t['text'])}
-  {mono_text(30, 238, "zensical · github pages", 24, 14.4, t['text'])}
-  </g>
-  {mono_text(30, py, PROMPT, size, cw, t['text'])}
-  {typing(COMMANDS, tx, py, cw, size, t['fg'], t['text'], 'mcmd')}
-  {marquee_row(t, theme, W, split, H, mobile=True)}
+  <g class="rise">{sub}</g>
+  {mono_text(30, py, prompt, size, cw, t['text'])}
+  {typing(SITE['commands_m'], tx, py, cw, size, t['fg'], t['text'], 'mcmd')}
+  {marquee_row(t, W, split, H, mobile=True)}
 </svg>
 """
 
@@ -574,29 +547,43 @@ def page_card_m(t, num, name, url, side="left"):
     W, H, bar = 595, 300, 60
     num_svg = mono_text(W - 10 - 24 - len(num) * 15.6, bar / 2 + 9, num, 26, 15.6, t["fg"], ' font-weight="700"')
     acw = min(21.6, (W - 10 - 60) / (len(url) + 2))
-    body = (f'<text x="28" y="{bar + 120}" font-family="{DISPLAY}" font-size="{fit(name, W - 10 - 56, 104):.1f}" font-weight="900" fill="{t["fg"]}">{name}</text>'
+    body = (f'<text x="28" y="{bar + 120}" font-family="{DISPLAY}" font-size="{fit(name, W - 10 - 56, 104):.1f}" font-weight="900" fill="{t["fg"]}">{esc(name)}</text>'
             + mono_text(30, bar + 196, url + " ↗", acw / .6, acw, t["fg"]))
-    return window(t, W, H, "~/" + name, body, f"{name}: {url}", bar=bar, bs=1.4, right=num_svg, vbw=600, ox=0 if side == "left" else 5, fonts=FONTS)
+    return window(t, W, H, "~/" + name, body, f"{name}: {url}", bar=bar, bs=1.4, right=num_svg, vbw=600,
+                  ox=0 if side == "left" else 5, fonts=FONTS)
 
+
+# the footer row, the same under every README
+FOOTER = [
+    ("copy", "©Dias Stas"),
+    ("website", "website ↗"),
+    ("blog", "blog ↗"),
+    ("contact", "contact ↗"),
+    ("gitlab", "gitlab ↗"),
+    ("mastodon", "mastodon ↗"),
+]
+
+
+# ---------------------------------------------------------------- write them all
 
 if __name__ == "__main__":
     for name, theme in THEMES.items():
-        (OUT / f"banner-{name}.svg").write_text(banner(theme, name))
-        (OUT / f"banner-m-{name}.svg").write_text(banner_m(theme, name))
+        (OUT / f"banner-{name}.svg").write_text(banner(theme))
+        (OUT / f"banner-m-{name}.svg").write_text(banner_m(theme))
         (OUT / f"motd-{name}.svg").write_text(motd(theme))
         (OUT / f"motd-m-{name}.svg").write_text(motd_m(theme))
         (OUT / f"terminal-{name}.svg").write_text(terminal(theme))
-        (OUT / f"terminal-m-{name}.svg").write_text(terminal_m(theme))
-        (OUT / f"how-it-works-{name}.svg").write_text(how_it_works(theme))
-        (OUT / f"how-it-works-m-{name}.svg").write_text(how_it_works_m(theme))
-        (OUT / f"zensical-toml-{name}.svg").write_text(zensical_toml(theme))
-        (OUT / f"zensical-toml-m-{name}.svg").write_text(zensical_toml_m(theme))
-        for i, (num, page, url, desc, src) in enumerate(PAGES):
+        (OUT / f"terminal-m-{name}.svg").write_text(terminal(theme, session=SITE["session_m"], **M))
+        # the two windows under the page cards (how-it-works.md and the site's config or style file)
+        for key, win in SITE["windows"].items():
+            (OUT / f"{key}-{name}.svg").write_text(text_window(theme, win["title"], win["rows"], win["label"], keychars=win.get("keychars", 13)))
+            (OUT / f"{key}-m-{name}.svg").write_text(text_window(theme, win["title_m"], win["rows_m"], win["label"], keychars=win.get("keychars_m", 11), gap=12, **M))
+        for i, (num, page, url, desc, src) in enumerate(SITE["pages"]):
             side = "left" if i % 2 == 0 else "right"
             (OUT / f"page-{page}-{name}.svg").write_text(page_card(theme, num, page, url, desc, src, side))
             (OUT / f"page-{page}-m-{name}.svg").write_text(page_card_m(theme, num, page, url, side))
-        for key, text in LINKS:
-            (OUT / f"link-{key}-{name}.svg").write_text(pill(theme, text, inverted=key == "docs"))
+        for i, (key, text) in enumerate(SITE["links"]):
+            (OUT / f"link-{key}-{name}.svg").write_text(pill(theme, text, inverted=i == 0))
         for key, text in FOOTER:
             (OUT / f"footer-{key}-{name}.svg").write_text(pill(theme, text, inverted=key == "copy"))
     print("ok")

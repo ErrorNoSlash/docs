@@ -7,9 +7,7 @@
   <rect x="9.5" y="9.5" width="585" height="290" fill="#525252"/>
   <rect x="0.5" y="0.5" width="584" height="289" fill="#040507" stroke="#525252"/>
   <rect x="0.5" y="0.5" width="584" height="44" fill="#1c1c1c" stroke="#525252"/>
-  <g fill="none" stroke="#AEB5B8" stroke-width="1.5">
-    <circle cx="25.5" cy="22.0" r="5.5"/><circle cx="47.5" cy="22.0" r="5.5"/><circle cx="69.5" cy="22.0" r="5.5"/>
-  </g>
+  <g fill="none" stroke="#AEB5B8" stroke-width="1.5"><circle cx="25.5" cy="22.0" r="5.5"/><circle cx="47.5" cy="22.0" r="5.5"/><circle cx="69.5" cy="22.0" r="5.5"/></g>
   <text x="233.1" y="28.0" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17.0" fill="#AEB5B8" textLength="118.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">~/docs/blog</text>
   <text x="539" y="28" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="20" fill="#ffffff" textLength="24.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve" font-weight="700">03</text>
   <text x="30" y="128" font-family="Disp, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="72.0" font-weight="900" fill="#ffffff">blog</text><text x="32" y="172" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="21.0" fill="#ffffff" textLength="340.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">docs.errornoslash.be/blog ↗</text><text x="32" y="208" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" fill="#AEB5B8" textLength="432.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">zola, the terminus theme and my own look</text><line x1="30" y1="232" x2="555" y2="232" stroke="#525252" stroke-dasharray="4 6"/><text x="32" y="264" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" fill="#AEB5B8" textLength="173.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">src  docs/blog.md</text>

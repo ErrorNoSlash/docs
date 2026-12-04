@@ -7,9 +7,7 @@
   <rect x="9.5" y="9.5" width="585" height="290" fill="#525252"/>
   <rect x="0.5" y="0.5" width="584" height="289" fill="#040507" stroke="#525252"/>
   <rect x="0.5" y="0.5" width="584" height="60" fill="#1c1c1c" stroke="#525252"/>
-  <g fill="none" stroke="#AEB5B8" stroke-width="1.5">
-    <circle cx="35.7" cy="30.0" r="7.7"/><circle cx="66.5" cy="30.0" r="7.7"/><circle cx="97.3" cy="30.0" r="7.7"/>
-  </g>
+  <g fill="none" stroke="#AEB5B8" stroke-width="1.5"><circle cx="35.7" cy="30.0" r="7.7"/><circle cx="66.5" cy="30.0" r="7.7"/><circle cx="97.3" cy="30.0" r="7.7"/></g>
   <text x="224.46" y="38.4" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="23.799999999999997" fill="#AEB5B8" textLength="136.1" lengthAdjust="spacingAndGlyphs" xml:space="preserve">~/homelab</text>
   <text x="529.8" y="39.0" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" fill="#ffffff" textLength="31.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" font-weight="700">05</text>
   <text x="28" y="180" font-family="Disp, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="104.0" font-weight="900" fill="#ffffff">homelab</text><text x="30" y="256" font-family="Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="29.166666666666668" fill="#ffffff" textLength="525.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">docs.errornoslash.be/homelab ↗</text>
