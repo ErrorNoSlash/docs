@@ -37,7 +37,7 @@ More sections land here as projects mature.
 ├── .github/workflows/docs.yml # build & deploy pipeline
 ├── overrides/
 │   ├── main.html              # adds the preloader, cursor and rotate notice of my other sites
-│   └── partials/copyright.html # the footer bar of my other sites
+│   └── partials/copyright.html # the name and year in the footer bar
 └── docs/
     ├── index.md               # welcome page
     ├── personal-website.md    # the portfolio
@@ -51,6 +51,6 @@ More sections land here as projects mature.
     │   ├── preloader.js       # the blog's preloader (unchanged copy)
     │   ├── cursor.js          # the blog's cursor (unchanged copy)
     │   ├── theme.js           # the theme switch, as a circle like on my other sites
-    │   └── docs.js            # the footer bar: the year and "top"
+    │   └── docs.js            # the year in the footer bar
     └── assets/                # logo, favicon, banner, fonts
 ```

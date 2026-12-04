@@ -96,7 +96,6 @@ features = [
     # "navigation.expand",
 
     # next/previous page links in the footer
-    "navigation.footer",
 
     # attach index pages directly to sections
     "navigation.indexes",

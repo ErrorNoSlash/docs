@@ -590,147 +590,27 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
     border-bottom-color: var(--line-color);
 }
 
-/* PREVIOUS / NEXT: the blog's "more posts" cards, square cells with the direction small on top */
-/* the two cards side by side, a gap between them */
-.md-footer__inner {
-    gap: 1rem;
-    padding: 1rem 0.8rem;
-}
-
-/* one card: the surface colour inside the site's line */
-.md-footer__link {
-    flex: 1 1 0;
-    margin: 0;
-    padding: 0.6rem 0.8rem;
-    border: var(--line);
-    background-color: var(--surface);
-    transition: border-color 0.15s;
-
-    /* pointing at a card or tabbing to it: its line takes the text colour, nothing moves */
-    &:is(:hover, :focus-visible) {
-        border-color: var(--foreground);
-        opacity: 1;
-    }
-}
-
-/* the arrow buttons go, the direction says it */
-.md-footer__button {
-    display: none;
-}
-
-/* the direction and the name, one under the other, over the whole card */
-.md-footer__title {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    flex-grow: 1;
-}
-
-/* "previous" or "next": small mono capitals on the first line */
-.md-footer__direction {
-    position: static;
-    display: block;
-    font: 700 0.55rem / 1.6 var(--font-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.65;
-}
-
-/* the page's name: heavy, in capitals, like the names on the blog's cards */
-.md-footer__title .md-ellipsis {
-    font: 900 0.9rem / 1.3 var(--font-display);
-    text-transform: uppercase;
-}
-
-/* the next page's card lines up on the right, like its arrow did */
-.md-footer__link--next .md-footer__title {
-    text-align: right;
-}
-
-/* phones: zensical hides the previous page's name there; the cards stack instead, both names whole */
-@media screen and (max-width: 44.984375em) {
-    .md-footer__inner {
-        flex-direction: column;
-    }
-
-    /* both cards over the whole width, as tall as their text (not grown from nothing, as in a row) */
-    .md-footer__inner .md-footer__link {
-        flex: none;
-        width: auto;
-        margin: 0;
-    }
-
-    /* the previous page's name shows again */
-    .md-footer__link--prev .md-footer__title {
-        display: block;
-    }
-}
-
-/* FOOTER (partials/copyright.html): the socials as a row of square cells, then the footer bar of the
-   other sites. a 16px base, so it comes out as big as there */
+/* FOOTER (partials/copyright.html): zensical's own footer, the copyright on the left and the socials on
+   the right, inside the footer bar of the other sites. a 16px base, so it comes out as big as there */
 .md-footer-meta {
-    border-top: var(--line);
+    margin-top: 1.5em;
+    padding: 0.5em 0.875em;
     background-color: var(--background);
     font-size: 16px;
-}
-
-/* the socials above the bar, both in the middle */
-.md-footer-meta__inner {
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 1em;
-    padding: 1.25em 0.875em 0.5em;
 
     /* the narrowest phones: less room on the sides, so the bar keeps its one line */
     @media (max-width: 19.375em) {
         padding-inline: 0.5em;
     }
-}
 
-/* the bar as wide as the page, the theme's own copyright text out of the way */
-.md-copyright {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-}
-
-/* the socials: square cells next to each other that share their lines, like the blog's */
-.md-social {
-    display: flex;
-    gap: 0;
-    padding: 0;
-}
-
-/* one social cell: a square with a thin line */
-.md-social__link {
-    display: grid;
-    place-items: center;
-    width: 2.875em;
-    height: 2.875em;
-    margin: 0;
-    border: var(--line);
-    transition: border-color 0.15s, background-color 0.15s;
-
-    /* every cell after the first loses its left line, so two cells never draw a double line */
-    & + & {
-        border-left: none;
-    }
-
-    /* its icon */
-    & svg {
-        width: 1.125em;
-        max-height: 1.125em;
-        fill: currentColor;
-    }
-
-    /* pointing at a cell or tabbing to it: the surface colour fills it, nothing moves */
-    &:is(:hover, :focus-visible) {
-        background-color: var(--surface);
+    /* where zensical shows its floating "on this page" button, the bar stops above it instead of under it */
+    @media screen and (max-width: 59.984375em) {
+        padding-bottom: 5em;
     }
 }
 
-/* the footer bar: the portfolio's, as it is there (a 16px base, so em here is rem there) */
-.footer-pill {
+/* the bar: one filled pill, the copyright on the left, the socials on the right (the other sites' bar) */
+.md-footer-meta__inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -740,13 +620,6 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
     border-radius: var(--pill-radius);
     background: var(--foreground);
     color: var(--background);
-
-    /* desktop: everything centred in the bar, with even room on both ends */
-    @media (min-width: 761px) {
-        justify-content: center;
-        gap: 1.25em;
-        padding-inline: 0.375em;
-    }
 
     /* the narrowest phones (a folded phone is 280px wide): a little less room, so it still fits on one line */
     @media (max-width: 19.375em) {
@@ -760,13 +633,18 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
         padding: 0.5em;
         border-radius: 1.25em;
     }
+}
 
-    /* each half on one line: the name and the year lined up on their text, the chips side by side */
-    & > span {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.375em;
-    }
+/* the copyright: the name and the year lined up on their text */
+.md-copyright {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375em;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
 
     /* the name: heavy capitals in outfit, like the titles, only small */
     & b {
@@ -780,37 +658,47 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
         font: 400 0.6875em var(--font-mono);
         opacity: 0.55;
     }
+}
 
-    /* a chip in the footer bar: a small pill in the page colours that turns into an outline when pointed at.
-       the text flips halfway through, like the other pills, so the word never fades away */
-    & .footer-chip {
-        padding-inline: 0.65em;
-        border-radius: var(--pill-radius);
-        background: var(--background);
-        box-shadow: inset 0 0 0 var(--line-width) var(--background);
-        color: var(--foreground);
-        font: 700 0.75em / 1.625 var(--font-display);
-        letter-spacing: 0.02em;
-        text-decoration: none;
-        transition: background-color 0.3s, color 0s 0.15s;
+/* the socials: small round chips side by side, like the chips in the other sites' bar */
+.md-social {
+    display: flex;
+    gap: 0.375em;
+    padding: 0;
+}
 
-        /* the narrowest phones: a little slimmer */
-        @media (max-width: 19.375em) {
-            padding-inline: 0.5em;
-        }
+/* one social: a round chip in the page colours that turns into an outline when pointed at, like the
+   other sites' footer chips (the icon flips halfway through, so it never fades away) */
+.md-social__link {
+    display: grid;
+    place-items: center;
+    width: 1.625em;
+    height: 1.625em;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--background);
+    box-shadow: inset 0 0 0 var(--line-width) var(--background);
+    color: var(--foreground);
+    transition: background-color 0.3s, color 0s 0.15s;
 
-        /* reached with the keyboard */
-        &:focus-visible {
+    /* its icon, small in the middle */
+    & svg {
+        width: 0.8125em;
+        max-height: 0.8125em;
+        fill: currentColor;
+    }
+
+    /* reached with the keyboard */
+    &:focus-visible {
+        background: transparent;
+        color: var(--background);
+    }
+
+    /* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
             background: transparent;
             color: var(--background);
-        }
-
-        /* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
-        @media (hover: hover) and (pointer: fine) {
-            &:hover {
-                background: transparent;
-                color: var(--background);
-            }
         }
     }
 }
@@ -1073,12 +961,10 @@ body[data-md-color-scheme="default"] .md-logo img {
         animation: none;
     }
 
-    /* the cursor, the cards and the chips change at once */
+    /* the cursor, the cards and the social chips change at once */
     .cursor-dot,
-    .md-footer__link,
     .md-social__link,
-    .md-typeset .grid.cards > ul > li,
-    .footer-pill .footer-chip {
+    .md-typeset .grid.cards > ul > li {
         transition: none;
     }
 }
