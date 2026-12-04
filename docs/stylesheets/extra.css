@@ -236,13 +236,20 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     padding-block: 0;
 }
 
-/* the logo: a cell of its own with a line on its right */
+/* the logo, then a slash before the site name, like the other sites' ds/ */
 .md-header__button.md-logo {
     display: flex;
     align-items: center;
     margin: 0;
-    padding: 0 0.8rem 0 0.4rem;
-    border-right: var(--line);
+    padding: 0 0.2rem 0 0.4rem;
+
+    /* the slash: small mono, softer than the name */
+    &::after {
+        content: "/";
+        margin-left: 0.5rem;
+        font: 400 0.8rem / 1 var(--font-mono);
+        color: var(--md-default-fg-color--light);
+    }
 }
 
 /* the menu button on smaller screens, the title, the theme button and the search: centred in their cell */
@@ -635,10 +642,12 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
     }
 }
 
-/* the copyright: the name and the year lined up on their text */
+/* the copyright: the name and the year on one baseline. the name's font (outfit) sits the same in every
+   browser; space mono doesn't (lower in firefox), so the year follows the name's baseline instead of being
+   centred on its own */
 .md-copyright {
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.375em;
     width: auto;
     margin: 0;
@@ -653,9 +662,9 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
         text-transform: uppercase;
     }
 
-    /* the year: small mono, faded */
+    /* the year: small mono, faded, a line as tall as its letters so it never makes the bar taller */
     & small {
-        font: 400 0.6875em var(--font-mono);
+        font: 400 0.6875em / 1 var(--font-mono);
         opacity: 0.55;
     }
 }
@@ -947,9 +956,9 @@ body[data-md-color-scheme="default"] .md-logo img {
         border-bottom: var(--line);
     }
 
-    /* the logo cell's line only where the header shows the logo (from tablet width), not next to the menu button */
-    .md-header__button.md-logo {
-        border-right: none;
+    /* no slash where the menu button sits between the logo and the name */
+    .md-header__button.md-logo::after {
+        content: none;
     }
 }
 

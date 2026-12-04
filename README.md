@@ -51,6 +51,7 @@ More sections land here as projects mature.
     │   ├── preloader.js       # the blog's preloader (unchanged copy)
     │   ├── cursor.js          # the blog's cursor (unchanged copy)
     │   ├── theme.js           # the theme switch, as a circle like on my other sites
+    │   ├── search.js          # the search panel in the site's look
     │   └── docs.js            # the year in the footer bar
     └── assets/                # logo, favicon, banner, fonts
 ```
