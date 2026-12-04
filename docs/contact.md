@@ -48,13 +48,13 @@ Contact/
 
 ## Features
 
-### 🎨 Look
+### :lucide-palette: Look
 
 - **A brutalist grid**: the whole page is one sheet of bordered rows.
 - **A huge title** with its letters spread across the row and two sliced echoes on top.
 - **Two fonts, two colours**: Outfit and Space Mono, black and white, light or dark following the system.
 
-### 🖱️ Moving around
+### :lucide-mouse-pointer-2: Moving around
 
 - **Link rows** fill with a circle when you point at them.
 - **A possessed portrait**: moving over the photo turns it into flickering terminal symbols.
@@ -62,7 +62,7 @@ Contact/
 - **Panels**: `who?` and `links?` dim the page and open a panel; close it with the button, ++esc++ or a click outside.
 - **A curtain** wipes between the link page and the shell, after a preloader that only shows once per browser.
 
-### 💻 The shell
+### :lucide-square-terminal: The shell
 
 | Command | Does |
 | ------- | ---- |
@@ -73,14 +73,14 @@ Contact/
 | `home` | back to the link page |
 | `clear` | clears the screen |
 
-### 📱 Phones
+### :lucide-smartphone: Phones
 
 - The layout adapts from small phones to wide screens.
 - A **menu pill** opens a terminal-style menu with the shell and the links as a row of icons.
 - A phone turned sideways gets a "turn your phone upright" screen, in pure CSS.
 - No custom cursor on touch screens.
 
-### 🧩 Extras
+### :lucide-puzzle: Extras
 
 - **Verified on Mastodon** through `rel="me"` links.
 - **Link previews** with Open Graph tags and a 1200×630 image.

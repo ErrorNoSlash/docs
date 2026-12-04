@@ -85,10 +85,10 @@ Everything runs as one Docker stack on `thalamus`, pinned to exact versions:
 
 [join.errornoslash.be](https://join.errornoslash.be) is plain HTML, CSS and JavaScript on GitHub Pages, in the same brutalist style as my other sites but with Minecraft's pixel fonts (**Monocraft** and **Pixelify Sans**).
 
-- 🟢 **Live status** of the proxy and every world: online, players, and who is on. A world I turned off on purpose shows as **OFF** with a reason, an archived world under *archived*.
-- 🧱 **A spinning block panorama** behind the page, and splash texts like the title screen.
-- 📝 **The request form**, and a lookup to see whether your request went through.
-- 📱 Works on every screen, in light and dark.
+- :lucide-activity: **Live status** of the proxy and every world: online, players, and who is on. A world I turned off on purpose shows as **OFF** with a reason, an archived world under *archived*.
+- :lucide-box: **A spinning block panorama** behind the page, and splash texts like the title screen.
+- :lucide-pencil-line: **The request form**, and a lookup to see whether your request went through.
+- :lucide-smartphone: Works on every screen, in light and dark.
 
 ## DS Whitelist plugin
 
@@ -111,7 +111,7 @@ At `mc-api.errornoslash.be/admin/`, but only from the home network or Tailscale;
 
 - Approve or deny requests, add or remove players, **block** someone for good (with a private reason).
 - Switch the whitelist **on** and **off**, and edit the kick message.
-- 🔐 Logging in takes the admin token **and** a 6-digit code from an authenticator app. The token is swapped for a session cookie, every login is pushed to ntfy, and too many wrong tries lock the address out.
+- :lucide-lock: Logging in takes the admin token **and** a 6-digit code from an authenticator app. The token is swapped for a session cookie, every login is pushed to ntfy, and too many wrong tries lock the address out.
 
 ## Ranks
 

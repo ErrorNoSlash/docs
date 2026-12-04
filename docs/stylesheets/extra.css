@@ -443,7 +443,7 @@ body .md-nav--primary .md-nav__item:not(.md-nav__item--section) > .md-nav__link-
 
     /* the star in front */
     &::before {
-        content: "✳\00a0";
+        content: "✳\fe0e\00a0";
     }
 }
 
@@ -494,7 +494,7 @@ body .md-nav--secondary .md-nav__item .md-nav__link--active {
 
     /* the star in front */
     &::before {
-        content: "✳\00a0";
+        content: "✳\fe0e\00a0";
     }
 }
 

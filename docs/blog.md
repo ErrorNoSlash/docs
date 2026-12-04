@@ -60,12 +60,12 @@ The look matches the [personal website](personal-website.md) and the [contact pa
 
 ## Features
 
-- 🔎 **Search** over every post, from an index Zola builds.
-- 🏷️ **Tags and categories**, each with its own page and its own feed.
-- 📰 **RSS/Atom feeds** for the whole blog.
-- 💡 **GitHub-style alerts** in posts (`> [!NOTE]`, `> [!WARNING]`, …), emoji, footnotes at the bottom.
-- 🖼️ **Responsive images** in five widths, loaded lazily.
-- 🌗 **A scheme picker** in the nav, remembered per browser.
+- :lucide-search: **Search** over every post, from an index Zola builds.
+- :lucide-tag: **Tags and categories**, each with its own page and its own feed.
+- :lucide-rss: **RSS/Atom feeds** for the whole blog.
+- :lucide-info: **GitHub-style alerts** in posts (`> [!NOTE]`, `> [!WARNING]`, …), emoji, footnotes at the bottom.
+- :lucide-image: **Responsive images** in five widths, loaded lazily.
+- :lucide-sun-moon: **A scheme picker** in the nav, remembered per browser.
 
 ## Writing a post
 

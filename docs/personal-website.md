@@ -41,14 +41,14 @@ portfolio/
 
 ## Features
 
-### 🎨 Look
+### :lucide-palette: Look
 
 - **Brutalist sheet**: every part of the page is a bordered row, with a sticky nav on top.
 - **Neo-brutalist touches**: cards with hard shadows, tilted stickers, graph paper and tape.
 - **Huge titles**: letters spread across the row with two sliced echoes; any word length fits.
 - **Light and dark**, following the system theme.
 
-### 🖱️ Moving around
+### :lucide-mouse-pointer-2: Moving around
 
 - **A nav that follows you**: the prompt types the command of the screen you're on, its pill lights up and a line fills while you scroll.
 - **Soft snapping**: stop near the start of a screen and the page glides the rest of the way. It never pulls you back, and phones scroll freely.
@@ -57,7 +57,7 @@ portfolio/
 - **A curtain** between pages, after a terminal-style preloader that only shows once per browser.
 - **The tab title** types and deletes small commands, like a shell prompt.
 
-### ✨ Small details
+### :lucide-sparkles: Small details
 
 | Where | Detail |
 | ----- | ------ |
@@ -67,13 +67,13 @@ portfolio/
 | contact | the mail window builds a `$ mail -s "…"` command as you type |
 | contact | a `$ dias --status` window shows my local time in Belgium |
 
-### 📱 Every screen
+### :lucide-smartphone: Every screen
 
 - Tested on 4K, 1440p and 1080p at every Windows scale from 25% to 200%, and on phones from 320px wide up to iPads.
 - On phones, a **menu pill** opens a terminal-style panel with every page and the socials; a phone turned sideways gets a "draai je telefoon rechtop" screen.
 - The donut and the marquees **rest when you can't see them**, so slow laptops stay smooth.
 
-### 🧩 Extras
+### :lucide-puzzle: Extras
 
 - **Verified on Mastodon**: the links carry `rel="me"`, so the profile shows the site with a check mark.
 - **Link previews** with Open Graph tags and a 1200×630 image.

@@ -20,7 +20,7 @@ The NixOS config uses the same layout as [SlashyOS](slashyos.md): features group
 
 ```
 nixos-config/
-├── secrets.yaml                  # 🔐 sops-encrypted: tokens, passwords, API keys
+├── secrets.yaml                  # sops-encrypted: tokens, passwords, API keys
 └── modules/
     └── features/
         └── system/
@@ -75,9 +75,9 @@ There are three levels:
 
 | Level | How | Examples |
 | ----- | --- | -------- |
-| 🌍 **Public** | a normal DNS record and a proxy host | the apps friends and family use, the Minecraft site's API |
-| 🏠 **Home & Tailscale** | the proxy host has the **home & vpn** access list: it allows `10.0.0.0/24` (home), `100.64.0.0/10` and `fd7a:115c:a1e0::/48` (Tailscale IPv4 and IPv6) and blocks everything else | admin pages, like the Minecraft admin page |
-| 🔐 **Home & Tailscale + login** | the access list **and** an [Authentik](https://goauthentik.io) login in front (forward auth) | Achew |
+| :lucide-globe: **Public** | a normal DNS record and a proxy host | the apps friends and family use, the Minecraft site's API |
+| :lucide-house: **Home & Tailscale** | the proxy host has the **home & vpn** access list: it allows `10.0.0.0/24` (home), `100.64.0.0/10` and `fd7a:115c:a1e0::/48` (Tailscale IPv4 and IPv6) and blocks everything else | admin pages, like the Minecraft admin page |
+| :lucide-lock: **Home & Tailscale + login** | the access list **and** an [Authentik](https://goauthentik.io) login in front (forward auth) | Achew |
 
 For the private ones, the DNS record points at the server's **home address** instead of the public one. From the internet the name leads nowhere, at home it goes straight to the server, and over Tailscale it works through the subnet route. The access list is the second lock, in case someone reaches the proxy with that name anyway.
 
@@ -112,7 +112,7 @@ Every app sits on one shared Docker network, `Internal`, together with the proxy
 ## Knowing when something breaks
 
 - **ntfy** pushes to my phone, for example a join request on the Minecraft server (with approve and deny buttons) or a login on its admin page.
-- **Glance** checks every service and shows a ✔ or a warning. Private services are checked over the `Internal` network (`check-url: http://Achew:8000`), not through the proxy, so the access list and logins don't get in the way of the check.
+- **Glance** checks every service and shows a tick or a warning. Private services are checked over the `Internal` network (`check-url: http://Achew:8000`), not through the proxy, so the access list and logins don't get in the way of the check.
 - **Beszel** keeps the history of CPU, memory and disk, so a slow day can be traced back.
 - **Healthchecks** expects regular pings from scheduled jobs, and complains when one doesn't arrive.
 
