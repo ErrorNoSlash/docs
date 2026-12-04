@@ -520,11 +520,6 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         }
     }
 
-    /* the name only as wide as itself, so a folder's slash and the filled page sit right against it */
-    .md-nav--primary .md-nav__link .md-ellipsis {
-        flex: 0 1 auto;
-    }
-
     /* the last row of the folder: └── */
     .md-nav--primary > .md-nav__list > .md-nav__item:last-child > .md-nav__link::before {
         content: "└── ";
@@ -581,11 +576,55 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     }
 }
 
-/* pointing at a menu entry: only the line under its name, nothing moves */
-.md-nav--primary .md-nav__link:is(:hover, :focus-visible) .md-ellipsis {
-    text-decoration: underline;
-    text-decoration-thickness: var(--line-width);
-    text-underline-offset: 0.2em;
+/* a name in the menu only as wide as itself, so a folder's slash, the filled page and the hover caret sit
+   right against it (in the drawer too, where it would stretch across the row) */
+.md-nav--primary .md-nav__link .md-ellipsis {
+    flex: 0 1 auto;
+}
+
+/* the drawer's arrows stay at the end of their rows, now that the names no longer push them there */
+.md-nav--primary .md-nav__link .md-nav__icon {
+    margin-left: auto;
+}
+
+/* pointing at a page in the menu: its branch (or number) lights up and a caret blinks after its name, like
+   the prompt waiting on that file; nothing moves */
+.md-nav--primary .md-nav__item:not(.md-nav__item--section, .md-nav--secondary *) > .md-nav__link:is(:hover, :focus-visible) {
+
+    /* the branch in front (the number in the drawer): as bright as the name */
+    &::before {
+        color: inherit;
+    }
+
+    /* the caret after the name: a block the height of the letters, blinking like the preloader's */
+    &::after {
+        content: "";
+        flex: none;
+        align-self: center;
+        width: 0.5em;
+        height: 1em;
+        /* right after the name, also in the drawer's rows, which spread their parts out (the auto margin takes the room) */
+        margin: 0 auto 0 0.35em;
+        background-color: currentColor;
+        animation: caret-blink 1s steps(1) infinite;
+    }
+}
+
+/* a page you're not on: the name brightens, without the theme's grey band behind the row (the page you're
+   on keeps its filled colours, its caret takes them) */
+.md-nav--primary .md-nav__item:not(.md-nav__item--section, .md-nav--secondary *) > .md-nav__link:not(.md-nav__link--active):is(:hover, :focus-visible) {
+    background-color: transparent;
+    color: var(--foreground);
+}
+
+/* its folder lights up with it, so the whole path from ~/docs down to the file shows */
+.md-nav--primary .md-nav__item--section:has(> .md-nav > .md-nav__list > .md-nav__item > .md-nav__link:is(:hover, :focus-visible)) > .md-nav__link {
+    color: var(--foreground);
+
+    /* the folder's own branch */
+    &::before {
+        color: var(--foreground);
+    }
 }
 
 /* ON THIS PAGE: the page's headings as a grep would list them (## and ###), a ▸ at the one you're reading */
@@ -1145,8 +1184,8 @@ html .md-footer-meta.md-typeset .md-social__link:focus-visible {
     }
 }
 
-/* CURSOR (the blog's, mouse only): one small square right on the pointer (javascripts/cursor.js). in px,
-   the same size as there */
+/* CURSOR (mouse only, the same on the blog and the docs; cursor.js): a small square on the pointer, a thin
+   frame round it over things you can click, a text caret over text. in px, so it is the same size on both */
 .cursor-dot {
     display: none;
     pointer-events: none;
@@ -1154,33 +1193,80 @@ html .md-footer-meta.md-typeset .md-social__link:focus-visible {
     top: 0;
     left: 0;
     z-index: var(--z-cursor);
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    /* inverts what is under it, so it shows on light and dark parts alike; a filter on its own few
-       pixels, not a blend mode, so the browser does not redraw the whole page every frame */
-    -webkit-backdrop-filter: invert(1);
-    backdrop-filter: invert(1);
+    /* only a point: the shapes are drawn by its two halves below, centred on it */
+    width: 0;
+    height: 0;
     will-change: transform;
-    /* it's a popover (cursor.js, to stay over the search panel in the top layer): none of the browser's popover box */
+    /* it's a popover (cursor.js, to stay over menus and search in the top layer): none of the browser's popover box */
     inset: 0 auto auto 0;
+    margin: 0;
     padding: 0;
     border: 0;
     overflow: visible;
     background: none;
-    /* only width, height and margin animate, and only briefly */
-    transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s;
 }
 
-/* over a link or button: the square grows a little, nothing else changes */
-body.cursor-on-link .cursor-dot {
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
+/* both halves invert what is under them, so they show on light and dark parts alike; a filter on their own
+   few pixels, not a blend mode, so the browser does not redraw the whole page every frame */
+.cursor-dot::before,
+.cursor-dot::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    /* only size, place, fade and the press animate, and only briefly */
+    transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s, transform 0.1s;
 }
 
-/* mouse only: the real cursor hides once the custom one has appeared, also on the page edges left and
-   right of the body (that part belongs to the html element) */
+/* the square itself */
+.cursor-dot::after {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+}
+
+/* the frame: a 1px outline (the clip cuts a hole the size of its inside), folded into the square at rest */
+.cursor-dot::before {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 1px, 1px 1px);
+}
+
+/* over a link or button: the frame opens round the pointer */
+.cursor-dot[data-mode="link"]::before {
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    opacity: 1;
+}
+
+/* and the square shrinks to a point in the middle of it */
+.cursor-dot[data-mode="link"]::after {
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+}
+
+/* over text: the square narrows into a caret a line high, so you see where a selection starts */
+.cursor-dot[data-mode="text"]::after {
+    width: 2px;
+    height: 18px;
+    margin: -9px 0 0 -1px;
+}
+
+/* pressing the button: both shapes sink in a little */
+.cursor-dot[data-down]::before,
+.cursor-dot[data-down]::after {
+    transform: scale(0.75);
+}
+
+/* mouse only: the real cursor hides once the custom one has appeared, also on the page edges left
+   and right of the body (that part belongs to the html element) */
 @media (hover: hover) and (pointer: fine) {
 
     :root:has(body.cursor-visible),
@@ -1193,8 +1279,10 @@ body.cursor-on-link .cursor-dot {
         display: block;
     }
 
-    /* the mouse has left the window: the cursor fades out */
-    body.cursor-away .cursor-dot {
+    /* the mouse has left the window: both shapes fade out (on the halves, the filters stop working on a
+       box that fades as a whole) */
+    body.cursor-away .cursor-dot::before,
+    body.cursor-away .cursor-dot::after {
         opacity: 0;
     }
 }
@@ -1227,7 +1315,8 @@ body[data-md-color-scheme="default"] .md-logo img {
     }
 
     /* the cursor, the cards and the social chips change at once */
-    .cursor-dot,
+    .cursor-dot::before,
+    .cursor-dot::after,
     .md-social__link,
     .md-typeset .grid.cards > ul > li {
         transition: none;
