@@ -5,6 +5,8 @@ A small **Minecraft network** for me and my friends, running on the [homelab](ho
 !!! info "Repository"
     [github.com/ErrorNoSlash/mc-site](https://github.com/ErrorNoSlash/mc-site) · site on GitHub Pages · API in Node · Velocity plugin in Java
 
+New here? The [player cheatsheet](ds-players.md) explains the commands and mods; staff have the [admin cheatsheet](ds-admins.md).
+
 Both editions join on **`mc.errornoslash.be`**; the site at [join.errornoslash.be](https://join.errornoslash.be) shows the status of every world and has the form to ask to join.
 
 | Edition | Port |

@@ -32,6 +32,8 @@ nav = [
   ] },
   { "servers" = [
     { "ds-network.md" = "ds-network.md" },
+    { "ds-players.md" = "ds-players.md" },
+    { "ds-admins.md" = "ds-admins.md" },
   ] },
 ]
 
