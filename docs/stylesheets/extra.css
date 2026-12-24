@@ -313,6 +313,30 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     text-transform: uppercase;
 }
 
+/* on phones the site name is smaller, so it is not cut off between the buttons */
+@media screen and (max-width: 29.984375em) {
+
+    /* the site name */
+    .md-header__topic:first-child {
+        font-size: 0.7rem;
+        letter-spacing: 0;
+    }
+}
+
+/* the smallest phones: smaller again, with less room around it */
+@media screen and (max-width: 22.49875em) {
+
+    /* the site name */
+    .md-header__topic:first-child {
+        font-size: 0.55rem;
+    }
+
+    /* the name's box */
+    .md-header__title {
+        margin-inline: 0.2rem;
+    }
+}
+
 /* the page's name, which takes the site name's place once you scroll: a prompt, like the other sites' nav */
 .md-header__topic[data-md-component="header-topic"] {
     font-family: var(--font-mono);
@@ -467,7 +491,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         content: "~/docs";
         display: block;
         margin-bottom: 0.3rem;
-        font-size: 0.5rem;
+        font-size: 0.55rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -864,7 +888,12 @@ body .md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::be
 .md-typeset kbd {
     border: var(--line);
     box-shadow: none;
-    font-size: 0.75em;
+    font-size: max(11px, 0.75em);
+}
+
+/* inline code: never under 11px */
+.md-typeset code {
+    font-size: max(11px, 0.85em);
 }
 
 /* WELCOME CARDS: square cells with the site's line, the whole card is the link */
@@ -942,7 +971,7 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
 /* "previous" or "next": small mono capitals, softer */
 .md-footer__direction {
     position: static;
-    font: 700 0.5rem var(--font-mono);
+    font: 700 0.55rem var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 1;
@@ -979,12 +1008,12 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
 
     /* the direction */
     .md-footer__direction {
-        font-size: 0.4rem;
+        font-size: 0.55rem;
     }
 
     /* the file's name */
     .md-footer__title .md-ellipsis {
-        font-size: 0.5rem;
+        font-size: 0.55rem;
     }
 
     /* less room between the two and around them */
@@ -1009,7 +1038,7 @@ body .md-top {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     color: var(--foreground);
-    font: 700 0.5rem / 1 var(--font-mono);
+    font: 700 0.55rem / 1 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     transition: background-color 0.2s, color 0.2s, transform 0.25s var(--ease-out), opacity 0.25s;
