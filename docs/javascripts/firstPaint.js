@@ -8,8 +8,8 @@ try {
     const navigation = performance.getEntriesByType("navigation")[0];
 
     if (navigation && navigation.type === "back_forward") html.classList.add("has-loaded");
-    if (window.name === "preloaderSeen" || sessionStorage.getItem("preloaderSeen")) html.classList.add("has-loaded");
-    if (localStorage.getItem("preloaderSeen")) html.classList.add("has-loaded");
+    if (sessionStorage.getItem("tilesSeen")) html.classList.add("has-loaded");
+    if (localStorage.getItem("tilesSeen")) html.classList.add("has-loaded");
 } catch (error) { }
 
 if (!document.documentElement.classList.contains("has-loaded")) document.documentElement.classList.add("is-loading");
