@@ -56,7 +56,7 @@ zensical serve
 <br>
 
 1. **Write it** as `docs/<project>.md`, in an editor or in [Pages CMS](https://pagescms.org) (it opens the docs as plain Markdown, `.pages.yml`). Start with a `# Title`, a short intro and a `!!! info "Repository"` box, like the other pages.
-2. **Put it in the menu**: add `{ "<project>.md" = "<project>.md" }` to `nav` in `zensical.toml`, under its folder (`websites`, `systems` or `servers`). The menu shows it as a file in the tree.
+2. **Put it in the menu**: add `{ "<project>.md" = "<project>.md" }` to `nav` in `zensical.toml`, under its folder (`websites`, `systems` or `servers`). The menu shows it as a file on the line.
 3. **Give it a card** on the welcome page (`docs/index.md`), and a card here: add it to `pages` in the `SITE` block at the top of [`assets/build.py`](assets/build.py) and run `python3 assets/build.py`.
 4. **Push.** GitHub Actions builds and deploys it in about a minute.
 
@@ -71,8 +71,11 @@ zensical serve
 | --- | --- |
 | the pages | `docs/*.md` |
 | the menu and its order | `nav` in `zensical.toml` |
-| colours, fonts, lines, the tree and the grep box | `docs/stylesheets/extra.css` |
-| the preloader, cursor and rotate notice | `overrides/main.html` (their scripts in `docs/javascripts/`) |
+| colours, fonts, lines, the outline and the grep box | `docs/stylesheets/extra.css` |
+| the menu outline (left) | `docs/javascripts/outline.js` |
+| the dot in "on this page" (right) | `docs/javascripts/dotTabs.js` |
+| the page transition, preloader, cursor and rotate notice | `overrides/main.html` (their scripts in `docs/javascripts/`) |
+| page not found, no mail app | `overrides/404.html`, `docs/mail.md` |
 | the footer bar | `overrides/partials/copyright.html` and FOOTER in `extra.css` |
 | the search panel's look | `docs/javascripts/search.js` |
 | this README's cards | the `SITE` block in `assets/build.py`, then `python3 assets/build.py` |
@@ -90,7 +93,7 @@ zensical serve
 ├── .pages.yml                 # Pages CMS: the docs as plain Markdown
 ├── .github/workflows/docs.yml # build and deploy on every push to main
 ├── overrides/
-│   ├── main.html              # the preloader, cursor and rotate notice of my other sites
+│   ├── main.html              # the covers, cursor and notices of my other sites
 │   └── partials/copyright.html # the name and year in the footer bar
 ├── docs/
 │   ├── index.md               # the welcome page, a card per project
@@ -102,8 +105,8 @@ zensical serve
 │   ├── ds-network.md          # the Minecraft network
 │   ├── stylesheets/extra.css  # the look of my other sites on zensical's layout
 │   ├── javascripts/
-│   │   ├── preloader.js       # the blog's preloader (unchanged copy)
-│   │   ├── cursor.js          # the blog's cursor (unchanged copy)
+│   │   ├── preloader.js       # the blog's preloader
+│   │   ├── cursor.js          # the blog's cursor
 │   │   ├── theme.js           # the theme switch, as a circle like on my other sites
 │   │   ├── search.js          # the search panel in the site's look
 │   │   └── docs.js            # the footer year and the file name in "on this page"

@@ -6,114 +6,53 @@
    zensical's rem is 20px (more on big screens); the parts copied from the other sites (made for a 16px rem)
    set font-size: 16px on their own box and use em, so they come out exactly as big as there */
 
-/* FONTS (served from this site, the same files as the other sites, licences in assets/fonts) */
-/* outfit, for the text */
+/* FONTS (served from this site, the same files as the other sites) */
 @font-face {
-    font-family: "Outfit";
-    src: url("../assets/fonts/outfit-400.woff2") format("woff2");
+    font-family: "Archivo";
+    src: url("../assets/fonts/archivo.woff2") format("woff2");
+    font-weight: 400 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sometype Mono";
+    src: url("../assets/fonts/sometype-mono-400.woff2") format("woff2");
     font-weight: 400;
     font-display: swap;
 }
 
-/* outfit semibold, for bold text and the menus */
 @font-face {
-    font-family: "Outfit";
-    src: url("../assets/fonts/outfit-600.woff2") format("woff2");
-    font-weight: 600;
-    font-display: swap;
-}
-
-/* outfit extra bold, for the headings */
-@font-face {
-    font-family: "Outfit";
-    src: url("../assets/fonts/outfit-800.woff2") format("woff2");
-    font-weight: 800;
-    font-display: swap;
-}
-
-/* the heaviest outfit, for the page titles */
-@font-face {
-    font-family: "Outfit";
-    src: url("../assets/fonts/outfit-900.woff2") format("woff2");
-    font-weight: 900;
-    font-display: swap;
-}
-
-/* space mono, for code, numbers and labels */
-@font-face {
-    font-family: "Space Mono";
-    src: url("../assets/fonts/space-mono-400.woff2") format("woff2");
-    font-weight: 400;
-    font-display: swap;
-}
-
-/* the bold space mono */
-@font-face {
-    font-family: "Space Mono";
-    src: url("../assets/fonts/space-mono-700.woff2") format("woff2");
+    font-family: "Sometype Mono";
+    src: url("../assets/fonts/sometype-mono-700.woff2") format("woff2");
     font-weight: 700;
     font-display: swap;
 }
 
-/* the menu tree's lines (─ │ ├ └ and the space): space mono has none, so they came from whatever mono the
-   system had, in its own widths. these few from dejavu sans mono, made exactly as wide as a space mono letter,
-   so each column of the tree can light up on its own (licence in assets/fonts) */
-@font-face {
-    font-family: "docs tree";
-    src: url("../assets/fonts/docs-tree.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: block;
-}
-
-/* the menu tree's column colours as real colours, so they fade instead of jumping (see NAV) */
-@property --branch-stem {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: transparent;
-}
-
-/* the ── after it */
-@property --branch-arm {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: transparent;
-}
-
-/* the line down for a file in a folder */
-@property --branch-file-stem {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: transparent;
-}
-
-/* and its ── */
-@property --branch-file-arm {
-    syntax: "<color>";
-    inherits: true;
-    initial-value: transparent;
-}
-
 /* the names the rules below use, the same as on the other sites, and the fonts handed to the theme */
 :root {
-    /* the layers, the same on every site: bootstrap's z-index scale (the usual one), with the full-screen
-       covers above it and the custom cursor above everything. small numbers (-1 to 10) inside one part
-       only order that part's own pieces */
-    --z-sticky: 1020;
-    --z-modal: 1055;
-    --z-toast: 1090;
-    --z-preloader: 1100;
-    --z-curtain: 1110;
     --z-rotate: 1120;
-    --z-cursor: 2147483647;
-    --md-text-font: "Outfit";
-    --md-code-font: "Space Mono";
-    --font-display: "Outfit", "Arial Black", Arial, sans-serif;
-    --font-mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+    --md-text-font: "Archivo";
+    --md-code-font: "Sometype Mono";
+    --font-display: "Archivo", "Arial Black", Arial, sans-serif;
+    --font-mono: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace;
     --line-width: 0.0625rem;
     /* the round ends of the few pills */
     --pill-radius: 3.125rem;
     /* motion: quick at the start, a soft landing */
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --fill-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    /* the covers are drawn before zensical knows the theme */
+    --font-text: var(--font-display);
+    --background: #040507;
+    --foreground: #ececec;
+    --cover: #2a2a2a;
+}
+
+:root[data-theme="light"] {
+    --background: #e4e4e4;
+    --foreground: #1a1a1a;
+    --cover: #b9b9b9;
 }
 
 /* COLOURS */
@@ -305,7 +244,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     align-self: center;
 }
 
-/* the site name: outfit, heavy, in capitals like the titles on the other sites */
+/* the site name: archivo, heavy, in capitals like the titles on the other sites */
 .md-header__topic:first-child {
     font-family: var(--font-display);
     font-weight: 900;
@@ -378,7 +317,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
 }
 
 /* HEADINGS */
-/* the headings: outfit, heavy, a little tighter */
+/* the headings: archivo, heavy, a little tighter */
 .md-typeset :is(h1, h2, h3, h4) {
     font-family: var(--font-display);
     font-weight: 800;
@@ -386,7 +325,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     color: var(--foreground);
 }
 
-/* the page title: the heaviest outfit, in capitals, like the big titles on the other sites */
+/* the page title: the heaviest archivo, in capitals, like the big titles on the other sites */
 .md-typeset h1 {
     font-weight: 900;
     text-transform: uppercase;
@@ -412,7 +351,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     }
 }
 
-/* bold text: semibold outfit, so it stands out without shouting */
+/* bold text: semibold archivo, so it stands out without shouting */
 .md-typeset strong {
     font-weight: 600;
 }
@@ -475,206 +414,128 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     color: var(--md-default-fg-color--light);
 }
 
-/* NAV: the menu as the docs folder, drawn like `tree` (the names are the files', zensical.toml), in the
-   sidebar and in the drawer on phones and tablets alike */
-@media screen {
-
-    /* the whole menu in space mono, small enough that the longest name fits the sidebar */
-    .md-nav--primary,
-    .md-nav--primary .md-nav {
-        font-family: var(--font-mono);
-        font-size: 0.6rem;
-    }
-
-    /* the folder's name on top, small mono capitals like the labels */
-    .md-nav--primary > .md-nav__list::before {
-        content: "~/docs";
-        display: block;
-        margin-bottom: 0.3rem;
-        font-size: 0.55rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--md-default-fg-color--light);
-    }
-
-    /* the rows sit right against each other, like lines in a terminal: no room between them or around lists,
-       so the tree's lines join up from row to row and the pointer never falls in a gap between two rows */
-    .md-nav--primary .md-nav__item--section,
-    .md-nav--primary .md-nav__item--section > .md-nav,
-    .md-nav--primary .md-nav__list {
-        margin: 0;
-        gap: 0;
-    }
-
-    /* one row: one line, no box; the branch, then the name */
-    .md-nav--primary .md-nav__link {
-        display: flex;
-        align-items: baseline;
-        gap: 0;
-        margin: 0;
-        padding: 0;
-        border-radius: 0;
-        line-height: 2;
-        white-space: nowrap;
-
-        /* each column of the branch has its own colour, so the path to what you point at can light up:
-           --branch-stem is the line down on the left (│ ├ └), --branch-arm the ── after it, --branch-file-stem
-           and --branch-file-arm the same for a file inside a folder. all dim until something lights them */
-        --branch-stem: var(--md-default-fg-color--light);
-        --branch-arm: var(--md-default-fg-color--light);
-        --branch-file-stem: var(--md-default-fg-color--light);
-        --branch-file-arm: var(--md-default-fg-color--light);
-
-        /* the columns fade from dim to lit and back, so moving down the menu the path glides along with you */
-        transition: --branch-stem 0.2s var(--ease-out), --branch-arm 0.2s var(--ease-out), --branch-file-stem 0.2s var(--ease-out), --branch-file-arm 0.2s var(--ease-out), color 0.2s var(--ease-out);
-
-        /* the branch in front: ├── for a row with more under it, painted column by column (one cell is 1ch).
-           the tree font's lines run past the row and the box cuts them at its edges, so they join the next row */
-        &::before {
-            content: "├── ";
-            flex: none;
-            white-space: pre;
-            font-family: "docs tree", var(--font-mono);
-            font-weight: 400;
-            background: linear-gradient(to right, var(--branch-stem) 0 1ch, var(--branch-arm) 1ch 4ch, var(--branch-file-stem) 4ch 5ch, var(--branch-file-arm) 5ch);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-    }
-
-    /* THE LIT PATH: pointing at a page (or folder) lights the lines from ~/docs down to it */
-    /* the folder name on top, where every path starts: it fades with the rest */
-    .md-nav--primary > .md-nav__list::before {
-        transition: color 0.2s var(--ease-out);
-    }
-
-    /* lit */
-    .md-nav--primary > .md-nav__list:has(.md-nav__link:is(:hover, :focus-visible))::before {
-        color: var(--foreground);
-    }
-
-    /* while a path is lit, the other lines fade further back, so the path stands out */
-    .md-nav--primary:has(.md-nav__link:is(:hover, :focus-visible)) .md-nav__link {
-        --branch-stem: var(--md-default-fg-color--lighter);
-        --branch-arm: var(--md-default-fg-color--lighter);
-        --branch-file-stem: var(--md-default-fg-color--lighter);
-        --branch-file-arm: var(--md-default-fg-color--lighter);
-    }
-
-    /* a top-level row you point at, or the folder holding what you point at: its whole ├── */
-    .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:is(:hover, :focus-visible),
-    .md-nav--primary > .md-nav__list > .md-nav__item:has(> .md-nav > .md-nav__list > .md-nav__item > .md-nav__link:is(:hover, :focus-visible)) > .md-nav__link {
-        --branch-stem: var(--foreground);
-        --branch-arm: var(--foreground);
-    }
-
-    /* the rows above it at the top level, files in their folders too: only the line passing down on the left */
-    .md-nav--primary > .md-nav__list > .md-nav__item:has(~ .md-nav__item .md-nav__link:is(:hover, :focus-visible)) .md-nav__link {
-        --branch-stem: var(--foreground);
-    }
-
-    /* a file you point at inside a folder: its own ├── (not the folder line on its left, that runs on past it) */
-    .md-nav--primary .md-nav__item--section .md-nav__item > .md-nav__link:is(:hover, :focus-visible) {
-        --branch-file-stem: var(--foreground);
-        --branch-file-arm: var(--foreground);
-    }
-
-    /* the files above it in the same folder: the folder's line passing down to it */
-    .md-nav--primary .md-nav__item--section .md-nav__item:has(~ .md-nav__item > .md-nav__link:is(:hover, :focus-visible)) > .md-nav__link {
-        --branch-file-stem: var(--foreground);
-    }
-
-    /* the last row of the folder: └── */
-    .md-nav--primary > .md-nav__list > .md-nav__item:last-child > .md-nav__link::before {
-        content: "└── ";
-    }
-
-    /* a file in a folder: the folder's line continues on its left */
-    .md-nav--primary .md-nav__item--section .md-nav__item > .md-nav__link::before {
-        content: "│   ├── ";
-    }
-
-    /* the last file in a folder */
-    .md-nav--primary .md-nav__item--section .md-nav__item:last-child > .md-nav__link::before {
-        content: "│   └── ";
-    }
-
-    /* the files of the last folder: no line on their left any more, the tree has ended there */
-    .md-nav--primary > .md-nav__list > .md-nav__item--section:last-child .md-nav__item > .md-nav__link::before {
-        content: "    ├── ";
-    }
-
-    /* the very last file */
-    .md-nav--primary > .md-nav__list > .md-nav__item--section:last-child .md-nav__item:last-child > .md-nav__link::before {
-        content: "    └── ";
-    }
-
-    /* a folder's name: bold, with its slash */
-    .md-nav--primary .md-nav__item--section > .md-nav__link {
-        color: var(--foreground);
-        font-weight: 700;
-
-        /* the slash right after it (outside the name's box, which ends in a space) */
-        &::after {
-            content: "/";
-        }
-    }
-
-    /* the theme's arrows next to folders: a tree has none */
-    .md-nav--primary .md-nav__icon {
-        display: none;
-    }
-
-    /* the page you're on: its file name filled in, the colours flipped (the theme rule is (0,3,0)) */
-    body .md-nav--primary .md-nav__item .md-nav__link--active {
-        background-color: transparent;
-        color: var(--foreground);
-
-        /* the name itself (filled to the row's own height, so this row is as tall as the others) */
-        & .md-ellipsis {
-            padding: 0 0.25rem;
-            background-color: var(--foreground);
-            color: var(--background);
-            font-weight: 700;
-        }
-    }
+/* OUTLINE (outline.js): the menu, an arrow rides the line along the pages */
+.md-nav--primary,
+.md-nav--primary .md-nav {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
 }
 
-/* a name in the menu only as wide as itself, so a folder's slash, the filled page and the hover caret sit
-   right against it (in the drawer too, where it would stretch across the row) */
+.md-nav--primary > .md-nav__list {
+    position: relative;
+}
+
+/* the title on the line */
+.md-nav--primary > .md-nav__list::before {
+    content: "~/docs";
+    display: block;
+    padding-left: 1.7rem;
+    font-size: 0.65rem;
+    line-height: 1.5rem;
+    color: var(--md-default-fg-color--light);
+}
+
+.md-nav--primary .md-nav__item--section,
+.md-nav--primary .md-nav__item--section > .md-nav,
+.md-nav--primary .md-nav__list {
+    margin: 0;
+    padding: 0;
+    gap: 0;
+}
+
+.md-nav--primary .md-nav__link {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0 0 0 1.2rem;
+    border-radius: 0;
+    min-height: 1lh;
+    line-height: 1.5rem;
+    white-space: nowrap;
+    color: var(--md-default-fg-color--light);
+    transition: color 0.15s;
+}
+
+.md-nav--primary .md-nav__item--section .md-nav__item > .md-nav__link {
+    padding-left: 1.85rem;
+}
+
 .md-nav--primary .md-nav__link .md-ellipsis {
     flex: 0 1 auto;
 }
 
-/* pointing at a page in the menu: its branch (or number) lights up and a caret blinks after its name, like
-   the prompt waiting on that file; nothing moves */
-.md-nav--primary .md-nav__item:not(.md-nav__item--section, .md-nav--secondary *) > .md-nav__link:is(:hover, :focus-visible) {
+.md-nav--primary .md-nav__icon {
+    display: none;
+}
 
-    /* the caret after the name: a block the height of the letters, blinking like the preloader's */
+/* a folder */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+    color: var(--foreground);
+    font-weight: 700;
+
     &::after {
-        content: "";
-        flex: none;
-        align-self: center;
-        width: 0.5em;
-        height: 1em;
-        /* right after the name (the auto margin takes any room the row has left over) */
-        margin: 0 auto 0 0.35em;
-        background-color: currentColor;
-        animation: caret-blink 1s steps(1) infinite;
+        content: "/";
     }
 }
 
-/* a page you're not on: the name brightens, without the theme's grey band behind the row (the page you're
-   on keeps its filled colours, its caret takes them) */
-.md-nav--primary .md-nav__item:not(.md-nav__item--section, .md-nav--secondary *) > .md-nav__link:not(.md-nav__link--active):is(:hover, :focus-visible) {
+body .md-nav--primary .md-nav__item .md-nav__link:is(:hover, :focus-visible),
+body .md-nav--primary .md-nav__item .md-nav__link--active {
     background-color: transparent;
     color: var(--foreground);
 }
 
+/* the page you're on */
+body .md-nav--primary .md-nav__link--active .md-ellipsis {
+    align-self: center;
+    margin-left: -0.25rem;
+    padding: 0 0.25rem;
+    background-color: var(--foreground);
+    color: var(--background);
+    font-weight: 700;
+    line-height: 1.1rem;
+}
+
+.outline-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    & path {
+        fill: none;
+        stroke: var(--md-default-fg-color--lighter);
+        stroke-width: 1;
+        stroke-dasharray: 3 3;
+    }
+
+    & .outline-done {
+        stroke: var(--line-color);
+        stroke-width: 1.5;
+    }
+
+    & .outline-icon {
+        stroke: var(--md-default-fg-color--light);
+        stroke-dasharray: none;
+    }
+
+    & rect {
+        fill: var(--background);
+        stroke: var(--line-color);
+    }
+
+    & rect.is-passed {
+        fill: var(--line-color);
+    }
+
+    & polygon {
+        fill: var(--foreground);
+    }
+}
+
 /* THE MENUS ON PHONES AND TABLETS: the drawer and the page's headings as square boxes with the site's line,
-   like every other box here, and the tree a size fingers can hit */
+   like every other box here, the menu a size fingers can hit */
 @media screen and (max-width: 76.234375em) {
 
     /* the drawer: square, with the site's line, on the page colour */
@@ -690,25 +551,24 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
         box-shadow: 0.15rem 0.15rem 0 var(--line-color);
     }
 
-    /* the tree the sidebar's size (the longest name just fits the drawer), its rows taller so each name is
-       easy to tap */
+    /* taller rows for fingers */
     .md-nav--primary .md-nav__link {
-        line-height: 2.6;
+        line-height: 2rem;
     }
 
-    /* room around the tree inside the box */
+    /* room around the menu inside the box */
     .md-nav--primary > .md-nav__list {
         padding: 0.6rem;
     }
 
-    /* the folders stay open, like in the sidebar: a tree shows everything (the theme folds them shut) */
+    /* the folders stay open, like in the sidebar (the theme folds them shut) */
     .md-nav--primary .md-nav__item--section > .md-nav__toggle ~ .md-nav {
         grid-template-rows: 1fr;
         visibility: visible;
         opacity: 1;
     }
 
-    /* no indent of the theme's for a folder's files: the tree's own lines indent them already */
+    /* no extra indent for a folder's files */
     body .md-nav--primary .md-nav .md-nav__list {
         margin: 0;
     }
@@ -741,7 +601,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     }
 }
 
-/* ON THIS PAGE: the page's headings as a grep would list them (## and ###), a ▸ at the one you're reading */
+/* ON THIS PAGE */
 /* the title: the grep command in a small box (javascripts/docs.js puts the file's name in it) */
 .md-nav--secondary > .md-nav__title {
     margin-bottom: 0.4rem;
@@ -754,76 +614,46 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     box-shadow: none;
 }
 
-/* a heading: the caret's place, its hashes, then its name */
+/* a heading, the dot (dotTabs.js) jumps to the one you're reading */
 .md-nav--secondary .md-nav__item > .md-nav__link {
-    display: flex;
-    gap: 0.3rem;
+    display: block;
     margin: 0;
-    padding: 0.2rem 0;
+    padding: 0.2rem 1rem 0.2rem 0.2rem;
     border-radius: 0;
     font-size: 0.65rem;
     line-height: 1.4;
+    color: var(--md-default-fg-color--light);
+    transition: color 0.12s;
 
-    /* the hashes: ## for a section, softer */
-    &::before {
-        content: "##";
-        flex: none;
-        font: 400 0.6rem / 1.6 var(--font-mono);
-        color: var(--md-default-fg-color--light);
+    & .md-ellipsis {
+        display: block;
+        overflow: visible;
+        white-space: normal;
+        will-change: transform;
     }
 
-    /* the caret's place, in front of the hashes (order puts it first) */
-    &::after {
-        content: "";
-        order: -1;
-        flex: none;
-        width: 0.6rem;
-        font: 400 0.6rem / 1.6 var(--font-mono);
+    &:is(:hover, :focus-visible),
+    &.is-current {
+        color: var(--foreground);
     }
 }
 
-/* a sub-section: ### */
-.md-nav--secondary .md-nav__list .md-nav__list .md-nav__link::before {
-    content: "###";
-}
-
-/* headings you've scrolled past: softer, like lines already read (beats the theme's link colour) */
-body .md-nav--secondary .md-nav__item .md-nav__link--passed:not(.md-nav__link--active) {
+/* zensical's own idea of the current heading stays out */
+body .md-nav--secondary .md-nav__item .md-nav__link:is(.md-nav__link--active, .md-nav__link--passed):not(.is-current, :hover, :focus-visible) {
     color: var(--md-default-fg-color--light);
 }
 
-/* the heading you're reading: bold, with the caret */
-body .md-nav--secondary .md-nav__item .md-nav__link--active {
-    color: var(--foreground);
-    font-weight: 600;
-    text-decoration: none;
-
-    /* the caret */
-    &::after {
-        content: "▸";
-    }
-}
-
-/* at the end of the page (javascripts/docs.js): every heading is read, except the last, which is the one you're on */
-body .md-nav--secondary[data-at-end] .md-nav__item .md-nav__link:not([data-last]) {
-    color: var(--md-default-fg-color--light);
-    font-weight: 400;
-
-    /* no caret on them */
-    &::after {
-        content: "";
-    }
-}
-
-/* the last heading: bold, with the caret */
-body .md-nav--secondary[data-at-end] .md-nav__item .md-nav__link[data-last] {
-    color: var(--foreground);
-    font-weight: 600;
-
-    /* the caret */
-    &::after {
-        content: "▸";
-    }
+.tab-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--foreground);
+    pointer-events: none;
+    will-change: transform;
 }
 
 /* BOXES */
@@ -872,7 +702,7 @@ body[data-md-color-primary] .md-typeset :is(.admonition, details) {
     box-shadow: none;
 }
 
-/* the title of an admonition: no tinted band, outfit like the headings */
+/* the title of an admonition: no tinted band, archivo like the headings */
 body .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
     background-color: transparent;
     font-family: var(--font-display);
@@ -884,7 +714,7 @@ body .md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::be
     background-color: var(--foreground);
 }
 
-/* keys (++ctrl+k++): a small square key in space mono with the site's line */
+/* keys (++ctrl+k++): a small square key in sometype mono with the site's line */
 .md-typeset kbd {
     border: var(--line);
     box-shadow: none;
@@ -1113,8 +943,8 @@ body .md-top:focus-visible {
     }
 }
 
-/* the copyright: the name and the year on one baseline. the name's font (outfit) sits the same in every
-   browser; space mono doesn't (lower in firefox), so the year follows the name's baseline instead of being
+/* the copyright: the name and the year on one baseline. the name's font (archivo) sits the same in every
+   browser; sometype mono doesn't (lower in firefox), so the year follows the name's baseline instead of being
    centred on its own */
 .md-copyright {
     display: inline-flex;
@@ -1126,7 +956,7 @@ body .md-top:focus-visible {
     color: inherit;
     font-size: inherit;
 
-    /* the name: heavy capitals in outfit, like the titles, only small */
+    /* the name: heavy capitals in archivo, like the titles, only small */
     & b {
         font: 900 0.875em / 1 var(--font-display);
         letter-spacing: 0.02em;
@@ -1185,72 +1015,8 @@ html .md-footer-meta.md-typeset .md-social__link:focus-visible {
     }
 }
 
-/* PRELOADER (the blog's, only the first time in this browser: javascripts/preloader.js) */
-.preloader {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-preloader);
-    display: flex;
-    padding: clamp(0.5em, 2vw, 1.5em);
-    background: var(--background);
-    color: var(--foreground);
-    font: 700 16px / 1.7 var(--font-mono);
-    transition: opacity 0.45s, visibility 0s 0.45s;
-
-    /* done: it fades out (preloader.js removes it after) */
-    &.is-done {
-        opacity: 0;
-        visibility: hidden;
-    }
-
-    /* the frame with a line, like the page frame on the other sites */
-    .preloader-frame {
-        flex: 1;
-        display: grid;
-        place-items: center;
-        padding: 1em;
-        border: var(--line);
-    }
-
-    /* the line, the bar and the count, one under the other */
-    .preloader-box {
-        width: min(22em, 100%);
-    }
-
-    /* the command line */
-    .preloader-text {
-        margin: 0 0 0.75em;
-        white-space: nowrap;
-    }
-
-    /* the empty bar */
-    .preloader-bar {
-        height: 1.375em;
-        padding: 0.1875em;
-        border: var(--line-width) solid var(--foreground);
-        border-radius: var(--pill-radius);
-    }
-
-    /* the part of the bar that fills up */
-    .preloader-fill {
-        display: block;
-        width: 0;
-        height: 100%;
-        border-radius: var(--pill-radius);
-        background: var(--foreground);
-    }
-
-    /* the percentage: big, in outfit */
-    .preloader-count {
-        margin: 0.5em 0 0;
-        text-align: right;
-        font: 900 clamp(3em, 12vw, 6em) / 1 var(--font-display);
-        letter-spacing: -0.045em;
-    }
-}
-
-/* the blinking block after a command (the preloader and the rotate notice) */
-:is(.preloader, .rotate-notice) .caret {
+/* the blinking block after a command */
+.rotate-notice .caret {
     display: inline-block;
     width: 0.55em;
     height: 1em;
@@ -1265,11 +1031,6 @@ html .md-footer-meta.md-typeset .md-social__link:focus-visible {
     50% {
         opacity: 0;
     }
-}
-
-/* set by the script in the head when the preloader already played, so it never shows twice */
-.has-loaded .preloader {
-    display: none;
 }
 
 /* ROTATE NOTICE (the contact site's): only on touch devices that are short and wide (a phone turned
@@ -1368,109 +1129,6 @@ html .md-footer-meta.md-typeset .md-social__link:focus-visible {
     }
 }
 
-/* CURSOR (mouse only, the same on the blog and the docs; cursor.js): a small square on the pointer, a thin
-   frame round it over things you can click, a text caret over text. in px, so it is the same size on both */
-.cursor-dot {
-    display: none;
-    pointer-events: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: var(--z-cursor);
-    /* only a point: the shapes are drawn by its two halves below, centred on it */
-    width: 0;
-    height: 0;
-    will-change: transform;
-    /* it's a popover (cursor.js, to stay over menus and search in the top layer): none of the browser's popover box */
-    inset: 0 auto auto 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    overflow: visible;
-    background: none;
-}
-
-/* both halves invert what is under them, so they show on light and dark parts alike; a filter on their own
-   few pixels, not a blend mode, so the browser does not redraw the whole page every frame */
-.cursor-dot::before,
-.cursor-dot::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    box-sizing: border-box;
-    -webkit-backdrop-filter: invert(1);
-    backdrop-filter: invert(1);
-    /* only size, place, fade and the press animate, and only briefly */
-    transition: width 0.15s, height 0.15s, margin 0.15s, opacity 0.2s, transform 0.1s;
-}
-
-/* the square itself */
-.cursor-dot::after {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-}
-
-/* the frame: a 1px outline (the clip cuts a hole the size of its inside), folded into the square at rest */
-.cursor-dot::before {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-    opacity: 0;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 1px 1px, 1px calc(100% - 1px), calc(100% - 1px) calc(100% - 1px), calc(100% - 1px) 1px, 1px 1px);
-}
-
-/* over a link or button: the frame opens round the pointer */
-.cursor-dot[data-mode="link"]::before {
-    width: 24px;
-    height: 24px;
-    margin: -12px 0 0 -12px;
-    opacity: 1;
-}
-
-/* and the square shrinks to a point in the middle of it */
-.cursor-dot[data-mode="link"]::after {
-    width: 4px;
-    height: 4px;
-    margin: -2px 0 0 -2px;
-}
-
-/* over text: the square narrows into a caret a line high, so you see where a selection starts */
-.cursor-dot[data-mode="text"]::after {
-    width: 2px;
-    height: 18px;
-    margin: -9px 0 0 -1px;
-}
-
-/* pressing the button: both shapes sink in a little */
-.cursor-dot[data-down]::before,
-.cursor-dot[data-down]::after {
-    transform: scale(0.75);
-}
-
-/* mouse only: the real cursor hides once the custom one has appeared, also on the page edges left
-   and right of the body (that part belongs to the html element) */
-@media (hover: hover) and (pointer: fine) {
-
-    :root:has(body.cursor-visible),
-    body.cursor-visible * {
-        cursor: none !important;
-    }
-
-    /* the custom cursor shows */
-    body.cursor-visible .cursor-dot {
-        display: block;
-    }
-
-    /* the mouse has left the window: both shapes fade out (on the halves, the filters stop working on a
-       box that fades as a whole) */
-    body.cursor-away .cursor-dot::before,
-    body.cursor-away .cursor-dot::after {
-        opacity: 0;
-    }
-}
-
 /* LOGO: the logo is a white drawing, black on the light page */
 body[data-md-color-scheme="default"] .md-logo img {
     filter: brightness(0);
@@ -1490,27 +1148,208 @@ body[data-md-color-scheme="default"] .md-logo img {
     }
 }
 
-/* LESS MOTION: no blinking carets or turning icons, the cursor changes size at once, nothing fades */
-@media (prefers-reduced-motion: reduce) {
-    :is(.preloader, .rotate-notice) .caret,
-    .rotate-notice-icon,
-    .theme-turned [data-md-component="palette"] label:not([hidden]) svg {
-        animation: none;
+/* TEXT ROLL (textRoll.js): the words of links and pills roll over */
+.roll {
+    display: inline-block;
+    overflow: hidden;
+    margin-block: var(--roll-trim, 0);
+    line-height: 1.4;
+    vertical-align: top;
+}
+
+.roll > span {
+    display: block;
+    text-shadow:
+        0 1.4em,
+        0 -1.4em;
+    white-space: nowrap;
+    transition: transform 340ms var(--fill-ease);
+}
+
+.md-footer__title,
+.md-path__link {
+    --roll-trim: -0.1em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover .roll > span {
+        transform: translateY(calc(var(--roll, -1) * 1.4em));
+    }
+}
+
+/* DIRECTIONAL FILL (directionFill.js): squares fill from the side the mouse comes in */
+.has-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.fill {
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+}
+
+.has-fill:focus-within > .fill:has(~ :focus-visible) {
+    clip-path: inset(0 0 0 0);
+}
+
+/* NOTICES: page not found and no mail app */
+.notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+body .md-typeset .md-button {
+    padding: 0.35rem 1rem;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: var(--pill-radius);
+    background: transparent;
+    color: var(--foreground);
+    font: 900 0.75rem / 1.2 var(--font-display);
+    text-decoration: none;
+    opacity: 1;
+    transition: background-color 0.15s, color 0.15s;
+    --roll-trim: -0.1em;
+
+    &.md-button--primary,
+    &:is(:hover, :focus-visible) {
+        background: var(--foreground);
+        color: var(--background);
     }
 
-    /* the cursor, the cards and the social chips change at once */
-    .cursor-dot::before,
-    .cursor-dot::after,
-    .md-social__link,
-    .md-typeset .grid.cards > ul > li,
-    .md-nav--primary .md-nav__link,
-    .md-nav--primary > .md-nav__list::before,
-    body .md-top {
-        transition: none;
+    &.md-button--primary:is(:hover, :focus-visible) {
+        background: transparent;
+        color: var(--foreground);
+    }
+}
+
+.mail-hint {
+    position: fixed;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 1055;
+    width: min(19rem, calc(100vw - 2.4rem));
+    padding: 1rem;
+    border: var(--line);
+    background: var(--background);
+    box-shadow: 0.2rem 0.2rem 0 var(--line-color);
+
+    & > p {
+        margin: 0 0 0.8rem;
+    }
+}
+
+/* PAGE TRANSITION: covers the page until the script takes over */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+}
+
+.page-transition.is-covering {
+    visibility: visible;
+}
+
+.is-arriving .page-transition,
+.is-loading .page-transition {
+    visibility: visible;
+    background: var(--cover);
+    animation: uncover 0s 6s forwards;
+}
+
+.is-arriving .page-transition {
+    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
+}
+
+.is-loading .page-transition {
+    background: var(--background);
+}
+
+@keyframes uncover {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* the count of the preloader */
+.cover-number {
+    position: fixed;
+    inset: 0;
+    z-index: 1111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    mix-blend-mode: difference;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    font: 900 min(38svh, 23vw)/0.8 var(--font-text);
+    font-stretch: 125%;
+    letter-spacing: -0.05em;
+    font-feature-settings: "tnum";
+    transition:
+        opacity 160ms ease,
+        visibility 0s 160ms;
+}
+
+.cover-number.is-counting {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+}
+
+.cover-number i {
+    margin-left: 0.3em;
+    transform: translateY(-1.35em);
+    font: 700 0.2em/1 var(--font-mono);
+    letter-spacing: 0;
+}
+
+/* CURSOR: one circle that inverts what is under it */
+.cursor {
+    position: fixed;
+    inset: -1.625rem auto auto -1.625rem;
+    z-index: 2147483647;
+    display: none;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    pointer-events: none;
+    will-change: transform;
+    transition: opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cursor-visible .cursor {
+        display: grid;
     }
 
-    /* the menu's hover caret stays lit (the same selector as the hover, so this later one wins) */
-    .md-nav--primary .md-nav__item:not(.md-nav__item--section, .md-nav--secondary *) > .md-nav__link:is(:hover, :focus-visible)::after {
-        animation: none;
+    .cursor-visible,
+    .cursor-visible *:not(input, textarea) {
+        cursor: none !important;
+    }
+
+    .cursor-visible {
+        --site-cursor: none;
+    }
+
+    .cursor-away .cursor,
+    .cursor-on-field .cursor {
+        opacity: 0;
     }
 }

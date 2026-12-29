@@ -1,0 +1,11 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <h1>404: Page not found</h1>
+  <pre><code>$ less ./this-page
+error: no such file</code></pre>
+  <p>This page does not exist. Maybe a typo in the address, or it moved. The menu still has every page.</p>
+  <p class="notice-actions">
+    <a class="md-button md-button--primary" href="{{ '.' | url }}">back home</a>
+  </p>
+{% endblock %}

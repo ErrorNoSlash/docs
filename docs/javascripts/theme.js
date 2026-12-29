@@ -1,7 +1,6 @@
 /*the theme button in the header (zensical's own light / dark toggle): the new colours grow out of the button
   as a circle and the sun and moon turn, like on the other sites. zensical still does the switching and
   remembers the choice, this only wraps it in the circle. the circle is the blog's (theme-switcher.js)*/
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 // how long the circle takes to cover the screen (extra.css, THEME SWITCH, gets it from here)
 const themeRevealTime = 600;
 
@@ -18,6 +17,7 @@ function keepTheme(input, barLater) {
     input.checked = true;
     input.dispatchEvent(new Event("change", { bubbles: true }));
     document.documentElement.classList.add("theme-turned");
+    document.documentElement.dataset.theme = input.dataset.mdColorScheme === "default" ? "light" : "dark";
     if (!barLater) colorBrowserBar();
 }
 
@@ -50,7 +50,7 @@ function revealMomentFor(part) {
 // switches with the new colours growing out of the button as a circle where the browser can do it,
 // at once otherwise
 function revealTheme(input, button) {
-    if (!document.startViewTransition || reduceMotion.matches) {
+    if (!document.startViewTransition) {
         startThemeSwitch();
         keepTheme(input);
         requestAnimationFrame(function () { requestAnimationFrame(endThemeSwitch); });

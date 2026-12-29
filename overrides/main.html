@@ -12,45 +12,37 @@
   <meta name="twitter:image" content="https://docs.errornoslash.be/assets/social-card.png">
   <meta name="theme-color" content="#040507">
 
-  {#- runs before the page is drawn: whether the preloader already played in this browser (javascripts/preloader.js,
-      the same check as on the blog) -#}
-  <script>
-    try {
-      if (window.name === "preloaderSeen" || sessionStorage.getItem("preloaderSeen") || localStorage.getItem("preloaderSeen")) document.documentElement.classList.add("has-loaded");
-      const navigation = performance.getEntriesByType("navigation")[0];
-      if (navigation && navigation.type === "back_forward") document.documentElement.classList.add("has-loaded");
-    } catch (error) { }
-  </script>
-  <noscript><style>.preloader { display: none; }</style></noscript>
+  {% if page and page.meta and page.meta.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 
-  {#- the fonts the first screen needs, the same files as the other sites (stylesheets/extra.css) -#}
-  <link rel="preload" href="{{ 'assets/fonts/outfit-400.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="preload" href="{{ 'assets/fonts/outfit-900.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
-  <link rel="preload" href="{{ 'assets/fonts/space-mono-700.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
+  {#- runs before the page is drawn -#}
+  <script src="{{ 'javascripts/firstPaint.js' | url }}" data-root="{{ '.' | url }}"></script>
+
+  {#- fonts -#}
+  <link rel="preload" href="{{ 'assets/fonts/archivo.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="{{ 'assets/fonts/sometype-mono-400.woff2' | url }}" as="font" type="font/woff2" crossorigin="anonymous">
 {% endblock %}
 
-{#- the top of the page, before anything is drawn: the preloader covers the page from the very first paint
-    (it is removed once it has played, so instant loading never brings it back) -#}
+{#- the covers come first, so nothing shows before them -#}
 {% block header %}
-  {#- preloader: only the first time in this browser (javascripts/preloader.js), like the other sites -#}
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-frame">
-      <div class="preloader-box">
-        <p class="preloader-text">dias@stas:~/docs $ loading<span class="caret"></span></p>
-        <div class="preloader-bar"><span class="preloader-fill" id="preloader-fill"></span></div>
-        <p class="preloader-count"><span id="preloader-count">0</span>%</p>
-      </div>
-    </div>
-  </div>
+  <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
+  <canvas class="page-transition" id="page-transition" aria-hidden="true"></canvas>
 
   {{ super() }}
 {% endblock %}
 
-{#- the end of the page, outside what instant loading swaps, so these stay put from page to page. the scripts
-    that use them come after them -#}
+{% block content %}
+  <noscript>
+    <div class="admonition warning">
+      <p class="admonition-title">JavaScript is off</p>
+      <p>You can still read everything here. Only the search, the theme button and the animations need JavaScript.</p>
+    </div>
+  </noscript>
+  {{ super() }}
+{% endblock %}
+
 {% block scripts %}
-  {#- custom cursor, mouse only: one small square (javascripts/cursor.js, the blog's) -#}
-  <div class="cursor-dot" data-cursor-dot></div>
+  {#- custom cursor, mouse only -#}
+  <div class="cursor" data-cursor aria-hidden="true"></div>
 
   {#- a phone held sideways: asks to turn it upright (the contact site's notice, css only) -#}
   <div class="rotate-notice">

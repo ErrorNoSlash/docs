@@ -18,7 +18,7 @@ Copyright &copy; 2026 Dias Stas
 """
 
 # site navigation
-# the menu is drawn as the docs folder (stylesheets/extra.css, NAV), so its names are the files' names
+# the menu lists the docs folder (javascripts/outline.js), so its names are the files' names
 nav = [
   { "index.md" = "index.md" },
   { "websites" = [
@@ -41,8 +41,22 @@ nav = [
 extra_css = ["stylesheets/extra.css"]
 
 # sets extra js for customization
-# the blog's cursor and preloader (unchanged copies), the circle theme switch, the search panel's look and the footer year
-extra_javascript = ["javascripts/preloader.js", "javascripts/cursor.js", "javascripts/theme.js", "javascripts/search.js", "javascripts/docs.js"]
+# the page transition, preloader, cursor and hovers of the other sites, and the two side bars
+extra_javascript = [
+  "javascripts/helpers.js",
+  "javascripts/pageTransition.js",
+  "javascripts/preloader.js",
+  "javascripts/cursor.js",
+  "javascripts/theme.js",
+  "javascripts/search.js",
+  "javascripts/docs.js",
+  "javascripts/outline.js",
+  "javascripts/dotTabs.js",
+  "javascripts/textRoll.js",
+  "javascripts/directionFill.js",
+  "javascripts/copy.js",
+  "javascripts/mailHint.js",
+]
 
 # ----------------------------------------------------------------------------
 # Theme options
@@ -103,12 +117,6 @@ features = [
     # attach index pages directly to sections
     "navigation.footer",
     "navigation.indexes",
-
-    # load internal links via XHR instead of full page reloads
-    "navigation.instant",
-
-    # prefetch pages on link hover
-    "navigation.instant.prefetch",
 
     # progress indicator for slow connections
     #"navigation.instant.progress",

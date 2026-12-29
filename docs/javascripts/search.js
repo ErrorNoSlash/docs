@@ -3,6 +3,11 @@
   [role=option], input ...), not zensical's one-letter class names, which change from build to build. the
   site's colours (--foreground, --line-color ...) and fonts reach in on their own*/
 const searchLook = `
+    /* the site's own cursor in here too */
+    *:not(input) {
+        cursor: var(--site-cursor, auto) !important;
+    }
+
     /* the panel's own sizes and font, over its defaults (the dialog is more specific than its class) */
     dialog[aria-label="Search"] {
         --font-family: var(--font-display);
@@ -22,7 +27,7 @@ const searchLook = `
         border-bottom: var(--line-width) solid var(--line-color);
     }
 
-    /* what you type: space mono, like a prompt */
+    /* what you type: mono, like a prompt */
     input {
         font-family: var(--font-mono);
         font-size: 15px;
@@ -58,7 +63,7 @@ const searchLook = `
         opacity: 0 !important;
     }
 
-    /* a result's title: heavy outfit, like the headings */
+    /* a result's title: heavy, like the headings */
     [role="option"] h2 {
         font-weight: 800;
     }

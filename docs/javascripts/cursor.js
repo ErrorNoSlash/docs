@@ -1,67 +1,73 @@
-/*controls custom cursor: a small square on the pointer that becomes a thin frame over things you can click
-  and a text caret over text you can select. It only moves with a real mouse; fingers and pens keep the normal cursor*/
-const cursorDot = document.querySelector("[data-cursor-dot]");
-const cursorLinks = "a, button, label, select, summary, input:not([type], [type=text], [type=search], [type=email], [type=url])";
-const cursorTyping = "input, textarea, [contenteditable]";
-const cursorText = "p, li, h1, h2, h3, h4, h5, h6, td, th, pre, blockquote, figcaption, dt, dd";
-let cursorShown = false;
+/*the dot that follows the mouse and opens into a circle over links*/
+const cursor = document.querySelector("[data-cursor]");
+const cursorFollow = 0.42;
+const cursorGrowth = 0.2;
+const cursorDotSize = 0.2;
+const cursorLinkSize = 0.76;
+const cursorPressSize = 0.8;
 
-/* what the pointer is over: something to click (link), text to select or type in (text), or nothing */
-function cursorMode(target) {
-    if (!target.closest) return "";
-    if (target.closest(cursorLinks)) return "link";
-    if (target.closest(cursorTyping) || target.closest(cursorText)) return "text";
-    return "";
-}
+let pointerX = 0, pointerY = 0, cursorX = 0, cursorY = 0;
+let cursorSize = 0, wantedSize = cursorDotSize;
+let isPressed = false;
 
-/* the square follows the pointer and takes the shape of what it is over (the css draws the shapes) */
-window.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-
-    cursorDot.style.transform = "translate3d(" + e.clientX + "px, " + e.clientY + "px, 0)";
-    // the shape only changes when the mode does, and on the cursor itself, so the page is never restyled
-    const mode = cursorMode(e.target);
-    if (cursorDot.dataset.mode !== mode) cursorDot.dataset.mode = mode;
-    if (!cursorShown) {
-        cursorShown = true;
-        document.body.classList.add("cursor-visible");
-        document.body.classList.remove("cursor-away");
-    }
-}, { passive: true });
-
-/* pressing the button: the shape sinks in a little, like a key */
-window.addEventListener("pointerdown", function (e) {
-    if (e.pointerType === "mouse") cursorDot.toggleAttribute("data-down", true);
-}, { passive: true });
-
-window.addEventListener("pointerup", function () {
-    cursorDot.toggleAttribute("data-down", false);
-}, { passive: true });
-
-/* the mouse leaves the window: the cursor hides instead of staying stuck at the edge */
-document.addEventListener("mouseout", function (e) {
-    if (e.relatedTarget) return;
-    cursorShown = false;
-    document.body.classList.add("cursor-away");
+const cursorLoop = makeLoop(function (now, frames) {
+    const size = wantedSize * (isPressed ? cursorPressSize : 1);
+    cursorX += (pointerX - cursorX) * glideStep(cursorFollow, frames);
+    cursorY += (pointerY - cursorY) * glideStep(cursorFollow, frames);
+    cursorSize += (size - cursorSize) * glideStep(cursorGrowth, frames);
+    cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) scale(${cursorSize})`;
+    return Math.abs(pointerX - cursorX) + Math.abs(pointerY - cursorY) > 0.1 || Math.abs(size - cursorSize) > 0.002;
 });
 
-/* menus and dialogs that open in the browser's top layer (the blog's menu on small screens, the docs' search)
-   are drawn over every z-index. so the cursor lives in that layer too, as a manual popover (which never closes
-   anything else), and is lifted back on top right after anything could have opened there */
-function liftCursor() {
-    try {
-        if (cursorDot.matches(":popover-open")) cursorDot.hidePopover();
-        cursorDot.showPopover();
-    } catch (error) { }
+onMouse(window, "pointermove", function (e) {
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    if (!document.body.classList.contains("cursor-visible")) {
+        cursorX = pointerX;
+        cursorY = pointerY;
+        document.body.classList.add("cursor-visible");
+    }
+    document.body.classList.remove("cursor-away");
+    cursorLoop.wake();
+});
+
+// a dot, or a circle over links
+function aimCursor(target) {
+    if (!target.closest) return;
+    const isLink = target.closest("a, button, label[for], summary, [role='option']");
+    wantedSize = isLink ? cursorLinkSize : cursorDotSize;
+    document.body.classList.toggle("cursor-on-field", Boolean(target.closest("input, textarea")));
+    cursorLoop.wake();
 }
 
-if (typeof cursorDot.showPopover === "function") {
-    cursorDot.setAttribute("popover", "manual");
+// also fires when the page scrolls under a still mouse
+onMouse(document, "pointerover", function (e) { aimCursor(e.composedPath()[0]); });
+
+onMouse(window, "pointerdown", function () {
+    isPressed = true;
+    cursorLoop.wake();
+});
+
+window.addEventListener("pointerup", function () {
+    isPressed = false;
+    cursorLoop.wake();
+});
+
+// fades out when the mouse leaves the window
+document.addEventListener("mouseout", function (e) {
+    if (!e.relatedTarget) document.body.classList.add("cursor-away");
+});
+
+// the search opens above everything, so the cursor has to go up there too
+function liftCursor() {
+    if (cursor.matches(":popover-open")) cursor.hidePopover();
+    cursor.showPopover();
+}
+
+if (cursor.showPopover) {
+    cursor.popover = "manual";
     liftCursor();
     ["click", "keydown"].forEach(function (type) {
         document.addEventListener(type, function () { requestAnimationFrame(liftCursor); }, true);
     });
-    document.addEventListener("toggle", function (e) {
-        if (e.target !== cursorDot) requestAnimationFrame(liftCursor);
-    }, true);
 }
