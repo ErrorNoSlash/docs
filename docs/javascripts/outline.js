@@ -6,23 +6,30 @@ const outlineKey = "outlinePlace";
 const outlineSmooth = 0.18;
 const outlineTurn = 0.2;
 const outlineReach = 0.7;
+const outlineRest = 350;
 
 outlineList.insertAdjacentHTML("beforeend", `
     <li class="outline-lines-box" role="presentation"><svg class="outline-lines" aria-hidden="true">
         <path class="outline-icon"/><path class="outline-all"/><path class="outline-done"/>
         ${outlineRows.map(function () { return "<rect/>"; }).join("")}
-        <polygon points="0,7 6,-7 0,-4 -6,-7"/>
-    </svg></li>`);
+    </svg><span class="outline-arrow" aria-hidden="true"></span></li>`);
 const outlineSvg = outlineList.querySelector(".outline-lines");
 const outlineDone = outlineSvg.querySelector(".outline-done");
-const outlineArrow = outlineSvg.querySelector("polygon");
+const outlineArrow = outlineList.querySelector(".outline-arrow");
 const outlineSquares = [...outlineSvg.querySelectorAll("rect")];
 
 let outlineStops = [];
+let outlineCorners = [];
+let outlinePassed = -1;
+let pageRoom = 0;
+let drawnLength = -1;
+let drawnAngle = 0;
 let outlinePlace = outlinePage;
 let outlineAngle = 0;
 let isOutlineUp = false;
 let hoveredRow = -1;
+let isPointing = false;
+let pointTimer = 0;
 
 try {
     const saved = parseFloat(sessionStorage.getItem(outlineKey));
@@ -41,15 +48,25 @@ function drawOutline() {
     });
     const last = points[points.length - 1];
     const top = points[0].y - (points[1].y - points[0].y);
-    let path = `M${points[0].x} ${points[0].y - 14 * unit}`;
+    outlineCorners = [{ x: points[0].x, y: points[0].y - 14 * unit, length: 0 }];
     outlineStops = [];
+    function addCorner(x, y) {
+        const before = outlineCorners[outlineCorners.length - 1];
+        outlineCorners.push({ x: x, y: y, length: before.length + Math.hypot(x - before.x, y - before.y) });
+    }
     points.concat({ x: last.x, y: last.y + 20 * unit }).forEach(function (point, index, all) {
         const before = all[index - 1];
-        if (before && before.x !== point.x) path += `L${before.x} ${before.y + 9 * unit}L${point.x} ${point.y - 9 * unit}`;
-        path += `L${point.x} ${point.y}`;
-        outlineDone.setAttribute("d", path);
-        outlineStops.push(outlineDone.getTotalLength());
+        if (before && before.x !== point.x) {
+            addCorner(before.x, before.y + 9 * unit);
+            addCorner(point.x, point.y - 9 * unit);
+        }
+        addCorner(point.x, point.y);
+        outlineStops.push(outlineCorners[outlineCorners.length - 1].length);
     });
+    const path = "M" + outlineCorners.map(function (corner) { return `${corner.x} ${corner.y}`; }).join("L");
+    outlineDone.setAttribute("d", path);
+    outlinePassed = -1;
+    drawnLength = -1;
     outlineSvg.querySelector(".outline-all").setAttribute("d", path);
     outlineSvg.querySelector(".outline-icon").setAttribute("d", [-5, 0, 5].map(function (y) { return `M${3 * unit} ${top + y * unit}h${(y ? 13 : 9) * unit}`; }).join(""));
     outlineSquares.forEach(function (square, index) {
@@ -69,32 +86,55 @@ function outlineLength(place) {
     return outlineStops[row] + (outlineStops[row + 1] - outlineStops[row]) * (place - row);
 }
 
+// a point on the line
+function outlinePoint(length) {
+    let index = outlineCorners.findIndex(function (corner) { return corner.length >= length; });
+    if (index < 1) index = index ? outlineCorners.length - 1 : 1;
+    const from = outlineCorners[index - 1], to = outlineCorners[index];
+    const amount = clamp((length - from.length) / (to.length - from.length));
+    return { x: from.x + (to.x - from.x) * amount, y: from.y + (to.y - from.y) * amount };
+}
+
 // where the arrow wants to be
 function wantedPlace() {
     if (hoveredRow >= 0) return hoveredRow;
     if (outlinePage < 0) return -1;
-    const room = document.documentElement.scrollHeight - window.innerHeight;
-    return outlinePage + (room > 2 ? clamp(window.scrollY / room) * outlineReach : 0);
+    return outlinePage + (pageRoom > 2 ? clamp(window.scrollY / pageRoom) * outlineReach : 0);
 }
 
 const outlineLoop = makeLoop(function (now, frames) {
     if (!outlineStops.length) return false;
     const wanted = wantedPlace();
-    const isThere = Math.abs(wanted - outlinePlace) < 0.002;
-    if (!isThere) isOutlineUp = wanted < outlinePlace;
+    const isThere = Math.abs(wanted - outlinePlace) < 0.008;
+    if (!isThere) {
+        isOutlineUp = wanted < outlinePlace;
+        // it points at the name once it has been still for a moment
+        isPointing = false;
+        clearTimeout(pointTimer);
+        pointTimer = setTimeout(function () { isPointing = true; outlineLoop.wake(); }, outlineRest);
+    }
     outlinePlace = isThere ? wanted : outlinePlace + (wanted - outlinePlace) * glideStep(outlineSmooth, frames);
 
     const length = outlineLength(outlinePlace);
-    const point = outlineDone.getPointAtLength(length);
-    const behind = outlineDone.getPointAtLength(length - 3), ahead = outlineDone.getPointAtLength(length + 3);
-    const angle = Math.atan2(behind.x - ahead.x, ahead.y - behind.y) * 180 / Math.PI + (isOutlineUp ? 180 : 0);
+    const point = outlinePoint(length);
+    const behind = outlinePoint(length - 3), ahead = outlinePoint(length + 3);
+    const angle = isPointing ? -90 : Math.atan2(behind.x - ahead.x, ahead.y - behind.y) * 180 / Math.PI + (isOutlineUp ? 180 : 0);
     const turn = ((angle - outlineAngle + 180) % 360 + 360) % 360 - 180;
-    outlineAngle += turn * glideStep(outlineTurn, frames);
+    const isTurned = Math.abs(turn) < 2;
+    outlineAngle += isTurned ? turn : turn * glideStep(outlineTurn, frames);
 
-    outlineArrow.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${outlineAngle})`);
+    // smaller steps than this are not visible
+    if (Math.abs(length - drawnLength) < 0.3 && outlineAngle === drawnAngle) return !isThere;
+    drawnLength = length;
+    drawnAngle = outlineAngle;
+    outlineArrow.style.transform = `translate(${point.x}px, ${point.y}px) rotate(${outlineAngle}deg)`;
     outlineDone.style.strokeDasharray = `${length} 9999`;
-    outlineSquares.forEach(function (square, index) { square.classList.toggle("is-passed", outlineStops[index] <= length + 0.5); });
-    return !isThere || Math.abs(turn) > 0.5;
+    const passed = outlineStops.filter(function (stop) { return stop <= length + 0.5; }).length;
+    if (passed !== outlinePassed) {
+        outlinePassed = passed;
+        outlineSquares.forEach(function (square, index) { square.classList.toggle("is-passed", index < passed); });
+    }
+    return !isThere || !isTurned;
 });
 
 outlineRows.forEach(function (row, index) {
@@ -112,5 +152,10 @@ window.addEventListener("pagehide", function () {
 });
 pageShown.then(function () {
     new ResizeObserver(drawOutline).observe(outlineList);
+    new ResizeObserver(function () {
+        pageRoom = document.documentElement.scrollHeight - window.innerHeight;
+        outlineLoop.wake();
+    }).observe(document.body);
     document.fonts.ready.then(drawOutline);
+    pointTimer = setTimeout(function () { isPointing = true; outlineLoop.wake(); }, outlineRest);
 });

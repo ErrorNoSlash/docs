@@ -65,7 +65,7 @@ body[data-md-color-scheme="slate"][data-md-color-primary="black"] {
 
     /* the text, and its softer shades (labels, the menus, borders) */
     --md-default-fg-color: var(--foreground);
-    --md-default-fg-color--light: #ecececa6;
+    --md-default-fg-color--light: #ecececcc;
     --md-default-fg-color--lighter: #ececec59;
     --md-default-fg-color--lightest: #ececec1f;
 
@@ -92,7 +92,7 @@ body[data-md-color-scheme="default"][data-md-color-primary="black"] {
 
     /* the text, and its softer shades */
     --md-default-fg-color: var(--foreground);
-    --md-default-fg-color--light: #1a1a1aa6;
+    --md-default-fg-color--light: #1a1a1acc;
     --md-default-fg-color--lighter: #1a1a1a59;
     --md-default-fg-color--lightest: #1a1a1a1f;
 
@@ -213,6 +213,10 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
 .md-header--shadow {
     border-bottom: var(--line);
     box-shadow: none;
+    /* solid: blurring what scrolls under it is slow */
+    background-color: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 /* the cells reach from top to bottom, so their lines do too */
@@ -312,6 +316,52 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     border-radius: 0;
     background-color: var(--surface);
     font-family: var(--font-mono);
+}
+
+/* on phones the name is just "docs", in the header and on top of the menu */
+@media screen and (max-width: 44.984375em) {
+    .md-header__topic:first-child .md-ellipsis,
+    .md-nav--primary > .md-nav__title {
+        font-size: 0 !important;
+
+        &::after {
+            content: "Docs";
+            font-size: 0.8rem;
+        }
+    }
+}
+
+/* READING: bigger text, normal letter spacing and air between the parts */
+.md-content__inner.md-typeset {
+    font-size: 0.8rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+
+    & :is(p, li, td, th, dd, code) {
+        letter-spacing: 0;
+    }
+
+    & :is(table:not([class]), .admonition, details) {
+        font-size: 0.72rem;
+        line-height: 1.65;
+    }
+
+    & :is(ul, ol) li {
+        margin-bottom: 0.4em;
+    }
+
+    & h2 {
+        margin-top: 2.4em;
+    }
+
+    & h3 {
+        margin-top: 2em;
+    }
+
+    & pre > code {
+        font-size: 0.7rem;
+        line-height: 1.65;
+    }
 }
 
 /* HEADINGS */
@@ -482,15 +532,25 @@ body .md-nav--primary .md-nav__item .md-nav__link--active {
     color: var(--foreground);
 }
 
-/* the page you're on */
-body .md-nav--primary .md-nav__link--active .md-ellipsis {
+/* the page you're on: a filled block */
+body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
     align-self: center;
     margin-left: -0.25rem;
     padding: 0 0.25rem;
-    background-color: var(--foreground);
+    background: var(--foreground);
     color: var(--background);
     font-weight: 700;
     line-height: 1.1rem;
+}
+
+/* the one you point at: a line grows in under the name */
+.md-nav--primary .md-nav__item a.md-nav__link:not(.md-nav__link--active) .md-ellipsis {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 82% / 0 1px;
+    transition: background-size 0.25s var(--ease-out);
+}
+
+.md-nav--primary .md-nav__item a.md-nav__link:not(.md-nav__link--active):is(:hover, :focus-visible) .md-ellipsis {
+    background-size: 100% 1px;
 }
 
 .outline-lines {
@@ -527,9 +587,20 @@ body .md-nav--primary .md-nav__link--active .md-ellipsis {
         fill: var(--line-color);
     }
 
-    & polygon {
-        fill: var(--foreground);
-    }
+    /* its own layer, so only this small part is drawn again */
+    will-change: transform;
+}
+
+.outline-arrow {
+    position: absolute;
+    top: -7px;
+    left: -6px;
+    width: 12px;
+    height: 14px;
+    background: var(--foreground);
+    clip-path: polygon(50% 100%, 100% 0, 50% 22%, 0 0);
+    pointer-events: none;
+    will-change: transform;
 }
 
 /* THE MENUS ON PHONES AND TABLETS: the drawer and the page's headings as square boxes with the site's line,
@@ -627,7 +698,6 @@ body .md-nav--primary .md-nav__link--active .md-ellipsis {
         display: block;
         overflow: visible;
         white-space: normal;
-        will-change: transform;
     }
 
     &:is(:hover, :focus-visible),
@@ -1188,10 +1258,12 @@ body[data-md-color-scheme="default"] .md-logo img {
     backdrop-filter: invert(1);
     clip-path: inset(0 0 100% 0);
     pointer-events: none;
+    visibility: hidden;
 }
 
-.has-fill:focus-within > .fill:has(~ :focus-visible) {
+:is(.has-fill:focus-visible, .has-fill:has(:focus-visible)) > .fill {
     clip-path: inset(0 0 0 0);
+    visibility: visible;
 }
 
 /* NOTICES: page not found and no mail app */
@@ -1302,43 +1374,52 @@ body .md-typeset .md-button {
     letter-spacing: 0;
 }
 
-/* CURSOR: one circle that inverts what is under it */
+/* CURSOR: a small dot, the thin edge keeps it visible on light boxes */
 .cursor {
     position: fixed;
-    inset: -1.625rem auto auto -1.625rem;
+    inset: -4px auto auto -4px;
     z-index: 2147483647;
     display: none;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
+    width: 8px;
+    height: 8px;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: none;
-    -webkit-backdrop-filter: invert(1);
-    backdrop-filter: invert(1);
+    background: var(--foreground);
+    box-shadow: 0 0 0 1px var(--background);
     pointer-events: none;
-    will-change: transform;
-    transition: opacity 180ms ease;
+    will-change: translate;
+    transition:
+        scale 160ms var(--ease-out),
+        opacity 160ms ease;
+}
+
+.cursor.is-on-link {
+    scale: 1.6;
+}
+
+.cursor.is-on-fill {
+    background: var(--background);
+    box-shadow: 0 0 0 1px var(--foreground);
+}
+
+.cursor.is-away,
+.cursor.is-on-field {
+    opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .cursor-visible .cursor {
-        display: grid;
-    }
-
-    .cursor-visible,
-    .cursor-visible *:not(input, textarea) {
-        cursor: none !important;
-    }
-
-    .cursor-visible {
+    .has-cursor {
         --site-cursor: none;
     }
 
-    .cursor-away .cursor,
-    .cursor-on-field .cursor {
-        opacity: 0;
+    .has-cursor .cursor {
+        display: block;
+    }
+
+    .has-cursor,
+    .has-cursor *:not(input, textarea) {
+        cursor: none !important;
     }
 }

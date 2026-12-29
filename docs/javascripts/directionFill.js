@@ -26,7 +26,7 @@ document.querySelectorAll(".md-typeset .grid.cards > ul > li, .md-search__button
         const isBusy = motion && motion.playState === "running";
         const from = isBusy ? getComputedStyle(fill).clipPath : isFilling ? side : fullFill;
         if (motion) motion.cancel();
-        motion = fill.animate([{ clipPath: from }, { clipPath: isFilling ? fullFill : side }], { duration: fillTime, easing: fillEase, fill: isFilling ? "forwards" : "none" });
+        motion = fill.animate([{ clipPath: from, visibility: "visible" }, { clipPath: isFilling ? fullFill : side, visibility: "visible" }], { duration: fillTime, easing: fillEase, fill: isFilling ? "forwards" : "none" });
     }
 
     onMouse(square, "pointerenter", function (e) { moveFill(e, true); });

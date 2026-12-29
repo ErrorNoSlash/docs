@@ -15,32 +15,41 @@ function startDotTabs() {
     const popup = tabsBar.querySelector(".md-sidebar__inner");
     const dot = document.createElement("span");
     let slots = tabLinks.map(function (link, index) { return index ? 0 : 1; });
-    let current = 0, clicked = -1, flight = null, landed = -Infinity, dotX = 0, dotY = 0;
+    let headingTops = [], places = [], pageEnd = 0, dotSize = 0;
+    let current = 0, clicked = -1, flight = null, landed = -Infinity, dotX = 0, dotY = 0, isPlaced = false;
     dot.className = "tab-dot";
 
     // the last heading above the top of the window, or the last one at the end of the page
     function readingTab() {
         if (clicked >= 0) return clicked;
-        const page = document.documentElement;
-        if (window.scrollY > 0 && window.innerHeight + window.scrollY >= page.scrollHeight - 2) return tabLinks.length - 1;
-        const line = window.innerHeight * 0.2;
+        if (window.scrollY > 0 && window.scrollY >= pageEnd) return tabLinks.length - 1;
+        const line = window.scrollY + window.innerHeight * 0.2;
         let reading = 0;
-        headings.forEach(function (heading, index) { if (heading && heading.getBoundingClientRect().top <= line) reading = index; });
+        headingTops.forEach(function (top, index) { if (top <= line) reading = index; });
         return reading;
+    }
+
+    // where everything stands, only when the page or the list changes size
+    function measureTabs() {
+        const host = dot.parentElement, box = host.getBoundingClientRect();
+        const scrolled = host === popup ? popup.scrollTop : scroller.scrollTop;
+        pageEnd = document.documentElement.scrollHeight - window.innerHeight - 2;
+        headingTops = headings.map(function (heading) { return heading ? heading.getBoundingClientRect().top + window.scrollY : Infinity; });
+        dotSize = dot.offsetWidth;
+        places = tabLinks.map(function (link) {
+            const place = link.getBoundingClientRect(), style = getComputedStyle(link);
+            return { x: place.left - box.left - host.clientLeft, y: place.top - box.top - host.clientTop + scrolled + parseFloat(style.paddingTop) + parseFloat(style.lineHeight) / 2 };
+        });
     }
 
     // where the dot belongs next to a heading
     function tabPlace(index) {
-        const host = dot.parentElement, box = host.getBoundingClientRect();
-        const link = tabLinks[index].getBoundingClientRect();
-        const line = parseFloat(getComputedStyle(tabLinks[index]).lineHeight);
-        const padding = parseFloat(getComputedStyle(tabLinks[index]).paddingTop);
-        return { x: link.left - box.left - host.clientLeft + host.scrollLeft, y: link.top - box.top - host.clientTop + host.scrollTop + padding + line / 2 };
+        return { x: places[index].x, y: places[index].y - (dot.parentElement === popup ? 0 : scroller.scrollTop) };
     }
 
     function pickTab() {
         const next = readingTab();
-        if (next === current) return tabLoop.wake();
+        if (next === current) return;
         const goal = tabPlace(next);
         const room = dot.parentElement === popup ? 8 : 34;
         flight = { start: performance.now(), x: dotX, y: dotY, height: clamp(Math.abs(goal.y - dotY) * tabArc, 8, room), slots: slots.slice() };
@@ -55,7 +64,7 @@ function startDotTabs() {
 
     const tabLoop = makeLoop(function (now) {
         const goal = tabPlace(current);
-        const size = dot.offsetWidth;
+        const size = dotSize;
         const amount = flight ? clamp((now - flight.start) / tabFlightTime) : 1;
         let wide = 1, high = 1;
         dotX = goal.x;
@@ -77,15 +86,18 @@ function startDotTabs() {
             wide = 1 - squash;
             high = 1 + squash;
         }
-        slots = slots.map(function (slot, index) {
+        slots.forEach(function (slot, index) {
             const wanted = index === current ? 1 : 0;
-            return flight ? flight.slots[index] + (wanted - flight.slots[index]) * easeInOut(amount) : wanted;
+            const next = flight ? flight.slots[index] + (wanted - flight.slots[index]) * easeInOut(amount) : wanted;
+            if (next === slot && isPlaced) return;
+            slots[index] = next;
+            labels[index].style.transform = next ? `translateX(${next * tabGap}px)` : "";
         });
-        labels.forEach(function (label, index) { label.style.transform = slots[index] ? `translateX(${slots[index] * tabGap}px)` : ""; });
+        isPlaced = true;
         dot.style.transform = `translate(${dotX}px, ${dotY - size / 2}px) scale(${wide}, ${high})`;
         // hidden with its heading when the list itself is scrolled
-        const view = scroller.getBoundingClientRect(), place = dot.getBoundingClientRect();
-        dot.style.visibility = dot.parentElement === popup || (place.top > view.top && place.bottom < view.bottom) ? "" : "hidden";
+        const isInList = goal.y > scroller.offsetTop && goal.y < scroller.offsetTop + scroller.clientHeight;
+        dot.style.visibility = dot.parentElement === popup || isInList ? "" : "hidden";
         return Boolean(flight) || sinceLanding < 1;
     });
 
@@ -94,6 +106,7 @@ function startDotTabs() {
         const isPopup = getComputedStyle(popup).position === "absolute";
         (isPopup ? popup : tabsBar).append(dot);
         flight = null;
+        measureTabs();
         tabLoop.wake();
     }
 
@@ -106,8 +119,11 @@ function startDotTabs() {
     });
     window.addEventListener("scroll", pickTab, { passive: true });
     scroller.addEventListener("scroll", tabLoop.wake, { passive: true });
+    layoutTabs();
     current = readingTab();
     slots = slots.map(function (slot, index) { return index === current ? 1 : 0; });
     showCurrent();
-    new ResizeObserver(layoutTabs).observe(popup);
+    const tabSizes = new ResizeObserver(layoutTabs);
+    tabSizes.observe(popup);
+    tabSizes.observe(document.body);
 }
