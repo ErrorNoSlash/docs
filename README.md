@@ -74,7 +74,7 @@ zensical serve
 | colours, fonts, lines, the outline and the grep box | `docs/stylesheets/extra.css` |
 | the menu outline (left) | `docs/javascripts/outline.js` |
 | the dot in "on this page" (right) | `docs/javascripts/dotTabs.js` |
-| the page transition, preloader, cursor and rotate notice | `overrides/main.html` (their scripts in `docs/javascripts/`) |
+| the preloader, cursor and rotate notice | `overrides/main.html` (their scripts in `docs/javascripts/`) |
 | page not found, no mail app | `overrides/404.html`, `docs/mail.md` |
 | the footer bar | `overrides/partials/copyright.html` and FOOTER in `extra.css` |
 | the search panel's look | `docs/javascripts/search.js` |

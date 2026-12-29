@@ -41,10 +41,9 @@ nav = [
 extra_css = ["stylesheets/extra.css"]
 
 # sets extra js for customization
-# the page transition, preloader, cursor and hovers of the other sites, and the two side bars
+# the preloader, cursor and hovers of the other sites, and the two side bars
 extra_javascript = [
   "javascripts/helpers.js",
-  "javascripts/pageTransition.js",
   "javascripts/preloader.js",
   "javascripts/cursor.js",
   "javascripts/theme.js",

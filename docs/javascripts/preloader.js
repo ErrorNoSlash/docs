@@ -1,4 +1,11 @@
 /*the tiles that fill in while the page loads, once per browser*/
+const htmlElement = document.documentElement;
+const cover = document.querySelector("#cover");
+const coverContext = cover.getContext("2d");
+const uncoverTime = 900;
+let tellPageShown = null;
+const pageShown = new Promise(function (resolve) { tellPageShown = resolve; });
+
 const coverNumber = document.querySelector("#cover-number");
 const coverDigits = coverNumber.querySelector("span");
 const preloaderSeenKey = "preloaderSeen";
@@ -20,6 +27,30 @@ function rememberPreloader() {
     try {
         localStorage.setItem(preloaderSeenKey, "true");
     } catch (error) { }
+}
+
+// makes the canvas as sharp as the screen
+function sizeCover() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.round(window.innerWidth * ratio), height = Math.round(window.innerHeight * ratio);
+    if (cover.width !== width || cover.height !== height) {
+        cover.width = width;
+        cover.height = height;
+    }
+    return { width: width, height: height };
+}
+
+// a colour from the stylesheet
+function coverColor(name) {
+    return getComputedStyle(htmlElement).getPropertyValue(name).trim();
+}
+
+// takes the cover away, then tells the other scripts that the page can be seen
+function uncoverPage(draw) {
+    draw(0);
+    htmlElement.classList.remove("is-loading");
+    playFor(uncoverTime, draw, function () { cover.classList.remove("is-covering"); });
+    setTimeout(tellPageShown, uncoverTime * 0.35);
 }
 
 // how far a value is between two others, 0 to 1
@@ -88,13 +119,14 @@ function playPreloader() {
     });
 
     drawTiles(0, 0, ink, paper);
-    pageTransition.classList.add("is-covering");
+    cover.classList.add("is-covering");
     coverNumber.classList.add("is-counting");
     loop.wake();
 }
 
 if (!htmlElement.classList.contains("is-loading")) {
     rememberPreloader();
+    tellPageShown();
 } else {
     playPreloader();
 }

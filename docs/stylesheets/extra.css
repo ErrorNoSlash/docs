@@ -46,13 +46,11 @@
     --font-text: var(--font-display);
     --background: #040507;
     --foreground: #ececec;
-    --cover: #2a2a2a;
 }
 
 :root[data-theme="light"] {
     --background: #e4e4e4;
     --foreground: #1a1a1a;
-    --cover: #b9b9b9;
 }
 
 /* COLOURS */
@@ -480,7 +478,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
 
 body .md-nav--primary .md-nav__item .md-nav__link:is(:hover, :focus-visible),
 body .md-nav--primary .md-nav__item .md-nav__link--active {
-    background-color: transparent;
+    background-color: transparent !important;
     color: var(--foreground);
 }
 
@@ -1243,8 +1241,8 @@ body .md-typeset .md-button {
     }
 }
 
-/* PAGE TRANSITION: covers the page until the script takes over */
-.page-transition {
+/* PRELOADER: covers the page until the script takes over */
+.cover {
     position: fixed;
     inset: 0;
     z-index: 1110;
@@ -1253,23 +1251,14 @@ body .md-typeset .md-button {
     visibility: hidden;
 }
 
-.page-transition.is-covering {
+.cover.is-covering {
     visibility: visible;
 }
 
-.is-arriving .page-transition,
-.is-loading .page-transition {
+.is-loading .cover {
     visibility: visible;
-    background: var(--cover);
-    animation: uncover 0s 6s forwards;
-}
-
-.is-arriving .page-transition {
-    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
-}
-
-.is-loading .page-transition {
     background: var(--background);
+    animation: uncover 0s 6s forwards;
 }
 
 @keyframes uncover {

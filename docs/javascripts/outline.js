@@ -1,11 +1,10 @@
-/*the menu as an outline: an arrow rides the line to the page you're on, and further as you scroll it*/
+/*the menu as an outline: an arrow rides the line to the page you point at, or the page you're on and further as you scroll it*/
 const outlineList = document.querySelector(".md-nav--primary > .md-nav__list");
 const outlineRows = [...outlineList.querySelectorAll("a.md-nav__link, .md-nav__item--section > .md-nav__link")].filter(function (row) { return !row.closest(".md-nav--secondary"); });
 const outlinePage = outlineRows.findIndex(function (row) { return row.classList.contains("md-nav__link--active"); });
 const outlineKey = "outlinePlace";
-const outlineSmooth = 0.13;
+const outlineSmooth = 0.18;
 const outlineTurn = 0.2;
-const outlineHover = 0.15;
 const outlineReach = 0.7;
 
 outlineList.insertAdjacentHTML("beforeend", `
@@ -72,10 +71,10 @@ function outlineLength(place) {
 
 // where the arrow wants to be
 function wantedPlace() {
+    if (hoveredRow >= 0) return hoveredRow;
     if (outlinePage < 0) return -1;
     const room = document.documentElement.scrollHeight - window.innerHeight;
-    const place = outlinePage + (room > 2 ? clamp(window.scrollY / room) * outlineReach : 0);
-    return hoveredRow < 0 ? place : place + (hoveredRow - place) * outlineHover;
+    return outlinePage + (room > 2 ? clamp(window.scrollY / room) * outlineReach : 0);
 }
 
 const outlineLoop = makeLoop(function (now, frames) {
@@ -88,7 +87,7 @@ const outlineLoop = makeLoop(function (now, frames) {
     const length = outlineLength(outlinePlace);
     const point = outlineDone.getPointAtLength(length);
     const behind = outlineDone.getPointAtLength(length - 3), ahead = outlineDone.getPointAtLength(length + 3);
-    const angle = Math.atan2(behind.x - ahead.x, ahead.y - behind.y) * 180 / Math.PI + (isOutlineUp && !isThere ? 180 : 0);
+    const angle = Math.atan2(behind.x - ahead.x, ahead.y - behind.y) * 180 / Math.PI + (isOutlineUp ? 180 : 0);
     const turn = ((angle - outlineAngle + 180) % 360 + 360) % 360 - 180;
     outlineAngle += turn * glideStep(outlineTurn, frames);
 
@@ -100,8 +99,9 @@ const outlineLoop = makeLoop(function (now, frames) {
 
 outlineRows.forEach(function (row, index) {
     onMouse(row, "pointerenter", function () { hoveredRow = index; outlineLoop.wake(); });
-    onMouse(row, "pointerleave", function () { hoveredRow = -1; outlineLoop.wake(); });
 });
+// back to the page you're on once the mouse leaves the menu
+onMouse(outlineList, "pointerleave", function () { hoveredRow = -1; outlineLoop.wake(); });
 
 window.addEventListener("scroll", outlineLoop.wake, { passive: true });
 // the next page starts the arrow where this one left it
