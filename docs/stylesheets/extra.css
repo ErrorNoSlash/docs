@@ -153,9 +153,9 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     color: var(--background);
 }
 
-/* THEME SWITCH: nothing else moves while the circle grows */
+/* THEME SWITCH: only its icon moves while the circle grows */
 .theme-switching,
-.theme-switching *,
+.theme-switching :not(.theme-mark *),
 .theme-switching *::before,
 .theme-switching *::after {
     transition: none !important;
@@ -184,16 +184,59 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
     }
 }
 
-/* the new icon turns while it comes in */
-.theme-turned [data-md-component="palette"] label:not([hidden]) svg {
-    animation: theme-icon-in 0.45s var(--ease-out) both;
+/* THEME ICON: one drawing, --moon turns the sun into a moon and back (added by theme.js) */
+.theme-mark {
+    --moon: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.95rem;
+    height: 0.95rem;
+    translate: -50% -50%;
+    pointer-events: none;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+
+    & * {
+        transform-origin: 12px 12px;
+        transition: r 550ms cubic-bezier(0.65, 0, 0.35, 1), transform 550ms cubic-bezier(0.65, 0, 0.35, 1) !important;
+    }
+
+    & mask * {
+        stroke: none;
+    }
+
+    .mark-disc {
+        r: calc(4.4px + 4px * var(--moon));
+    }
+
+    /* slides over the disc, what is left is the moon */
+    .mark-bite {
+        r: 6.8px;
+        transform: translate(calc(16px - 11.6px * var(--moon)), calc(-16px + 11.6px * var(--moon)));
+    }
+
+    /* the rays turn into the disc, and come out again once it is small */
+    .mark-rays {
+        transition: transform 550ms cubic-bezier(0.65, 0, 0.35, 1), opacity 200ms ease calc(240ms * (1 - var(--moon))) !important;
+        opacity: calc(1 - var(--moon));
+        transform: rotate(calc(-70deg * var(--moon))) scale(calc(1 - 0.6 * var(--moon)));
+    }
 }
 
-/* from under the button's edge, turned, to its place */
-@keyframes theme-icon-in {
-    from {
-        opacity: 0;
-        transform: translateY(110%) rotate(-60deg);
+html:not([data-theme="light"]) .theme-mark {
+    --moon: 1;
+}
+
+/* the icons of zensical make room for it */
+[data-md-component="palette"] {
+    position: relative;
+
+    & label svg {
+        visibility: hidden;
     }
 }
 
