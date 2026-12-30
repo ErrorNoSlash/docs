@@ -48,6 +48,7 @@ extra_javascript = [
   "javascripts/cursor.js",
   "javascripts/themeReveal.js",
   "javascripts/theme.js",
+  "javascripts/goo.js",
   "javascripts/search.js",
   "javascripts/docs.js",
   "javascripts/outline.js",

@@ -19,9 +19,43 @@ const searchLook = `
         box-shadow: none;
     }
 
-    /* the row with the input: the site's line under it */
-    dialog > div:last-child > div > div:first-child {
-        border-bottom: var(--line-width) solid var(--line-color);
+    /* the row with the input: the site's line under it, room for the goo between the button and the field */
+    .goo-row {
+        position: relative;
+        gap: 14px !important;
+        border-bottom: var(--line-width) solid var(--line-color) !important;
+    }
+
+    /* the search button that pulls apart into a button and the field (goo.js) */
+    .goo {
+        position: absolute;
+        top: 50%;
+        left: 26px;
+        width: 1px;
+        height: 1px;
+        overflow: visible;
+        pointer-events: none;
+    }
+
+    .goo path {
+        fill: rgb(var(--color-background-subtle));
+        stroke: var(--line-color);
+        stroke-width: var(--line-width);
+        stroke-linejoin: round;
+        transition: stroke 0.2s;
+    }
+
+    .goo-row:focus-within .goo path {
+        stroke: var(--foreground);
+    }
+
+    .goo-row input {
+        position: relative;
+        padding: 0 12px;
+    }
+
+    .goo-row > button::before {
+        display: none;
     }
 
     /* what you type: mono, like a prompt */
@@ -90,6 +124,30 @@ const searchLook = `
     }
 `;
 
+// the button and the field of the panel become one drop that parts when the panel opens
+function makeSearchGoo(root) {
+    const dialog = root.querySelector('dialog[aria-label="Search"]');
+    const input = dialog.querySelector("input");
+    const row = input.parentElement.parentElement;
+    const size = 36, gap = 14;
+    row.classList.add("goo-row");
+    row.insertAdjacentHTML("afterbegin", '<svg class="goo" aria-hidden="true"><path/></svg>');
+    // in layout sizes: the panel is still zooming in when this is asked
+    const way = function () { return Math.max(size + gap, input.parentElement.offsetLeft + input.offsetWidth - 26 - size / 2); };
+    const goo = makeGoo([row.querySelector(".goo path")], { size: size, corner: 0, gap: gap, left: 0, right: size + gap }, function (part) {
+        input.style.opacity = clamp((part - 0.72) / 0.26);
+    });
+    const follow = function () {
+        if (!dialog.open) return goo.open(false);
+        goo.resize({ right: way() });
+        goo.open(true);
+    };
+    // the panel only marks itself closed after its own way out, so it starts shut every time
+    new MutationObserver(follow).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+    new ResizeObserver(function () { if (dialog.open) goo.resize({ right: way() }); }).observe(input);
+    follow();
+}
+
 // gives every shadow root right under the body (zensical's search) the look, once
 function themeSearch() {
     document.querySelectorAll("body > div").forEach(function (host) {
@@ -99,6 +157,7 @@ function themeSearch() {
         style.dataset.siteLook = "";
         style.textContent = searchLook;
         root.append(style);
+        makeSearchGoo(root);
     });
 }
 

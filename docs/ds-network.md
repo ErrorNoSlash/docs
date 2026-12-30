@@ -95,6 +95,7 @@ Everything runs as one Docker stack on `thalamus`, pinned to exact versions:
 [join.errornoslash.be](https://join.errornoslash.be) is plain HTML, CSS and JavaScript on GitHub Pages, and looks like the game's title screen, with pixel fonts (**Minecraft**, **Monocraft** and **Pixelify Sans**).
 
 - :lucide-activity: **Live status** of the proxy and every world: online, players, and who is on. A world I turned off on purpose shows as **OFF** with a reason, an archived world under *archived*.
+- :lucide-library: **The worlds stand on a bookshelf**, a book each: point at one and its cover turns open with who plays there, click it for the rest.
 - :lucide-box: **An autumn meadow of blocks** turns behind the page, drawn live with WebGL, with splash texts like the title screen. A slow device gets a less sharp picture, and a still one if that isn't enough.
 - :lucide-pencil-line: **The request form**, and a lookup to see whether your request went through.
 - :lucide-app-window: **Popups grow out of the button** you press, and shrink back into it.
