@@ -979,18 +979,16 @@ body .md-top {
     }
 }
 
-/* pointed at: filled in, the colours flipped, like the footer's chips */
+/* reached with the keyboard: the colours flipped (a mouse fills it, hoverFill.js) */
 body .md-top:focus-visible {
     background-color: var(--foreground);
     color: var(--background);
 }
 
-/* (with a mouse only, so it doesn't stay filled after a tap) */
-@media (hover: hover) and (pointer: fine) {
-    body .md-top:hover {
-        background-color: var(--foreground);
-        color: var(--background);
-    }
+/* the theme's own hover colours stay out */
+body .md-top:hover:not(:focus-visible) {
+    background-color: var(--background);
+    color: var(--foreground);
 }
 
 /* FOOTER (partials/copyright.html): the bar of the other sites */
@@ -1097,12 +1095,15 @@ html .md-footer-meta.md-typeset .md-social__link:focus-visible {
     color: var(--background);
 }
 
-/* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
-@media (hover: hover) and (pointer: fine) {
-    html .md-footer-meta.md-typeset .md-social__link:hover {
-        background: transparent;
-        color: var(--background);
-    }
+/* the theme's own hover colours stay out, and the fill stays within the ring */
+html .md-footer-meta.md-typeset .md-social__link:hover:not(:focus-visible) {
+    background: var(--background);
+    color: var(--foreground);
+}
+
+.md-social__link > .fill {
+    inset: var(--line-width);
+    border-radius: 50%;
 }
 
 /* the blinking block after a command */
@@ -1266,10 +1267,13 @@ body[data-md-color-scheme="default"] .md-logo img {
     }
 }
 
-/* DIRECTIONAL FILL (directionFill.js): squares fill from the side the mouse comes in */
+/* HOVER FILL (hoverFill.js): a circle opens where the mouse comes in */
 .has-fill {
-    position: relative;
     overflow: hidden;
+
+    &:not(.md-top) {
+        position: relative;
+    }
 }
 
 .fill {
@@ -1316,12 +1320,23 @@ body .md-typeset .md-button {
     --roll-trim: -0.1em;
 
     &.md-button--primary,
-    &:is(:hover, :focus-visible) {
+    &:focus-visible {
         background: var(--foreground);
         color: var(--background);
     }
 
-    &.md-button--primary:is(:hover, :focus-visible) {
+    /* the theme's own hover colours stay out, the fill does the work */
+    &:not(.md-button--primary, :focus-visible):hover {
+        background: var(--background);
+        color: var(--foreground);
+    }
+
+    &.md-button--primary:hover {
+        background: var(--foreground);
+        color: var(--background);
+    }
+
+    &.md-button--primary:focus-visible {
         background: transparent;
         color: var(--foreground);
     }
