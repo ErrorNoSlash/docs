@@ -1173,7 +1173,7 @@ html .md-footer-meta.md-typeset .md-social__link:focus-visible {
 }
 
 /* a phone held sideways: ask to rotate it back */
-@media (orientation: landscape) and (hover: none) and (pointer: coarse) and (min-width: 520px) and (max-width: 950px) and (max-height: 500px) {
+@media (orientation: landscape) and (pointer: coarse) and (min-width: 520px) and (max-width: 1000px) and (max-height: 500px) {
     .rotate-notice {
         display: flex;
     }
