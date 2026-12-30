@@ -13,7 +13,7 @@ const searchLook = `
 
     /* the panel stands where the search button of the page is, its size comes from placePanel */
     dialog {
-        transition-duration: 0.65s !important;
+        transition-duration: 1.2s !important;
     }
 
     dialog > div:last-child {
@@ -54,7 +54,7 @@ const searchLook = `
     }
 
     .goo path {
-        fill: rgb(var(--color-background));
+        fill: var(--md-default-bg-color);
         stroke: var(--foreground);
         stroke-width: var(--line-width);
         stroke-linejoin: round;
@@ -70,6 +70,13 @@ const searchLook = `
 
     .goo-row > button::before {
         display: none;
+    }
+
+    /* the same icon as in the button of the page */
+    .goo-row > button svg {
+        width: calc(var(--goo-size) / 2);
+        height: calc(var(--goo-size) / 2);
+        opacity: 1;
     }
 
     /* the filter stands in the end of the field */
@@ -195,7 +202,7 @@ function makeSearchGoo(root) {
         const right = button.width ? button.right : window.innerWidth - 12;
         const width = Math.min(680, right - 12);
         size = Math.round(button.height) || 34;
-        dialog.style.setProperty("--panel-top", Math.max(button.top, 8) + "px");
+        dialog.style.setProperty("--panel-top", (button.bottom > 0 ? button.top : 8) + "px");
         dialog.style.setProperty("--panel-left", right - width + "px");
         dialog.style.setProperty("--panel-width", width + "px");
         dialog.style.setProperty("--goo-size", size + "px");

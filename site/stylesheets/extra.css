@@ -359,10 +359,11 @@ html:not([data-theme="light"]) .theme-mark {
     font-size: 0;
 
     &::before {
-        position: static;
+        position: absolute;
+        inset: 0;
         width: 0.85rem;
         height: 0.85rem;
-        margin: 0;
+        margin: auto;
         background-color: currentColor;
     }
 
@@ -370,8 +371,10 @@ html:not([data-theme="light"]) .theme-mark {
         display: none;
     }
 
+    /* the drop takes its place, without a fade */
     .search-open & {
         opacity: 0;
+        transition: none;
     }
 }
 
@@ -392,8 +395,10 @@ html:not([data-theme="light"]) .theme-mark {
         margin: auto;
     }
 
+    /* the drop takes its place, without a fade */
     .search-open & {
         opacity: 0;
+        transition: none;
     }
 }
 
@@ -681,6 +686,21 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
     will-change: transform;
 }
 
+/* the frame that grows out of a button into its menu (menuMorph.js) */
+.menu-frame {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 9999;
+    display: block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: var(--line-width) solid var(--line-color);
+    background: color-mix(in srgb, var(--background) var(--cover, 0%), transparent);
+    overflow: hidden;
+    pointer-events: none;
+}
+
 /* MENUS ON PHONES AND TABLETS: square boxes that fingers can hit */
 @media screen and (max-width: 76.234375em) {
 
@@ -689,6 +709,19 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
         border: var(--line);
         border-radius: 0;
         background-color: var(--background);
+    }
+
+    /* it stands in its place at once, menuMorph.js lets it grow out of the button */
+    body .md-container .md-sidebar--primary.md-sidebar--primary {
+        left: 0.4rem !important;
+        transform: none !important;
+        transition: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body .md-container .md-sidebar--primary.is-growing {
+        visibility: visible;
     }
 
     /* open: a hard shadow instead of the soft one */
@@ -709,7 +742,7 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
     /* the folders stay open, like in the sidebar (the theme folds them shut) */
     .md-nav--primary .md-nav__item--section > .md-nav__toggle ~ .md-nav {
         grid-template-rows: 1fr;
-        visibility: visible;
+        visibility: inherit;
         opacity: 1;
     }
 
@@ -729,6 +762,15 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
         border-radius: 0;
         box-shadow: 0.15rem 0.15rem 0 var(--line-color);
         background-color: var(--background);
+    }
+
+    body .md-sidebar--secondary .md-sidebar__inner.md-sidebar__inner {
+        transform: none;
+        transition: none;
+    }
+
+    body .md-sidebar--secondary .md-sidebar__inner.is-growing {
+        opacity: 1;
     }
 
     /* the button itself: a ring in the text colour */
