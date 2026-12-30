@@ -343,12 +343,58 @@ html:not([data-theme="light"]) .theme-mark {
     height: 0.85rem;
 }
 
-/* the search: a square cell */
-.md-search__button {
-    border: var(--line);
-    border-radius: 0;
-    background-color: var(--surface);
-    font-family: var(--font-mono);
+/* the search: a round button, a press pulls it apart into a button and a field (search.js) */
+.md-header .md-search__button.md-search__button {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    min-width: 0;
+    height: 1.7rem;
+    margin: 0;
+    padding: 0;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: 50%;
+    background-color: var(--md-default-bg-color);
+    color: var(--foreground);
+    font-size: 0;
+
+    &::before {
+        position: static;
+        width: 0.85rem;
+        height: 0.85rem;
+        margin: 0;
+        background-color: currentColor;
+    }
+
+    &::after {
+        display: none;
+    }
+
+    .search-open & {
+        opacity: 0;
+    }
+}
+
+/* the one on phones looks the same */
+.md-header [data-md-component="search-toggle"].md-icon {
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin: 0 0.4rem 0 0;
+    padding: 0;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: 50%;
+
+    & svg {
+        display: block;
+        width: 0.85rem;
+        height: 0.85rem;
+        margin: auto;
+    }
+
+    .search-open & {
+        opacity: 0;
+    }
 }
 
 /* on phones the name is just "docs", in the header and on top of the menu */

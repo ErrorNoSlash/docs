@@ -11,26 +11,42 @@ const searchLook = `
         --border-radius-2: 0;
     }
 
-    /* the panel: a solid square box with a thin line */
-    dialog > div:last-child {
-        background-color: rgb(var(--color-background));
-        border: var(--line-width) solid var(--line-color);
-        border-radius: 0;
-        box-shadow: none;
+    /* the panel stands where the search button of the page is, its size comes from placePanel */
+    dialog {
+        transition-duration: 0.65s !important;
     }
 
-    /* the row with the input: the site's line under it, room for the goo between the button and the field */
+    dialog > div:last-child {
+        top: var(--panel-top, 12px) !important;
+        left: var(--panel-left, 12px) !important;
+        width: var(--panel-width, 600px) !important;
+        height: auto !important;
+        max-height: calc(100dvh - var(--panel-top, 12px) - 16px) !important;
+        overflow: visible !important;
+        border: 0 !important;
+        background: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* the row: the button and the field are drawn by the goo */
     .goo-row {
         position: relative;
-        gap: 14px !important;
-        border-bottom: var(--line-width) solid var(--line-color) !important;
+        flex: none;
+        gap: 12px !important;
+        height: var(--goo-size);
+        padding: 0 !important;
+        border: 0 !important;
     }
 
-    /* the search button that pulls apart into a button and the field (goo.js) */
+    /* the drop that pulls apart into a button and the field (goo.js) */
     .goo {
         position: absolute;
         top: 50%;
-        left: 26px;
+        right: calc(var(--goo-size) / 2);
         width: 1px;
         height: 1px;
         overflow: visible;
@@ -38,24 +54,52 @@ const searchLook = `
     }
 
     .goo path {
-        fill: rgb(var(--color-background-subtle));
-        stroke: var(--line-color);
+        fill: rgb(var(--color-background));
+        stroke: var(--foreground);
         stroke-width: var(--line-width);
         stroke-linejoin: round;
-        transition: stroke 0.2s;
     }
 
-    .goo-row:focus-within .goo path {
-        stroke: var(--foreground);
-    }
-
-    .goo-row input {
-        position: relative;
-        padding: 0 12px;
+    .goo-row > button {
+        flex: none;
+        width: var(--goo-size) !important;
+        height: var(--goo-size) !important;
+        padding: 0 !important;
+        color: var(--foreground);
     }
 
     .goo-row > button::before {
         display: none;
+    }
+
+    /* the filter stands in the end of the field */
+    .goo-row > button:last-child {
+        position: absolute !important;
+        right: 4px;
+    }
+
+    .goo-row input {
+        position: relative;
+        height: var(--goo-size);
+        padding: 0 calc(var(--goo-size) + 4px) 0 calc(var(--goo-size) * 0.4) !important;
+    }
+
+    /* the results drop down under it, once there is something to look for */
+    .goo-row + div {
+        margin-top: 12px;
+        border: var(--line-width) solid var(--line-color);
+        background-color: rgb(var(--color-background));
+        opacity: var(--shown, 0);
+        transform: translateY(calc((1 - var(--shown, 0)) * -10px));
+    }
+
+    .goo-row:has(input:placeholder-shown) + div {
+        display: none;
+    }
+
+    /* the filters, next to the results */
+    dialog > div:last-child > div:last-child {
+        margin-top: calc(var(--goo-size) + 12px);
     }
 
     /* what you type: mono, like a prompt */
@@ -124,27 +168,53 @@ const searchLook = `
     }
 `;
 
-// the button and the field of the panel become one drop that parts when the panel opens
+// the round search button of the page is a drop that pulls apart into a button and the field
 function makeSearchGoo(root) {
     const dialog = root.querySelector('dialog[aria-label="Search"]');
-    const input = dialog.querySelector("input");
-    const row = input.parentElement.parentElement;
-    const size = 36, gap = 14;
+    const panel = dialog.lastElementChild, input = dialog.querySelector("input");
+    const row = input.parentElement.parentElement, lens = row.querySelector("button"), filter = row.lastElementChild;
+    const gap = 12;
+    let size = 34, travel = 0;
     row.classList.add("goo-row");
     row.insertAdjacentHTML("afterbegin", '<svg class="goo" aria-hidden="true"><path/></svg>');
-    // in layout sizes: the panel is still zooming in when this is asked
-    const way = function () { return Math.max(size + gap, input.parentElement.offsetLeft + input.offsetWidth - 26 - size / 2); };
-    const goo = makeGoo([row.querySelector(".goo path")], { size: size, corner: 0, gap: gap, left: 0, right: size + gap }, function (part) {
-        input.style.opacity = clamp((part - 0.72) / 0.26);
+
+    const goo = makeGoo([row.querySelector(".goo path")], { size: size, corner: size / 2, gap: gap, left: -300, right: 0 }, function (part) {
+        const shown = clamp((part - 0.72) / 0.26);
+        lens.style.transform = `translateX(${(travel * (1 - part)).toFixed(2)}px)`;
+        input.style.opacity = filter.style.opacity = shown;
+        panel.style.setProperty("--shown", shown);
+        // the button of the page is away while the drop is there
+        document.documentElement.classList.toggle("search-open", dialog.open || part > 0.02);
     });
-    const follow = function () {
-        if (!dialog.open) return goo.open(false);
-        goo.resize({ right: way() });
-        goo.open(true);
-    };
-    // the panel only marks itself closed after its own way out, so it starts shut every time
+
+    // over the button of the page, as wide as there is room for
+    function placePanel() {
+        // phones have a button of their own
+        const buttons = [...document.querySelectorAll('.md-search__button, [data-md-component="search-toggle"]')];
+        const button = (buttons.find(function (one) { return one.offsetWidth; }) || buttons[0]).getBoundingClientRect();
+        const right = button.width ? button.right : window.innerWidth - 12;
+        const width = Math.min(680, right - 12);
+        size = Math.round(button.height) || 34;
+        dialog.style.setProperty("--panel-top", Math.max(button.top, 8) + "px");
+        dialog.style.setProperty("--panel-left", right - width + "px");
+        dialog.style.setProperty("--panel-width", width + "px");
+        dialog.style.setProperty("--goo-size", size + "px");
+        fitGoo();
+    }
+
+    function fitGoo() {
+        if (!row.offsetWidth) return;
+        travel = row.offsetWidth - size;
+        goo.resize({ size: size, corner: size / 2, left: -travel });
+    }
+
+    function follow() {
+        if (dialog.open) placePanel();
+        goo.open(dialog.open);
+    }
     new MutationObserver(follow).observe(dialog, { attributes: true, attributeFilter: ["open"] });
-    new ResizeObserver(function () { if (dialog.open) goo.resize({ right: way() }); }).observe(input);
+    new ResizeObserver(fitGoo).observe(row);
+    window.addEventListener("resize", function () { if (dialog.open) placePanel(); });
     follow();
 }
 
