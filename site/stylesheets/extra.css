@@ -545,6 +545,27 @@ html:not([data-theme="light"]) .theme-mark {
     color: var(--md-default-fg-color--light);
 }
 
+/* both sidebars stand still from the start, instead of sliding up first */
+@media screen and (min-width: 60em) {
+    .md-sidebar--secondary {
+        top: calc(3.9rem + 1px) !important;
+
+        & .md-sidebar__scrollwrap {
+            max-height: calc(100vh - 3.9rem - 1px);
+        }
+    }
+}
+
+@media screen and (min-width: 76.25em) {
+    .md-sidebar--primary {
+        top: calc(3.9rem + 1px) !important;
+
+        & .md-sidebar__scrollwrap {
+            max-height: calc(100vh - 3.9rem - 1px);
+        }
+    }
+}
+
 /* OUTLINE (outline.js): the menu, an arrow rides the line along the pages */
 .md-nav--primary,
 .md-nav--primary .md-nav {
@@ -564,6 +585,39 @@ html:not([data-theme="light"]) .theme-mark {
     font-size: 0.65rem;
     line-height: 1.5rem;
     color: var(--md-default-fg-color--light);
+}
+
+/* with the outline: the title turns into how far you've read (outline.js) */
+.md-nav--primary > .md-nav__list.has-title::before {
+    content: none;
+}
+
+.outline-title {
+    height: 1.5rem;
+    padding-left: 1.7rem;
+    overflow: hidden;
+    font-size: 0.65rem;
+    line-height: 1.5rem;
+    white-space: nowrap;
+    color: var(--md-default-fg-color--light);
+
+    & > span {
+        display: block;
+        transition: transform 0.45s var(--ease-out);
+
+        & > span {
+            display: block;
+        }
+    }
+
+    & b {
+        color: var(--foreground);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &.is-reading > span {
+        transform: translateY(-50%);
+    }
 }
 
 .md-nav--primary .md-nav__item--section,
@@ -804,7 +858,7 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
 .md-nav--secondary .md-nav__item > .md-nav__link {
     display: block;
     margin: 0;
-    padding: 0.2rem 1rem 0.2rem 0.2rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 0;
     font-size: 0.65rem;
     line-height: 1.4;
@@ -1355,7 +1409,7 @@ body[data-md-color-scheme="default"] .md-logo img {
     }
 }
 
-/* HOVER FILL (hoverFill.js): a circle opens where the mouse comes in */
+/* HOVER FILL (hoverFill.js): from the side the mouse comes in */
 .has-fill {
     overflow: hidden;
 
@@ -1555,4 +1609,9 @@ body .md-typeset .md-button {
     .has-cursor *:not(input, textarea) {
         cursor: none !important;
     }
+}
+
+/* a heading you jump to stops under the top bar, also before the page knows it is the target */
+.md-typeset :is(h1, h2, h3, h4, h5, h6)[id] {
+    scroll-margin-top: 72px;
 }

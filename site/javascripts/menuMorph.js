@@ -44,14 +44,23 @@ function makeGrowing(button, panel) {
         });
     }
 
+    // the rows come in one after the other, the line beside them grows along
+    function showRows() {
+        const rows = [...panel.querySelectorAll("a, label, .md-nav__title, .outline-title")].filter(function (row) { return row.offsetWidth && !row.parentElement.closest("a, label"); });
+        const step = Math.min(26, 340 / rows.length), easing = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+        rows.forEach(function (row, index) {
+            row.animate([{ opacity: 0, transform: "translate(-0.6rem, 0.4rem)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: 110 + index * step, easing: easing, fill: "backwards" });
+        });
+        const line = panel.querySelector(".outline-lines-box");
+        if (line) line.animate([{ clipPath: "inset(0 -2rem 100% -2rem)" }, { clipPath: "inset(0 -2rem 0 -2rem)" }], { duration: 280 + rows.length * step, delay: 120, easing: "ease-out", fill: "backwards" });
+    }
+
     return {
         open: function () {
             panel.classList.add("is-growing");
             if (!button.getBoundingClientRect().width) return panel.classList.remove("is-growing");
             move(panel, 1, function () { panel.classList.remove("is-growing"); });
-            [...(panel.querySelector(".md-nav__list") || panel).children].forEach(function (piece, index) {
-                piece.animate([{ transform: "translateY(0.75rem)" }, { transform: "none" }], { duration: 240, delay: 90 + Math.min(index, 6) * 35, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" });
-            });
+            showRows();
         },
         // shown: what shrinks, the panel itself or a copy of it
         close: function (shown = panel) {

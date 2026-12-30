@@ -38,7 +38,7 @@ function startDotTabs() {
         dotSize = dot.offsetWidth;
         places = tabLinks.map(function (link) {
             const place = link.getBoundingClientRect(), style = getComputedStyle(link);
-            return { x: place.left - box.left - host.clientLeft, y: place.top - box.top - host.clientTop + scrolled + parseFloat(style.paddingTop) + parseFloat(style.lineHeight) / 2 };
+            return { x: place.left - box.left - host.clientLeft + parseFloat(style.paddingLeft) * 0.65, y: place.top - box.top - host.clientTop + scrolled + parseFloat(style.paddingTop) + parseFloat(style.lineHeight) / 2 };
         });
     }
 

@@ -1,18 +1,22 @@
-/*the menu as an outline: an arrow rides the line to the page you point at or read*/
+/*the menu as an outline: an arrow rides the line to the page you point at or are on, while you read the line is your progress*/
 const outlineList = document.querySelector(".md-nav--primary > .md-nav__list");
 const outlineRows = [...outlineList.querySelectorAll("a.md-nav__link, .md-nav__item--section > .md-nav__link")].filter(function (row) { return !row.closest(".md-nav--secondary"); });
 const outlinePage = outlineRows.findIndex(function (row) { return row.classList.contains("md-nav__link--active"); });
 const outlineKey = "outlinePlace";
 const outlineSmooth = 0.18;
 const outlineTurn = 0.2;
-const outlineReach = 0.7;
 const outlineRest = 350;
+// reading starts and ends at different places, so it never flickers
+const readStart = 90, readEnd = 30;
 
+outlineList.classList.add("has-title");
+outlineList.insertAdjacentHTML("afterbegin", '<li class="outline-title" role="presentation"><span><span>~/docs</span><span aria-hidden="true"><b>0</b>% read</span></span></li>');
 outlineList.insertAdjacentHTML("beforeend", `
     <li class="outline-lines-box" role="presentation"><svg class="outline-lines" aria-hidden="true">
         <path class="outline-icon"/><path class="outline-all"/><path class="outline-done"/>
         ${outlineRows.map(function () { return "<rect/>"; }).join("")}
     </svg><span class="outline-arrow" aria-hidden="true"></span></li>`);
+const outlineTitle = outlineList.querySelector(".outline-title"), outlinePercent = outlineTitle.querySelector("b");
 const outlineSvg = outlineList.querySelector(".outline-lines");
 const outlineDone = outlineSvg.querySelector(".outline-done");
 const outlineArrow = outlineList.querySelector(".outline-arrow");
@@ -29,6 +33,7 @@ let outlineAngle = 0;
 let isOutlineUp = false;
 let hoveredRow = -1;
 let isPointing = false;
+let isReading = false;
 let pointTimer = 0;
 
 try {
@@ -46,7 +51,6 @@ function drawOutline() {
         const isFile = Boolean(row.closest(".md-nav__item--section .md-nav"));
         return { x: Math.round((isFile ? 22 : 9) * unit) + 0.5, y: Math.round(place.top - box.top + place.height / 2) + 0.5 };
     });
-    const last = points[points.length - 1];
     const top = points[0].y - (points[1].y - points[0].y);
     outlineCorners = [{ x: points[0].x, y: points[0].y - 14 * unit, length: 0 }];
     outlineStops = [];
@@ -54,7 +58,7 @@ function drawOutline() {
         const before = outlineCorners[outlineCorners.length - 1];
         outlineCorners.push({ x: x, y: y, length: before.length + Math.hypot(x - before.x, y - before.y) });
     }
-    points.concat({ x: last.x, y: last.y + 20 * unit }).forEach(function (point, index, all) {
+    points.forEach(function (point, index, all) {
         const before = all[index - 1];
         if (before && before.x !== point.x) {
             addCorner(before.x, before.y + 9 * unit);
@@ -98,8 +102,27 @@ function outlinePoint(length) {
 // where the arrow wants to be
 function wantedPlace() {
     if (hoveredRow >= 0) return hoveredRow;
-    if (outlinePage < 0) return -1;
-    return outlinePage + (pageRoom > 2 ? clamp(window.scrollY / pageRoom) * outlineReach : 0);
+    // from the top of the line to the last row
+    if (isReading) return clamp(window.scrollY / pageRoom) * outlineRows.length - 1;
+    return outlinePage;
+}
+
+// switches between the page you're on and how far you've read
+function checkReading() {
+    const isNow = pageRoom > 300 && window.scrollY > (isReading ? readEnd : readStart);
+    if (isNow) outlinePercent.textContent = Math.round(clamp(window.scrollY / pageRoom) * 100);
+    if (isNow !== isReading) {
+        isReading = isNow;
+        outlineTitle.classList.toggle("is-reading", isReading);
+    }
+    outlineLoop.wake();
+}
+
+// not while it shows how far you are
+function pointAtRow() {
+    isPointing = !isReading || hoveredRow >= 0;
+    if (!isPointing) isOutlineUp = false;
+    outlineLoop.wake();
 }
 
 const outlineLoop = makeLoop(function (now, frames) {
@@ -111,7 +134,7 @@ const outlineLoop = makeLoop(function (now, frames) {
         // it points at the name once it has been still for a moment
         isPointing = false;
         clearTimeout(pointTimer);
-        pointTimer = setTimeout(function () { isPointing = true; outlineLoop.wake(); }, outlineRest);
+        pointTimer = setTimeout(pointAtRow, outlineRest);
     }
     outlinePlace = isThere ? wanted : outlinePlace + (wanted - outlinePlace) * glideStep(outlineSmooth, frames);
 
@@ -143,7 +166,7 @@ outlineRows.forEach(function (row, index) {
 // back to the page you're on once the mouse leaves the menu
 onMouse(outlineList, "pointerleave", function () { hoveredRow = -1; outlineLoop.wake(); });
 
-window.addEventListener("scroll", outlineLoop.wake, { passive: true });
+window.addEventListener("scroll", checkReading, { passive: true });
 // the next page starts the arrow where this one left it
 window.addEventListener("pagehide", function () {
     try {
@@ -154,8 +177,8 @@ pageShown.then(function () {
     new ResizeObserver(drawOutline).observe(outlineList);
     new ResizeObserver(function () {
         pageRoom = document.documentElement.scrollHeight - window.innerHeight;
-        outlineLoop.wake();
+        checkReading();
     }).observe(document.body);
     document.fonts.ready.then(drawOutline);
-    pointTimer = setTimeout(function () { isPointing = true; outlineLoop.wake(); }, outlineRest);
+    pointTimer = setTimeout(pointAtRow, outlineRest);
 });

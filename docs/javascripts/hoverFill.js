@@ -1,12 +1,17 @@
-/*colour fills what the mouse points at, a circle that starts at the mouse*/
-const fillRound = ".md-search__button, .md-typeset .grid.cards > ul > li, .md-typeset .md-button, .md-top, .md-social__link";
-const fillTime = 400;
+/*colour fills what the mouse points at, from the side the mouse comes in*/
+const fillSquares = ".md-search__button, .md-typeset .grid.cards > ul > li, .md-typeset .md-button, .md-top, .md-social__link";
+const fillTime = 340;
 const fillEase = "cubic-bezier(0.65, 0, 0.35, 1)";
 
 // the closed and the open fill for where the mouse crosses the edge
-function roundFill(box, x, y) {
-    const size = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) + 2;
-    return [`circle(0px at ${x}px ${y}px)`, `circle(${size}px at ${x}px ${y}px)`];
+function sideFill(box, x, y) {
+    const sides = [
+        [y / box.height, "inset(0px 0px 100% 0px)"],
+        [1 - x / box.width, "inset(0px 0px 0px 100%)"],
+        [1 - y / box.height, "inset(100% 0px 0px 0px)"],
+        [x / box.width, "inset(0px 100% 0px 0px)"]
+    ];
+    return [sides.sort(function (a, b) { return a[0] - b[0]; })[0][1], "inset(0px 0px 0px 0px)"];
 }
 
 function addFill(square) {
@@ -18,7 +23,7 @@ function addFill(square) {
 
     function moveFill(e, isFilling) {
         const box = square.getBoundingClientRect(), own = fill.getBoundingClientRect();
-        const [closed, open] = roundFill(box, e.clientX - own.left, e.clientY - own.top);
+        const [closed, open] = sideFill(box, e.clientX - own.left, e.clientY - own.top);
         const isBusy = motion && motion.playState === "running";
         const from = isBusy ? getComputedStyle(fill).clipPath : isFilling ? closed : open;
         if (motion) motion.cancel();
@@ -40,6 +45,6 @@ function addFill(square) {
 
 // added on the first visit of the mouse, so squares that come in later work too
 onMouse(document, "pointerover", function (e) {
-    const square = e.target.closest(fillRound);
+    const square = e.target.closest(fillSquares);
     if (square && !square.querySelector(":scope > .fill")) addFill(square);
 });

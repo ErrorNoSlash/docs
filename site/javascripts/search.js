@@ -16,6 +16,12 @@ const searchLook = `
         transition-duration: 1.2s !important;
     }
 
+    /* a browser may take a closed window away at once (firefox does), it stays until the drop is a button again */
+    dialog.is-closing {
+        display: flex !important;
+        pointer-events: none !important;
+    }
+
     dialog > div:last-child {
         top: var(--panel-top, 12px) !important;
         left: var(--panel-left, 12px) !important;
@@ -192,6 +198,7 @@ function makeSearchGoo(root) {
         panel.style.setProperty("--shown", shown);
         // the button of the page is away while the drop is there
         document.documentElement.classList.toggle("search-open", dialog.open || part > 0.02);
+        if (part <= 0.02) dialog.classList.remove("is-closing");
     });
 
     // over the button of the page, as wide as there is room for
@@ -217,6 +224,11 @@ function makeSearchGoo(root) {
 
     function follow() {
         if (dialog.open) placePanel();
+        else if (dialog.classList.contains("was-open")) {
+            dialog.classList.add("is-closing");
+            dialog.firstElementChild.animate([{ opacity: 1 }, { opacity: 0 }], 350);
+        }
+        dialog.classList.toggle("was-open", dialog.open);
         goo.open(dialog.open);
     }
     new MutationObserver(follow).observe(dialog, { attributes: true, attributeFilter: ["open"] });
