@@ -61,7 +61,7 @@ Everything runs as one Docker stack on `thalamus`, pinned to exact versions:
 | **Velocity** | `itzg/mc-proxy`, Velocity on Java 25 | the front door: every player connects here |
 | **MC-survival**, **MC-anarchy**, **MC-survival-old** | Fabric 1.21.11 | the worlds |
 | **MC-limbo** | NanoLimbo, 256 MB | the tiny lobby every player lands in first |
-| **MC-luckperms-db** | MariaDB 11.8 | the ranks, shared by every world |
+| **MC-luckperms-db** | MariaDB 13.1 | the ranks, shared by every world |
 | **Whitelist-API** | Node 26 | requests, the whitelist, the status and the admin page |
 
 ### Plugins on the proxy
@@ -86,16 +86,19 @@ Everything runs as one Docker stack on `thalamus`, pinned to exact versions:
 | **ServerCore** | performance |
 | **spark** | finding out what's slow |
 | **Chunky** | generating the world ahead of time |
+| **Vanish** + **InvView** | staff tools: hiding, and looking into an inventory |
+| **BlueMap** | the map of survival, opened with `/map` |
 | **Simple Voice Chat** | proximity voice on survival, over its own UDP port (`24454`) |
 
 ## The site
 
-[join.errornoslash.be](https://join.errornoslash.be) is plain HTML, CSS and JavaScript on GitHub Pages, in the same brutalist style as my other sites but with Minecraft's pixel fonts (**Monocraft** and **Pixelify Sans**).
+[join.errornoslash.be](https://join.errornoslash.be) is plain HTML, CSS and JavaScript on GitHub Pages, and looks like the game's title screen, with pixel fonts (**Minecraft**, **Monocraft** and **Pixelify Sans**).
 
 - :lucide-activity: **Live status** of the proxy and every world: online, players, and who is on. A world I turned off on purpose shows as **OFF** with a reason, an archived world under *archived*.
-- :lucide-box: **A spinning block panorama** behind the page, and splash texts like the title screen.
+- :lucide-box: **An autumn meadow of blocks** turns behind the page, drawn live with WebGL, with splash texts like the title screen. A slow device gets a less sharp picture, and a still one if that isn't enough.
 - :lucide-pencil-line: **The request form**, and a lookup to see whether your request went through.
-- :lucide-smartphone: Works on every screen, in light and dark.
+- :lucide-app-window: **Popups grow out of the button** you press, and shrink back into it.
+- :lucide-smartphone: Works on every screen, from phones to 4K.
 
 ## DS Whitelist plugin
 
@@ -109,7 +112,7 @@ The whitelist lives **at the proxy**, not on each world, so one list covers the 
 - Built in GitHub Actions with a **signed build-provenance attestation**, so a jar can be checked before it goes on the server:
 
     ```fish
-    gh attestation verify ds-whitelist-1.2.0.jar -R ErrorNoSlash/mc-site
+    gh attestation verify ds-whitelist-1.7.1.jar -R ErrorNoSlash/mc-site
     ```
 
 ## The admin page
@@ -122,7 +125,7 @@ At `mc-api.errornoslash.be/admin/`, but only from the home network or Tailscale;
 
 ## Ranks
 
-Four ranks, the same on every world: **Owner**, **Admin**, **Mod** and **Member**. LuckPerms keeps them in one database, so a rank given anywhere counts everywhere. They show in the tab list, above heads and in chat.
+Five ranks, the same on every world: **Owner**, **Admin**, **Mod**, **Regular** (20 hours played) and **Member**. LuckPerms keeps them in one database, so a rank given anywhere counts everywhere. They show in the tab list, above heads and in chat.
 
 ```fish
 fish ~/Docker/stacks/minecraft/mc-site/server/ranks.fish            # makes the ranks, once

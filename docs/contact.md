@@ -5,7 +5,7 @@ description: "How my link page is built in plain HTML, CSS and JavaScript."
 
 # Contact
 
-My link-in-bio page at **[contact.errornoslash.be](https://contact.errornoslash.be)**: every way to reach me, in one place. Like the [personal website](personal-website.md) it's **plain HTML, CSS and JavaScript** with **no build step**, in the same black-and-white brutalist style, plus a small **terminal** to browse the links by typing.
+My link page at **[contact.errornoslash.be](https://contact.errornoslash.be)**: every way to reach me, on one screen. Like the [personal website](personal-website.md) it's **plain HTML, CSS and JavaScript** with **no build step**, in the same black-and-white style.
 
 !!! info "Repository"
     [github.com/ErrorNoSlash/Contact](https://github.com/ErrorNoSlash/Contact) · vanilla HTML, CSS and JS · GitHub Pages
@@ -14,11 +14,10 @@ My link-in-bio page at **[contact.errornoslash.be](https://contact.errornoslash.
 
 | Page | What it is |
 | ---- | ---------- |
-| `index.html` | the link page: a big title, the portrait, a name card and six link rows |
-| `shell.html` | a small terminal to browse the same links by typing |
-| `noscript.html` | shown when JavaScript is off; every link still works |
-| `404.html` | any address that doesn't exist: a terminal window with the path that was typed |
+| `index.html` | the link page: a big title, my local time, the portrait and six links |
+| `404.html` | any address that doesn't exist, with the path that was typed |
 | `mail.html` | for visitors without a mail app: the address and a few open-source mail apps |
+| `noscript.html` | shown when JavaScript is off; every link still works |
 
 ## The links
 
@@ -36,60 +35,28 @@ My link-in-bio page at **[contact.errornoslash.be](https://contact.errornoslash.
 ```
 Contact/
 ├── index.html          # the link page
-├── shell.html          # the terminal
-├── noscript.html       # for visitors without JavaScript
 ├── 404.html            # a missing address
 ├── mail.html           # for visitors without a mail app
-├── fonts/              # Outfit and Space Mono, served from the site itself
-├── images/             # the portrait in two widths, icons, the link preview
-├── styles/
-│   ├── style.css       # fonts, colours, layout, transitions
-│   └── window.css      # the single window of noscript, 404 and mail (shared with the portfolio)
-└── scripts/
-    ├── links.js        # every link, once: the shell and the links panel read from here
-    ├── panels.js       # fills the who? and links? panels
-    └── ...             # cursor, preloader, curtain, title, marquee, tab title
+├── noscript.html       # for visitors without JavaScript
+├── fonts/              # Archivo and Sometype Mono, served from the site itself
+├── images/             # the portrait in two widths, icons, the share image
+├── styles/style.css    # fonts, colours, layout, movement
+└── scripts/            # one small file per feature
 ```
 
 ## Features
 
-### :lucide-palette: Look
-
-- **A brutalist grid**: the whole page is one sheet of bordered rows.
-- **A huge title** with its letters spread across the row and two sliced echoes on top.
-- **Two fonts, two colours**: Outfit and Space Mono, black and white, light or dark following the system.
-
-### :lucide-mouse-pointer-2: Moving around
-
-- **Link rows** fill with a circle when you point at them.
-- **A possessed portrait**: moving over the photo turns it into flickering terminal symbols.
-- **The name card** lifts with a hard shadow, a spotlight follows the pointer and the asterisk spins.
-- **Panels**: `who?` and `links?` dim the page and open a panel; close it with the button, ++esc++ or a click outside.
-- **A curtain** wipes between the link page and the shell, after a preloader that only shows once per browser.
-
-### :lucide-square-terminal: The shell
-
-| Command | Does |
-| ------- | ---- |
-| `help` | shows every command |
-| `ls` | lists the links (click or tap one to open it) |
-| `open <n/name>` | opens a link, e.g. `open 2` or `open github` |
-| `whoami` | who runs this page |
-| `home` | back to the link page |
-| `clear` | clears the screen |
-
-### :lucide-smartphone: Phones
-
-- The layout adapts from small phones to wide screens.
-- A **menu pill** opens a terminal-style menu with the shell and the links as a row of icons.
-- A phone turned sideways gets a "turn your phone upright" screen, in pure CSS.
-- No custom cursor on touch screens.
-
-### :lucide-puzzle: Extras
-
+- **Always one screen**: nothing scrolls, from small phones to 4K.
+- **A title of squares** that fly in and make room for the mouse.
+- **My time**: a clock for Belgium, how far it is from yours, and a square for every hour of the day.
+- **A led board** with scrolling text, and a **liquid portrait**.
+- **Link rows** fill from the edge the mouse comes in, and the badge in the button grows.
+- **Dark and light**, with an icon that turns from a sun into a moon.
+- **A page transition** of squares, and a preloader that only shows once per browser.
+- **A signature** in the footer that writes itself.
 - **Verified on Mastodon** through `rel="me"` links.
-- **Link previews** with Open Graph tags and a 1200×630 image.
-- **The footer year** updates itself.
+
+Most of this is shared with the portfolio, see [Shared with the other sites](personal-website.md#shared-with-the-other-sites).
 
 ## Running it
 
@@ -105,7 +72,7 @@ Every push is live on GitHub Pages; the custom domain is a `CNAME` record, `cont
 
 | To change | Edit |
 | --------- | ---- |
-| the links | `scripts/links.js` **and** the links in `index.html`, `shell.html`, `noscript.html` and `404.html` |
+| the links | the `.link-row` links in `index.html`, `noscript.html` and `404.html` |
 | the mail address | the links above, and `mail.html` |
 | the tab title | `tabCommands` at the top of `scripts/tabTitle.js` |
 | the profile picture | `images/pfp-480.webp` and `images/pfp-1020.webp` |

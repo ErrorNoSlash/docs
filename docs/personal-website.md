@@ -5,7 +5,7 @@ description: "How my portfolio is built in plain HTML, CSS and JavaScript, witho
 
 # Personal website
 
-My portfolio at **[hello.errornoslash.be](https://hello.errornoslash.be)**: who I am, what I build and how to reach me. It's **plain HTML, CSS and JavaScript** with **no build step** and no framework, in a **brutalist** style: one big grid of lines, two fonts, black and white.
+My portfolio at **[hello.errornoslash.be](https://hello.errornoslash.be)**: who I am, what I build and how to reach me. It's **plain HTML, CSS and JavaScript** with **no build step** and no framework, in a **neobrutalist** style: square blocks, two fonts, black, white and grey.
 
 !!! info "Repository"
     [github.com/ErrorNoSlash/portfolio](https://github.com/ErrorNoSlash/portfolio) · vanilla HTML, CSS and JS · GitHub Pages
@@ -16,31 +16,29 @@ The home page is **four full screens** you scroll through:
 
 | # | Screen | What's on it |
 | - | ------ | ------------ |
-| 01 | **landing** | a big title, a typed intro, a spinning ASCII donut and three "doors" |
-| 02 | **projecten** | the projects as folders, each with a picture |
-| 03 | **over** | the portrait on a pass, the story, skills, a `now.txt` note and the socials |
-| 04 | **contact** | `ZEG HALLO`, a mail window, the address, a status window and the socials |
+| 01 | **landing** | my name from edge to edge, and an astronaut on the moon made of thousands of blocks |
+| 02 | **projecten** | every project as a bar that opens near the mouse; on phones three cards |
+| 03 | **over** | the portrait, the story, skills and what I'm doing now |
+| 04 | **contact** | `Zeg hallo`, a mail window, my address, a status and the socials |
 
 Next to it:
 
-- **`pages/projects/`**, every project in one list, with pills to filter by kind (web, systeem, server). Projects with their own page link there; the others link to their site or to their page on this docs site.
-- **A page per project**, which fits on one screen: the story and numbered features on the left, a window with the project on the right, links as cards at the bottom.
-- **`404.html`**, **`noscript.html`** and **`mail.html`**: one terminal window each, with every link still working.
+- **`pages/projects/`**, a carousel and a list of every project, with buttons to show one kind (web, systeem, server).
+- **A page per project**, all built the same: the story, a window with the project next to its features, the numbers, how it works, the details and the links.
+- **`404.html`**, **`noscript.html`** and **`mail.html`**, for a missing address, no JavaScript and no mail app.
 
 ## Structure
 
 ```
 portfolio/
 ├── index.html          # the four screens
-├── pages/projects/     # the project list, and one page per project
-├── 404.html            # a missing address: a terminal window with the path that was typed
+├── pages/projects/     # every project, and one page per project
+├── 404.html            # a missing address, with the path that was typed
 ├── noscript.html       # for visitors without JavaScript
 ├── mail.html           # for visitors without a mail app
-├── fonts/              # Outfit and Space Mono, served from the site itself
-├── images/             # photos in a few widths, the browser picks the one it needs
-├── styles/
-│   ├── style.css       # fonts, colours, layout, transitions
-│   └── window.css      # the single window of 404, noscript and mail (shared with the contact site)
+├── fonts/              # Archivo and Sometype Mono, served from the site itself
+├── images/             # photos in a few widths, and the share images in cards/
+├── styles/style.css    # fonts, colours, layout, movement
 └── scripts/            # one small file per feature
 ```
 
@@ -48,58 +46,61 @@ portfolio/
 
 ### :lucide-palette: Look
 
-- **Brutalist sheet**: every part of the page is a bordered row, with a sticky nav on top.
-- **Neo-brutalist touches**: cards with hard shadows, tilted stickers, graph paper and tape.
-- **Huge titles**: letters spread across the row with two sliced echoes; any word length fits.
-- **Light and dark**, following the system theme.
+- **Built from blocks**: the astronaut, the portrait, the edges between sections and the page transition are all squares.
+- **Dark and light**: dark is the default. The icon turns from a sun into a moon while the new colours grow out of the button.
+- **Pictures are grey** until you point at them. Phones can't point, so there they're always in colour.
 
 ### :lucide-mouse-pointer-2: Moving around
 
-- **A nav that follows you**: the prompt types the command of the screen you're on, its pill lights up and a line fills while you scroll.
-- **Soft snapping**: stop near the start of a screen and the page glides the rest of the way. It never pulls you back, and phones scroll freely.
-- **A custom cursor**: a dot with a gliding ring that inverts on light and dark parts.
-- **Possessed pictures**: moving over the portrait or the SlashyOS screenshot turns them into flickering terminal symbols.
-- **A curtain** between pages, after a terminal-style preloader that only shows once per browser.
+- **A nav that follows you**: the prompt types the command of the screen you're on and a row of bars shows how far you are. You can drag it too.
+- **On phones** the nav folds into just that bar while you scroll down, and opens when you scroll up. The menu grows out of its button.
+- **A page transition** of squares in about a second. The next page already starts loading when you point at a link.
+- **A preloader** of tiles, only once per browser.
+- **Liquid pictures**: the mouse drags through the pixels and they flow back.
 - **The tab title** types and deletes small commands, like a shell prompt.
 
 ### :lucide-sparkles: Small details
 
 | Where | Detail |
 | ----- | ------ |
-| landing | the ASCII donut is drawn live and tilts towards your mouse |
-| projecten | a folder lifts, pulls its paper out and fills in its number on hover |
-| over | the pass swings, a spotlight follows the pointer, the asterisk spins |
+| landing | the letters get wider near the mouse, and a click throws the astronaut apart |
+| projecten | the bar near the mouse opens, a second click goes to its page |
+| over | the story lights up word by word while you scroll |
 | contact | the mail window builds a `$ mail -s "…"` command as you type |
-| contact | a `$ dias --status` window shows my local time in Belgium |
+| footer | my signature writes itself |
 
-### :lucide-smartphone: Every screen
+### :lucide-gauge: Speed
 
-- Tested on 4K, 1440p and 1080p at every Windows scale from 25% to 200%, and on phones from 320px wide up to iPads.
-- On phones, a **menu pill** opens a terminal-style panel with every page and the socials; a phone turned sideways gets a "draai je telefoon rechtop" screen.
-- The donut and the marquees **rest when you can't see them**, so slow laptops stay smooth.
+- **Everything rests** when you can't see it or when the tab is hidden.
+- **The astronaut** only redraws his flag while nothing else moves.
+- **Full screens use `svh`**, so nothing jumps when a phone hides its address bar.
+- The space for the pill or the buttons of a phone is only there **at the end of the page**.
 
 ### :lucide-puzzle: Extras
 
 - **Verified on Mastodon**: the links carry `rel="me"`, so the profile shows the site with a check mark.
-- **Link previews** with Open Graph tags and a 1200×630 image.
+- **Share images**: a card of 1200×630 for the site and one for every project.
 - The fonts are served from the site itself, no Google Fonts.
 
-## Shared with the contact site
+## Shared with the other sites
 
-The portfolio and the [contact page](contact.md) look like one family because they share code: the same colours, fonts, footer, window style and several identical scripts.
+My sites look like one family because they share code. These files are the same on every site that has them:
 
-| Shared | What it does |
-| ------ | ------------ |
-| `window.css` | the single terminal window of the 404, noscript and mail pages |
-| `popup.js` | opens and closes the panels and the phone menu |
-| `card.js`, `copy.js` | small cards and copy buttons |
-| `cursor.js`, `preloader.js`, `pageTransition.js` | the cursor, the preloader and the curtain |
+| Shared | What it does | Used by |
+| ------ | ------------ | ------- |
+| `helpers.js` | the frame loop, easing, on screen or not | all five |
+| `copy.js` | copy buttons | all five |
+| `themeReveal.js` | the circle of new colours | portfolio, contact, blog, docs |
+| `cursor.js` | the dot that follows the mouse | portfolio, contact, blog |
+| `pageTransition.js`, `card.js` | the squares between pages, small cards | portfolio, contact, DS Network |
+| `popup.js`, `popupMorph.js` | menus that grow out of their button | portfolio, DS Network |
+| `ledTicker.js`, `pixelDistortion.js`, `signature.js` | led text, liquid pictures, the signature | portfolio, contact |
 
 ```css
 :root {
-    --black: #040507;
-    --grey: #AEB5B8;
-    --border: #525252;
+    --background: #040507;   /* light: #fafafa */
+    --foreground: #ececec;   /* light: #0c0d0f */
+    --line-color: #8a8a8a;   /* light: #6f6f6f */
 }
 ```
 
@@ -117,13 +118,14 @@ Every push is live on GitHub Pages. The custom domain is a `CNAME` record, `hell
 
 | To change | Edit |
 | --------- | ---- |
-| a project | its card in the `#projecten` screen, its page in `pages/projects/`, its row in `pages/projects/index.html` |
-| the landing intro | the `.intro` block in `#home` (the typed line is `data-text` on `#typed-line`) |
+| a project | its `.work-row` in `#projecten`, its page in `pages/projects/`, its row in `pages/projects/index.html` |
+| the landing intro | the `.hero-foot` block in `#home` |
 | the story and skills | the `.about` block in `#over` |
 | the tab title | `tabCommands` at the top of `scripts/tabTitle.js` |
-| the donut | the constants at the top of `scripts/asciiDonut.js` |
+| the astronaut | the constants at the top of `scripts/heroParticles.js` |
+| the page transition | `coverTime` and `uncoverTime` in `scripts/pageTransition.js` |
 | colours and lines | the CSS variables at the top of `styles/style.css` |
 
 ## Credits
 
-Icons from [Phosphor Icons](https://phosphoricons.com). Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https://github.com/googlefonts/spacemono), both SIL Open Font License 1.1.
+Icons from [Phosphor Icons](https://phosphoricons.com). Fonts: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), both SIL Open Font License 1.1. Many effects are plain JavaScript versions of components by Originkit; the full list is in the README.

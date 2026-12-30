@@ -17,7 +17,7 @@ Every project gets its own section here, with the repository README staying as a
 
     ---
 
-    My portfolio: four full screens in plain HTML, CSS and JavaScript, no build step, in a brutalist black-and-white style.
+    My portfolio: four full screens in plain HTML, CSS and JavaScript, no build step, with an astronaut made of blocks.
 
     [:octicons-arrow-right-24: Read the docs](personal-website.md)
 
@@ -25,7 +25,7 @@ Every project gets its own section here, with the repository README staying as a
 
     ---
 
-    My link-in-bio page: every way to reach me, plus a small terminal to browse the links by typing.
+    My link page: every way to reach me on one screen, with my local time and a title made of squares.
 
     [:octicons-arrow-right-24: Read the docs](contact.md)
 

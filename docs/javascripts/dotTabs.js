@@ -64,6 +64,8 @@ function startDotTabs() {
 
     const tabLoop = makeLoop(function (now) {
         const goal = tabPlace(current);
+        // hidden with its heading when the list itself is scrolled, read before anything moves
+        const isInList = goal.y > scroller.offsetTop && goal.y < scroller.offsetTop + scroller.clientHeight;
         const size = dotSize;
         const amount = flight ? clamp((now - flight.start) / tabFlightTime) : 1;
         let wide = 1, high = 1;
@@ -95,8 +97,6 @@ function startDotTabs() {
         });
         isPlaced = true;
         dot.style.transform = `translate(${dotX}px, ${dotY - size / 2}px) scale(${wide}, ${high})`;
-        // hidden with its heading when the list itself is scrolled
-        const isInList = goal.y > scroller.offsetTop && goal.y < scroller.offsetTop + scroller.clientHeight;
         dot.style.visibility = dot.parentElement === popup || isInList ? "" : "hidden";
         return Boolean(flight) || sinceLanding < 1;
     });

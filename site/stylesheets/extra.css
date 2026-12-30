@@ -1287,6 +1287,15 @@ body[data-md-color-scheme="default"] .md-logo img {
     visibility: visible;
 }
 
+/* a press pushes a button in a little */
+body :is(.md-typeset .md-button, .md-footer .md-social__link, .md-search__button, [data-md-component="palette"] label.md-icon) {
+    transition: background-color 0.15s, color 0.15s, scale 0.15s var(--ease-out);
+
+    &:active {
+        scale: 0.95;
+    }
+}
+
 /* NOTICES: page not found and no mail app */
 .notice-actions {
     display: flex;

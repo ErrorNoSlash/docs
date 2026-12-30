@@ -55,7 +55,7 @@ SITE = dict(
     page_dir="~/docs",
     pages=[
         ("01", "website", "docs.errornoslash.be/personal-website", "the portfolio: four screens, no build step", "docs/personal-website.md"),
-        ("02", "contact", "docs.errornoslash.be/contact", "the link page and its little terminal", "docs/contact.md"),
+        ("02", "contact", "docs.errornoslash.be/contact", "the link page: six doors on one screen", "docs/contact.md"),
         ("03", "blog", "docs.errornoslash.be/blog", "zola, the terminus theme and my own look", "docs/blog.md"),
         ("04", "slashyos", "docs.errornoslash.be/slashyos", "my nixos flake for desktop and laptop", "docs/slashyos.md"),
         ("05", "homelab", "docs.errornoslash.be/homelab", "nixos, docker, sops and tailscale", "docs/homelab.md"),
@@ -77,10 +77,10 @@ SITE = dict(
         "zensical-toml": dict(
             title="dias@docs: ~/docs", title_m="dias@docs: ~", keychars=13, keychars_m=11,
             label="zensical.toml: the site name, the fonts, the menu as a file tree, the colours and the features",
-            rows=[("$", "cat zensical.toml"), ("kv", ("site_name", "Documentation")), ("kv", ("fonts", "outfit + space mono, served by the site")),
+            rows=[("$", "cat zensical.toml"), ("kv", ("site_name", "Documentation")), ("kv", ("fonts", "archivo + sometype mono, served by the site")),
                   ("kv", ("nav", "the docs folder, drawn as a tree")), ("kv", ("palette", "dark #040507 · light #e4e4e4")),
                   ("kv", ("features", "instant pages · search · footer links"))],
-            rows_m=[("$", "cat zensical.toml"), ("kv", ("site_name", "Documentation")), ("kv", ("fonts", "outfit + mono")),
+            rows_m=[("$", "cat zensical.toml"), ("kv", ("site_name", "Documentation")), ("kv", ("fonts", "archivo + mono")),
                     ("kv", ("nav", "a file tree")), ("kv", ("palette", "#040507 #e4e4e4"))],
         ),
     },

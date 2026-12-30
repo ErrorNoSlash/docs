@@ -30,8 +30,8 @@ blog/
 ├── templates/          # my copies of a few theme templates (Zola uses them instead)
 ├── static/
 │   ├── css/            # custom-palette.css (colours) and errornoslash.css (everything else)
-│   ├── fonts/          # Outfit and Space Mono
-│   └── js/             # the scheme switcher, the preloader and the cursor
+│   ├── fonts/          # Archivo and Sometype Mono
+│   └── js/             # the theme picker, the preloader, the cursor and the hovers
 ├── syntaxes/           # the monokai-classic code highlighting theme
 ├── themes/terminus/    # the theme, as a git submodule: never edited in place
 ├── .pages.yml          # Pages CMS: which fields a post has
@@ -46,7 +46,9 @@ Terminus is a **git submodule** and stays untouched. Everything that's mine sits
 | ---- | ---- |
 | `static/css/custom-palette.css` | the colours of the two schemes |
 | `static/css/errornoslash.css` | fonts, header, boxes, posts, code, footer, preloader and cursor |
-| `static/js/theme-switcher.js` | the scheme picker, with just my two schemes |
+| `static/js/theme-switcher.js` | the theme picker, with just my two schemes and an icon that turns from a sun into a moon |
+| `static/js/helpers.js`, `cursor.js`, `themeReveal.js`, `copy.js` | the same files as on my [other sites](personal-website.md#shared-with-the-other-sites) |
+| `static/images/blog-cover.png` | the share image |
 | `templates/base.html` | the theme's base, plus the fonts, the preloader and the cursor |
 | `templates/partials/footer.html` | the socials as square cells and the copyright bar |
 | `templates/page.html` | a cleaner "more posts": one card for the newer post, one for the older |
@@ -61,7 +63,7 @@ Terminus is a **git submodule** and stays untouched. Everything that's mine sits
 | `errorno-dark` (default) | `#040507` | `#ececec` |
 | `errorno-light` | `#e4e4e4` | `#1a1a1a` |
 
-The look matches the [personal website](personal-website.md) and the [contact page](contact.md): Space Mono for text and code, Outfit for titles, square cells with thin lines, only a few round things (the theme button, *read more* and the footer bar), the same preloader on a first visit, and a small square cursor on desktop.
+The look matches the [personal website](personal-website.md) and the [contact page](contact.md): Sometype Mono for text and code, Archivo for titles, square boxes with few lines, only a few round things (the theme button, *read more* and the footer bar), the same preloader on a first visit, and the same round cursor on desktop.
 
 ## Features
 
@@ -70,7 +72,7 @@ The look matches the [personal website](personal-website.md) and the [contact pa
 - :lucide-rss: **RSS/Atom feeds** for the whole blog.
 - :lucide-info: **GitHub-style alerts** in posts (`> [!NOTE]`, `> [!WARNING]`, …), emoji, footnotes at the bottom.
 - :lucide-image: **Responsive images** in five widths, loaded lazily.
-- :lucide-sun-moon: **A scheme picker** in the nav, remembered per browser.
+- :lucide-sun-moon: **A theme picker** in the nav, remembered per browser.
 
 ## Writing a post
 
