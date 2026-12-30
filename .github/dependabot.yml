@@ -1,0 +1,20 @@
+# Weekly pull requests when something the build uses has a new release. Review and merge them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # a bad release is usually found within days: wait a week (security fixes come at once)
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /.github
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

@@ -150,3 +150,7 @@ Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https
   <a href="https://gitlab.com/ErrorN0Slash"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-gitlab-dark.svg"><img src="assets/footer-gitlab-light.svg" alt="gitlab" height="44"></picture></a>
   <a href="https://mastodon.social/@slashy" rel="me"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-mastodon-dark.svg"><img src="assets/footer-mastodon-light.svg" alt="mastodon" height="44"></picture></a>
 </p>
+
+## Security
+
+Every page only loads files of this site and only runs its own scripts: after the build, `assets/harden.py` writes that policy into each page and points the diagrams to the copy of mermaid in `docs/assets`. `zensical serve` works without it. The build installs exact versions with their fingerprints (`.github/requirements.txt`); a new Zensical comes in through a Dependabot pull request.
