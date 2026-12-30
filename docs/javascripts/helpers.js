@@ -1,5 +1,6 @@
 /*the small tools every other script shares*/
-// true in the small live preview on the website page
+
+// true when the page is shown inside another one
 const isInsidePreview = window.self !== window.top;
 
 // keeps a value between two others

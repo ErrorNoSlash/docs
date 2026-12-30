@@ -1,4 +1,5 @@
 /*squares fill from the side the mouse comes in and empty to the side it leaves*/
+const fillSquares = ".md-typeset .grid.cards > ul > li, .md-search__button";
 const fillTime = 340;
 const fillEase = "cubic-bezier(0.65, 0, 0.35, 1)";
 const fullFill = "inset(0px 0px 0px 0px)";
@@ -14,7 +15,7 @@ function nearestSide(box, x, y) {
     return sides.sort(function (a, b) { return a[0] - b[0]; })[0][1];
 }
 
-document.querySelectorAll(".md-typeset .grid.cards > ul > li, .md-search__button").forEach(function (square) {
+function addFill(square) {
     const fill = document.createElement("span");
     let motion = null;
     fill.className = "fill";
@@ -26,9 +27,18 @@ document.querySelectorAll(".md-typeset .grid.cards > ul > li, .md-search__button
         const isBusy = motion && motion.playState === "running";
         const from = isBusy ? getComputedStyle(fill).clipPath : isFilling ? side : fullFill;
         if (motion) motion.cancel();
-        motion = fill.animate([{ clipPath: from, visibility: "visible" }, { clipPath: isFilling ? fullFill : side, visibility: "visible" }], { duration: fillTime, easing: fillEase, fill: isFilling ? "forwards" : "none" });
+        motion = fill.animate([
+            { clipPath: from, visibility: "visible" },
+            { clipPath: isFilling ? fullFill : side, visibility: "visible" }
+        ], { duration: fillTime, easing: fillEase, fill: isFilling ? "forwards" : "none" });
     }
 
     onMouse(square, "pointerenter", function (e) { moveFill(e, true); });
     onMouse(square, "pointerleave", function (e) { moveFill(e, false); });
+}
+
+// added on the first visit of the mouse, so squares that come in later work too
+onMouse(document, "pointerover", function (e) {
+    const square = e.target.closest(fillSquares);
+    if (square && !square.querySelector(":scope > .fill")) addFill(square);
 });

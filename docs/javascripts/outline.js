@@ -1,4 +1,4 @@
-/*the menu as an outline: an arrow rides the line to the page you point at, or the page you're on and further as you scroll it*/
+/*the menu as an outline: an arrow rides the line to the page you point at or read*/
 const outlineList = document.querySelector(".md-nav--primary > .md-nav__list");
 const outlineRows = [...outlineList.querySelectorAll("a.md-nav__link, .md-nav__item--section > .md-nav__link")].filter(function (row) { return !row.closest(".md-nav--secondary"); });
 const outlinePage = outlineRows.findIndex(function (row) { return row.classList.contains("md-nav__link--active"); });

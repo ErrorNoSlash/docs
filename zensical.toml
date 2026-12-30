@@ -46,6 +46,7 @@ extra_javascript = [
   "javascripts/helpers.js",
   "javascripts/preloader.js",
   "javascripts/cursor.js",
+  "javascripts/themeReveal.js",
   "javascripts/theme.js",
   "javascripts/search.js",
   "javascripts/docs.js",

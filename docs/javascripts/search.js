@@ -1,20 +1,17 @@
-/*the search panel in the site's look. zensical draws it inside a shadow root, which the site's css can't reach,
-  so its look goes in as one style inside that root. it only uses the panel's roles and elements (dialog,
-  [role=option], input ...), not zensical's one-letter class names, which change from build to build. the
-  site's colours (--foreground, --line-color ...) and fonts reach in on their own*/
+/*the look of the search panel, put inside the shadow root of zensical*/
 const searchLook = `
     /* the site's own cursor in here too */
     *:not(input) {
         cursor: var(--site-cursor, auto) !important;
     }
 
-    /* the panel's own sizes and font, over its defaults (the dialog is more specific than its class) */
+    /* the sizes and font of the panel */
     dialog[aria-label="Search"] {
         --font-family: var(--font-display);
         --border-radius-2: 0;
     }
 
-    /* the panel: a solid square box with the site's thin line, no soft shadow (see-through, it went grey in light mode) */
+    /* the panel: a solid square box with a thin line */
     dialog > div:last-child {
         background-color: rgb(var(--color-background));
         border: var(--line-width) solid var(--line-color);
@@ -46,7 +43,7 @@ const searchLook = `
         text-transform: uppercase;
     }
 
-    /* a result: a square row; the one picked with the keys or the mouse gets the site's line around it */
+    /* a result: a square row */
     [role="option"],
     [role="option"]::before {
         border-radius: 0;
@@ -105,8 +102,7 @@ function themeSearch() {
     });
 }
 
-/* zensical builds the panel when the page loads and may build it again on another page, so on every page;
-   and right before it opens, in case it was built after that */
+/*zensical can build the panel again, so it is checked before it opens too*/
 if (typeof document$ !== "undefined") document$.subscribe(themeSearch);
 else themeSearch();
 document.addEventListener("click", themeSearch, true);

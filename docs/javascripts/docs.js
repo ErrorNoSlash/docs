@@ -1,6 +1,4 @@
-/*on every page (zensical swaps pages without reloading, document$ says when one is in): the year in the
-  footer bar, so the copyright never goes out of date, and the file's name in the "on this page" box, which reads
-  like the grep that lists a page's headings*/
+/*the year in the footer and the file name above the headings, on every page zensical shows*/
 function fillPage() {
     document.querySelectorAll("[data-year]").forEach(function (year) {
         year.textContent = new Date().getFullYear();
@@ -19,6 +17,6 @@ function fillPage() {
     });
 }
 
-/* every page zensical shows */
+// every page zensical shows
 if (typeof document$ !== "undefined") document$.subscribe(fillPage);
 else fillPage();
