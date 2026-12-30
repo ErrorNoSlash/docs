@@ -805,7 +805,7 @@ body .md-typeset .grid.cards > ul > li {
 }
 
 /* the card's "read the docs" link covers the whole card, so a click anywhere opens the project */
-.md-typeset .grid.cards > ul > li > p:last-child > a::after {
+.md-typeset .grid.cards > ul > li > p:last-of-type > a::after {
     content: "";
     position: absolute;
     inset: 0;
