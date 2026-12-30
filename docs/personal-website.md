@@ -1,3 +1,8 @@
+---
+share: Personal website
+description: "How my portfolio is built in plain HTML, CSS and JavaScript, without a build step."
+---
+
 # Personal website
 
 My portfolio at **[hello.errornoslash.be](https://hello.errornoslash.be)**: who I am, what I build and how to reach me. It's **plain HTML, CSS and JavaScript** with **no build step** and no framework, in a **brutalist** style: one big grid of lines, two fonts, black and white.

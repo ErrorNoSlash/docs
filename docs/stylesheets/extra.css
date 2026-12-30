@@ -259,7 +259,7 @@ body[data-md-color-scheme][data-md-color-primary="black"] {
 
     /* the site name */
     .md-header__topic:first-child {
-        font-size: 0.55rem;
+        font-size: 0.6rem;
     }
 
     /* the name's box */
@@ -662,9 +662,8 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
 .md-nav--secondary > .md-nav__title {
     margin-bottom: 0.4rem;
     padding: 0.3rem 0.4rem;
-    border: var(--line);
     background-color: var(--surface);
-    font: 700 0.55rem / 1.6 var(--font-mono);
+    font: 700 0.6rem / 1.6 var(--font-mono);
     letter-spacing: 0;
     text-transform: none;
     box-shadow: none;
@@ -802,9 +801,9 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
     border-color: var(--foreground);
 }
 
-/* the thin rule inside a card: the site's line */
+/* no rule inside a card */
 .md-typeset .grid.cards > ul > li > hr {
-    border-bottom-color: var(--line-color);
+    display: none;
 }
 
 /* PREVIOUS / NEXT: one quiet line under the page */
@@ -892,12 +891,12 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
 
     /* the direction */
     .md-footer__direction {
-        font-size: 0.55rem;
+        font-size: 0.6rem;
     }
 
     /* the file's name */
     .md-footer__title .md-ellipsis {
-        font-size: 0.55rem;
+        font-size: 0.6rem;
     }
 
     /* less room between the two and around them */

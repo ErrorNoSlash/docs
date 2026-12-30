@@ -1,3 +1,8 @@
+---
+share: Documentation
+description: "How my projects work: websites, my NixOS setup, homelab and Minecraft servers."
+---
+
 # Documentation
 
 This is my personal documentation hub — a single place where my projects get written up properly, instead of living scattered across READMEs.

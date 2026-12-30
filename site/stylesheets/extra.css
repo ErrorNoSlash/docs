@@ -1,273 +1,1403 @@
-/* match errornoslash portfolio/blog palette */
+/* the look of the other sites on top of zensical */
 
-/* ---------------------------------------------------------------------------
-   palette vars
-   must beat [data-md-color-scheme][data-md-color-primary] (0,2,0),
-   hence the leading body prefix -> (0,2,1)
-   --------------------------------------------------------------------------- */
+/* FONTS (served from this site, the same files as the other sites) */
+@font-face {
+    font-family: "Archivo";
+    src: url("../assets/fonts/archivo.woff2") format("woff2");
+    font-weight: 400 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+}
 
-/* dark */
+@font-face {
+    font-family: "Sometype Mono";
+    src: url("../assets/fonts/sometype-mono-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Sometype Mono";
+    src: url("../assets/fonts/sometype-mono-700.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+/* the same names as on the other sites, and the fonts for the theme */
+:root {
+    --z-rotate: 1120;
+    --md-text-font: "Archivo";
+    --md-code-font: "Sometype Mono";
+    --font-display: "Archivo", "Arial Black", Arial, sans-serif;
+    --font-mono: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace;
+    --line-width: 0.0625rem;
+    /* the round ends of the few pills */
+    --pill-radius: 3.125rem;
+    /* motion: quick at the start, a soft landing */
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --fill-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    /* the covers are drawn before zensical knows the theme */
+    --font-text: var(--font-display);
+    --background: #040507;
+    --foreground: #ececec;
+}
+
+:root[data-theme="light"] {
+    --background: #e4e4e4;
+    --foreground: #1a1a1a;
+}
+
+/* COLOURS */
+/* dark, the default (the body prefix beats the theme) */
 body[data-md-color-scheme="slate"][data-md-color-primary="black"] {
-    /* links */
-    --md-typeset-a-color: #5e8bde;
-    /* hover / focus */
-    --md-accent-fg-color: #8fb0ea;
-    --md-accent-fg-color--transparent: #e3e3e31a;
-    --md-typeset-mark-color: #aeb5b84d;
+    --background: #040507;
+    --foreground: #ececec;
+    --surface: #1c1c1c;
+    --card-background: #2a2a2a;
+    --line-color: #8a8a8a;
+
+    /* the text, and its softer shades (labels, the menus, borders) */
+    --md-default-fg-color: var(--foreground);
+    --md-default-fg-color--light: #ecececcc;
+    --md-default-fg-color--lighter: #ececec59;
+    --md-default-fg-color--lightest: #ececec1f;
+
+    /* the page, the header and the footer */
+    --md-default-bg-color: var(--background);
+    --md-default-bg-color--light: #040507b3;
+    --md-default-bg-color--lighter: #0405074d;
+    --md-default-bg-color--lightest: #0405071f;
+
+    /* the search panel lives in a shadow root and only reads these (rgb triples, not hex) */
+    --color-foreground: 236 236 236;
+    --color-background: 28 28 28;
+    --color-background-subtle: 42 42 42;
+    --color-backdrop: 4 5 7;
 }
 
-/* light — the portfolio's inverted palette, not a white theme:
-   --grey #2A2F32 on --black #AEB5B8, bright #040507, border #4A5054 */
+/* light: the light theme of the other sites */
 body[data-md-color-scheme="default"][data-md-color-primary="black"] {
-    /* text */
-    --md-default-fg-color: #2a2f32;
-    --md-default-fg-color--light: #2a2f32b3;
-    --md-default-fg-color--lighter: #2a2f3266;
-    --md-default-fg-color--lightest: #2a2f321a;
+    --background: #e4e4e4;
+    --foreground: #1a1a1a;
+    --surface: #f6f6f6;
+    --card-background: #cfcfcf;
+    --line-color: #6f6f6f;
 
-    /* background — header and footer inherit this in the modern variant */
-    --md-default-bg-color: #aeb5b8;
-    --md-default-bg-color--light: #aeb5b8b3;
-    --md-default-bg-color--lighter: #aeb5b84d;
-    --md-default-bg-color--lightest: #aeb5b81f;
+    /* the text, and its softer shades */
+    --md-default-fg-color: var(--foreground);
+    --md-default-fg-color--light: #1a1a1acc;
+    --md-default-fg-color--lighter: #1a1a1a59;
+    --md-default-fg-color--lightest: #1a1a1a1f;
 
-    --md-typeset-color: #2a2f32;
+    /* the page, the header and the footer */
+    --md-default-bg-color: var(--background);
+    --md-default-bg-color--light: #e4e4e4b3;
+    --md-default-bg-color--lighter: #e4e4e44d;
+    --md-default-bg-color--lightest: #e4e4e41f;
 
-    /* links — same hue as the dark blue (219deg), darkened to clear 4.5:1
-       against #aeb5b8; the theme's #5e8bde only manages 1.6:1 there.
-       more saturated than a plain navy so it separates from the #2a2f32
-       body text instead of just reading as slightly-off-black. 4.7:1. */
-    --md-typeset-a-color: #123f8f;
-    /* hover / focus — portfolio uses --bright for this */
-    --md-accent-fg-color: #040507;
-    --md-accent-fg-color--transparent: #0405071a;
-    --md-typeset-mark-color: #2a2f3233;
-
-    /* code panel, lifted slightly off the page instead of the theme's #f5f5f5 */
-    --md-code-fg-color: #2a2f32;
-    --md-code-bg-color: #bfc5c7;
-    --md-code-bg-color--light: #bfc5c7b3;
-    --md-code-bg-color--lighter: #bfc5c74d;
-
-    /* rules and borders track --border */
-    --md-typeset-table-color: #4a505459;
-    --md-typeset-table-color--light: #4a50542e;
-    --md-typeset-kbd-color: #b9c0c2;
-    --md-typeset-kbd-accent-color: #c6cccd;
-    --md-typeset-kbd-border-color: #4a5054;
+    /* the search panel, light like the page */
+    --color-foreground: 26 26 26;
+    --color-background: 246 246 246;
+    --color-background-subtle: 228 228 228;
+    --color-backdrop: 26 26 26;
 }
 
-/* ---------------------------------------------------------------------------
-   inline code inside a link
+/* both schemes: everything else follows the two colours */
+body[data-md-color-scheme][data-md-color-primary="black"] {
+    /* the thin line around boxes and between rows (here, where --line-color exists) */
+    --line: var(--line-width) solid var(--line-color);
+    /* the body text */
+    --md-typeset-color: var(--foreground);
+    /* links are the text colour with a line under them */
+    --md-typeset-a-color: var(--foreground);
+    /* hover, focus, the active tab and the search highlight */
+    --md-accent-fg-color: var(--foreground);
+    --md-accent-fg-color--transparent: var(--md-default-fg-color--lightest);
+    /* the header text and icons */
+    --md-primary-fg-color: var(--background);
+    --md-primary-bg-color: var(--foreground);
+    /* the footer: the page colours, its text the text colour */
+    --md-footer-bg-color: var(--background);
+    --md-footer-bg-color--dark: var(--background);
+    --md-footer-fg-color: var(--foreground);
+    --md-footer-fg-color--light: var(--md-default-fg-color--light);
+    --md-footer-fg-color--lighter: var(--md-default-fg-color--lighter);
+    /* ==marked== text */
+    --md-typeset-mark-color: var(--card-background);
+    /* code: the surface colour, like the inline chips on the blog */
+    --md-code-fg-color: var(--foreground);
+    --md-code-bg-color: var(--surface);
+    --md-code-bg-color--light: var(--surface);
+    --md-code-bg-color--lighter: var(--surface);
+    /* tables and keys take the site's line */
+    --md-typeset-table-color: var(--line-color);
+    --md-typeset-table-color--light: var(--md-default-fg-color--lightest);
+    --md-typeset-kbd-color: var(--surface);
+    --md-typeset-kbd-accent-color: var(--surface);
+    --md-typeset-kbd-border-color: var(--line-color);
+    /* admonitions: the same box for every kind */
+    --md-admonition-fg-color: var(--foreground);
+    --md-admonition-bg-color: var(--surface);
+    /* diagrams in the page's colours */
+    --md-mermaid-font-family: var(--md-text-font-family);
+    --md-mermaid-node-bg-color: var(--surface);
+    --md-mermaid-node-fg-color: var(--line-color);
+    --md-mermaid-edge-color: var(--foreground);
+    --md-mermaid-label-bg-color: var(--background);
+    --md-mermaid-label-fg-color: var(--foreground);
+}
 
-   the theme paints every <code> with --md-code-bg-color and pads it into a
-   chip. a chip behind a link fights the underline and reads as a stray box,
-   so strip it and let the link style come through cleanly. the mono face is
-   already enough to mark it as code.
+/* selected text: the colours flip, like on the other sites */
+::selection {
+    background: var(--foreground);
+    color: var(--background);
+}
 
-   the :hover/:focus selectors are repeated because the theme's own
-   `.md-typeset a:hover code` rule is (0,2,2) — matching it and landing later
-   in the cascade is what wins.
-   --------------------------------------------------------------------------- */
+/* THEME SWITCH: nothing else moves while the circle grows */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+    animation-play-state: paused !important;
+}
 
-.md-typeset a code,
-.md-typeset a:hover code,
-.md-typeset a:focus code {
-    background-color: transparent;
+/* the old colours stay as they are under the circle */
+::view-transition-old(root) {
+    animation: none;
+}
+
+/* the new colours grow out of the button as a circle */
+::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: theme-reveal var(--reveal-time, 0.6s) var(--ease-out) both;
+}
+
+/* from nothing at the button to the far corner of the screen */
+@keyframes theme-reveal {
+    from {
+        clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+    }
+
+    to {
+        clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y));
+    }
+}
+
+/* the new icon turns while it comes in */
+.theme-turned [data-md-component="palette"] label:not([hidden]) svg {
+    animation: theme-icon-in 0.45s var(--ease-out) both;
+}
+
+/* from under the button's edge, turned, to its place */
+@keyframes theme-icon-in {
+    from {
+        opacity: 0;
+        transform: translateY(110%) rotate(-60deg);
+    }
+}
+
+/* HEADER: cut into cells by thin lines */
+/* a thin line under it instead of a shadow, and the bar as tall as its cells */
+.md-header,
+.md-header--shadow {
+    border-bottom: var(--line);
     box-shadow: none;
+    /* solid: blurring what scrolls under it is slow */
+    background-color: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* the cells reach from top to bottom, so their lines do too */
+.md-header__inner {
+    align-items: stretch;
+    padding-block: 0;
+}
+
+/* the logo, then a slash before the site name, like the other sites' ds/ */
+.md-header__button.md-logo {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0 0.2rem 0 0.4rem;
+
+    /* the slash: small mono, softer than the name */
+    &::after {
+        content: "/";
+        margin-left: 0.5rem;
+        font: 400 0.8rem / 1 var(--font-mono);
+        color: var(--md-default-fg-color--light);
+    }
+}
+
+/* the buttons and the title, centred in their cell */
+.md-header__inner > :is(.md-header__button.md-icon, .md-header__title, .md-header__option, .md-search) {
+    align-self: center;
+}
+
+/* the site name: archivo, heavy, in capitals like the titles on the other sites */
+.md-header__topic:first-child {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* on phones the site name is smaller, so it is not cut off between the buttons */
+@media screen and (max-width: 29.984375em) {
+
+    /* the site name */
+    .md-header__topic:first-child {
+        font-size: 0.7rem;
+        letter-spacing: 0;
+    }
+}
+
+/* the smallest phones: smaller again, with less room around it */
+@media screen and (max-width: 22.49875em) {
+
+    /* the site name */
+    .md-header__topic:first-child {
+        font-size: 0.6rem;
+    }
+
+    /* the name's box */
+    .md-header__title {
+        margin-inline: 0.2rem;
+    }
+}
+
+/* the name of the page, once you scroll */
+.md-header__topic[data-md-component="header-topic"] {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: lowercase;
+
+    /* the command before it, inside the name's box so a narrow screen cuts it off with "…" too */
+    & .md-ellipsis::before {
+        content: "dias@docs:~$ less";
+    }
+}
+
+/* the theme button: a round button with the text colour's line, one of the few round things */
+[data-md-component="palette"] label.md-icon:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin: 0 0.4rem;
+    padding: 0;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* its icon a little smaller, so it sits inside the ring */
+[data-md-component="palette"] label.md-icon svg {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+/* the search: a square cell */
+.md-search__button {
+    border: var(--line);
+    border-radius: 0;
+    background-color: var(--surface);
+    font-family: var(--font-mono);
+}
+
+/* on phones the name is just "docs", in the header and on top of the menu */
+@media screen and (max-width: 44.984375em) {
+    .md-header__topic:first-child .md-ellipsis,
+    .md-nav--primary > .md-nav__title {
+        font-size: 0 !important;
+
+        &::after {
+            content: "Docs";
+            font-size: 0.8rem;
+        }
+    }
+}
+
+/* READING: bigger text, normal letter spacing and air between the parts */
+.md-content__inner.md-typeset {
+    font-size: 0.8rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+
+    & :is(p, li, td, th, dd, code) {
+        letter-spacing: 0;
+    }
+
+    & :is(table:not([class]), .admonition, details) {
+        font-size: 0.72rem;
+        line-height: 1.65;
+    }
+
+    & :is(ul, ol) li {
+        margin-bottom: 0.4em;
+    }
+
+    & h2 {
+        margin-top: 2.4em;
+    }
+
+    & h3 {
+        margin-top: 2em;
+    }
+
+    & pre > code {
+        font-size: 0.7rem;
+        line-height: 1.65;
+    }
+}
+
+/* HEADINGS */
+/* the headings: archivo, heavy, a little tighter */
+.md-typeset :is(h1, h2, h3, h4) {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+}
+
+/* the page title: the heaviest archivo, in capitals, like the big titles on the other sites */
+.md-typeset h1 {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+}
+
+/* the sections of a page are numbered, the same numbers as in "on this page" */
+.md-content__inner {
+    counter-reset: section;
+}
+
+/* one more section */
+.md-content__inner > h2 {
+    counter-increment: section;
+
+    /* its number: small mono in front, like the numbered rows of the portfolio */
+    &::before {
+        content: counter(section, decimal-leading-zero);
+        margin-right: 0.6em;
+        font: 400 0.45em var(--font-mono);
+        vertical-align: 0.35em;
+        color: var(--md-default-fg-color--light);
+    }
+}
+
+/* bold text: semibold archivo, so it stands out without shouting */
+.md-typeset strong {
+    font-weight: 600;
+}
+
+/* LINKS */
+/* links in the text: a thin line a bit below the words */
+.md-typeset a {
+    text-decoration: underline;
+    text-decoration-thickness: var(--line-width);
+    text-underline-offset: 0.2em;
+}
+
+/* pointing at a link: the line gets a little thicker, nothing else */
+.md-typeset a:is(:hover, :focus-visible) {
+    text-decoration-thickness: 0.12em;
+}
+
+/* the ¶ next to a heading, the copy buttons and the welcome cards: no line */
+.md-typeset :is(.headerlink, .md-clipboard),
+.md-typeset .grid.cards a {
+    text-decoration: none;
+}
+
+/* BREADCRUMBS: a path, like a terminal prompt (~/systems/) */
+.md-path {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: lowercase;
+}
+
+/* the folders on one line, each with its slash */
+.md-path__list,
+.md-path__item {
+    display: flex;
+    align-items: baseline;
+}
+
+/* the home folder in front of the path */
+.md-path__list::before {
+    content: "~/";
+    margin-right: 0.1em;
+    color: var(--md-default-fg-color--light);
+}
+
+/* the home page's crumb: the ~/ in front already says it */
+.md-path__item:first-child {
+    display: none;
+}
+
+/* a slash after every folder instead of the theme's arrow between them */
+.md-path__item:not(:first-child)::before {
+    content: none;
+}
+
+/* the slash */
+.md-path__item::after {
+    content: "/";
+    margin-inline: 0.15em;
+    color: var(--md-default-fg-color--light);
+}
+
+/* OUTLINE (outline.js): the menu, an arrow rides the line along the pages */
+.md-nav--primary,
+.md-nav--primary .md-nav {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+}
+
+.md-nav--primary > .md-nav__list {
+    position: relative;
+}
+
+/* the title on the line */
+.md-nav--primary > .md-nav__list::before {
+    content: "~/docs";
+    display: block;
+    padding-left: 1.7rem;
+    font-size: 0.65rem;
+    line-height: 1.5rem;
+    color: var(--md-default-fg-color--light);
+}
+
+.md-nav--primary .md-nav__item--section,
+.md-nav--primary .md-nav__item--section > .md-nav,
+.md-nav--primary .md-nav__list {
+    margin: 0;
+    padding: 0;
+    gap: 0;
+}
+
+.md-nav--primary .md-nav__link {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0 0 0 1.2rem;
+    border-radius: 0;
+    min-height: 1lh;
+    line-height: 1.5rem;
+    white-space: nowrap;
+    color: var(--md-default-fg-color--light);
+    transition: color 0.15s;
+}
+
+.md-nav--primary .md-nav__item--section .md-nav__item > .md-nav__link {
+    padding-left: 1.85rem;
+}
+
+.md-nav--primary .md-nav__link .md-ellipsis {
+    flex: 0 1 auto;
+}
+
+.md-nav--primary .md-nav__icon {
+    display: none;
+}
+
+/* a folder */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+    color: var(--foreground);
+    font-weight: 700;
+
+    &::after {
+        content: "/";
+    }
+}
+
+body .md-nav--primary .md-nav__item .md-nav__link:is(:hover, :focus-visible),
+body .md-nav--primary .md-nav__item .md-nav__link--active {
+    background-color: transparent !important;
+    color: var(--foreground);
+}
+
+/* the page you're on: a filled block */
+body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
+    align-self: center;
+    margin-left: -0.25rem;
+    padding: 0 0.25rem;
+    background: var(--foreground);
+    color: var(--background);
+    font-weight: 700;
+    line-height: 1.1rem;
+}
+
+/* the one you point at: a line grows in under the name */
+.md-nav--primary .md-nav__item a.md-nav__link:not(.md-nav__link--active) .md-ellipsis {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 82% / 0 1px;
+    transition: background-size 0.25s var(--ease-out);
+}
+
+.md-nav--primary .md-nav__item a.md-nav__link:not(.md-nav__link--active):is(:hover, :focus-visible) .md-ellipsis {
+    background-size: 100% 1px;
+}
+
+.outline-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    & path {
+        fill: none;
+        stroke: var(--md-default-fg-color--lighter);
+        stroke-width: 1;
+        stroke-dasharray: 3 3;
+    }
+
+    & .outline-done {
+        stroke: var(--line-color);
+        stroke-width: 1.5;
+    }
+
+    & .outline-icon {
+        stroke: var(--md-default-fg-color--light);
+        stroke-dasharray: none;
+    }
+
+    & rect {
+        fill: var(--background);
+        stroke: var(--line-color);
+    }
+
+    & rect.is-passed {
+        fill: var(--line-color);
+    }
+
+    /* its own layer, so only this small part is drawn again */
+    will-change: transform;
+}
+
+.outline-arrow {
+    position: absolute;
+    top: -7px;
+    left: -6px;
+    width: 12px;
+    height: 14px;
+    background: var(--foreground);
+    clip-path: polygon(50% 100%, 100% 0, 50% 22%, 0 0);
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* MENUS ON PHONES AND TABLETS: square boxes that fingers can hit */
+@media screen and (max-width: 76.234375em) {
+
+    /* the drawer: square, with the site's line, on the page colour */
+    body .md-sidebar--primary {
+        border: var(--line);
+        border-radius: 0;
+        background-color: var(--background);
+    }
+
+    /* open: a hard shadow instead of the soft one */
+    [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+        box-shadow: 0.15rem 0.15rem 0 var(--line-color);
+    }
+
+    /* taller rows for fingers */
+    .md-nav--primary .md-nav__link {
+        line-height: 2rem;
+    }
+
+    /* room around the menu inside the box */
+    .md-nav--primary > .md-nav__list {
+        padding: 0.6rem;
+    }
+
+    /* the folders stay open, like in the sidebar (the theme folds them shut) */
+    .md-nav--primary .md-nav__item--section > .md-nav__toggle ~ .md-nav {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    /* no extra indent for a folder's files */
+    body .md-nav--primary .md-nav .md-nav__list {
+        margin: 0;
+    }
+
+    /* so a folder's name is only a name, tapping it does nothing */
+    .md-nav--primary .md-nav__item--section > .md-nav__link {
+        pointer-events: none;
+    }
+
+    /* the page's headings, from the round button: the same square box */
+    body .md-sidebar--secondary .md-sidebar__inner {
+        border: var(--line);
+        border-radius: 0;
+        box-shadow: 0.15rem 0.15rem 0 var(--line-color);
+        background-color: var(--background);
+    }
+
+    /* the button itself: a ring in the text colour */
+    body .md-sidebar--secondary .md-sidebar-button {
+        border: var(--line-width) solid var(--foreground);
+        box-shadow: none;
+        background-color: var(--background);
+        color: var(--foreground);
+    }
+
+    /* pointed at or open: filled in */
+    body .md-sidebar--secondary .md-sidebar-button:is(:hover, :focus) {
+        background-color: var(--foreground);
+        color: var(--background);
+    }
+}
+
+/* ON THIS PAGE */
+/* the title: a grep command (javascripts/docs.js) */
+.md-nav--secondary > .md-nav__title {
+    margin-bottom: 0.4rem;
+    padding: 0.3rem 0.4rem;
+    background-color: var(--surface);
+    font: 700 0.6rem / 1.6 var(--font-mono);
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: none;
+}
+
+/* a heading, the dot (dotTabs.js) jumps to the one you're reading */
+.md-nav--secondary .md-nav__item > .md-nav__link {
+    display: block;
+    margin: 0;
+    padding: 0.2rem 1rem 0.2rem 0.2rem;
+    border-radius: 0;
+    font-size: 0.65rem;
+    line-height: 1.4;
+    color: var(--md-default-fg-color--light);
+    transition: color 0.12s;
+
+    & .md-ellipsis {
+        display: block;
+        overflow: visible;
+        white-space: normal;
+    }
+
+    &:is(:hover, :focus-visible),
+    &.is-current {
+        color: var(--foreground);
+    }
+}
+
+/* zensical's own idea of the current heading stays out */
+body .md-nav--secondary .md-nav__item .md-nav__link:is(.md-nav__link--active, .md-nav__link--passed):not(.is-current, :hover, :focus-visible) {
+    color: var(--md-default-fg-color--light);
+}
+
+.tab-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--foreground);
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* BOXES */
+/* every box is square with a thin line */
+.md-typeset :is(table:not([class]), pre, .admonition, details, .tabbed-set, .grid.cards > ul > li, kbd),
+.md-typeset pre > code,
+.md-typeset .highlight {
+    border-radius: 0;
+}
+
+/* tables: one thin line around and between the rows */
+.md-typeset table:not([class]) {
+    border: var(--line);
+    box-shadow: none;
+}
+
+/* the header row of a table: the surface colour */
+.md-typeset table:not([class]) th {
+    background-color: var(--surface);
+}
+
+/* code blocks: the surface colour inside the site's line, like the blog */
+.md-typeset pre {
+    border: var(--line);
+}
+
+/* inline code: a small square chip on the surface colour, like the blog */
+.md-typeset :not(pre) > code {
+    padding: 0.05em 0.35em;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* code inside a link: no chip, the link's line is enough */
+.md-typeset a code {
+    background-color: transparent;
     padding: 0;
     color: inherit;
 }
 
-/* ---------------------------------------------------------------------------
-   inline code outside a link, light mode only
+/* admonitions: one square box, no tint */
+body[data-md-color-primary] .md-typeset :is(.admonition, details) {
+    border: var(--line);
+    background-color: var(--surface);
+    box-shadow: none;
+}
 
-   #bfc5c7 sits *above* the #aeb5b8 page, so the chip reads as a white box on
-   a grey page. drop the fill here too, for consistency with the link case.
-   :not(pre) > code keeps fenced blocks untouched — they still get the panel
-   and their syntax colours, which are tuned for a filled background.
-   --------------------------------------------------------------------------- */
-
-body[data-md-color-scheme="default"] .md-typeset :not(pre) > code {
+/* the title of an admonition: no tinted band, archivo like the headings */
+body .md-typeset :is(.admonition, details) > :is(.admonition-title, summary) {
     background-color: transparent;
+    font-family: var(--font-display);
+    font-weight: 800;
+}
+
+/* the icon of an admonition: the text colour instead of the kind's colour */
+body .md-typeset :is(.admonition, details) > :is(.admonition-title, summary)::before {
+    background-color: var(--foreground);
+}
+
+/* keys (++ctrl+k++): a small square key in sometype mono with the site's line */
+.md-typeset kbd {
+    border: var(--line);
+    box-shadow: none;
+    font-size: max(11px, 0.75em);
+}
+
+/* inline code: never under 11px */
+.md-typeset code {
+    font-size: max(11px, 0.85em);
+}
+
+/* WELCOME CARDS: square cells with the site's line, the whole card is the link */
+/* a card: the surface colour inside the line, the place its link stretches over */
+body .md-typeset .grid.cards > ul > li {
+    position: relative;
+    border: var(--line);
+    background-color: var(--surface);
+    box-shadow: none;
+    transition: border-color 0.15s;
+}
+
+/* the link covers the whole card */
+.md-typeset .grid.cards > ul > li > p:last-of-type > a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* pointing at a card or tabbing to it: its line takes the text colour, nothing moves */
+body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
+    border-color: var(--foreground);
+}
+
+/* no rule inside a card */
+.md-typeset .grid.cards > ul > li > hr {
+    display: none;
+}
+
+/* PREVIOUS / NEXT: one quiet line under the page */
+/* the line: both ends of one row, a thin line above it */
+.md-footer__inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.6rem 0.8rem 0;
+}
+
+/* one link: no box, nothing that fades */
+.md-footer__link {
+    flex: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    opacity: 1;
+
+    /* pointing at it: the line under the file's name, nothing moves */
+    &:is(:hover, :focus-visible) {
+        opacity: 1;
+
+        /* the name */
+        & .md-ellipsis {
+            text-decoration: underline;
+            text-decoration-thickness: var(--line-width);
+            text-underline-offset: 0.2em;
+        }
+    }
+}
+
+/* the theme's big arrows go, the name carries its own */
+.md-footer__button {
+    display: none;
+}
+
+/* the direction and the name on one line */
+.md-footer__link .md-footer__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    max-width: none;
+    margin: 0;
     padding: 0;
 }
 
-/* ---------------------------------------------------------------------------
-   link styling
-
-   the theme sets `text-decoration: underline` on every .md-typeset a — this
-   turns it off. same specificity as the theme rule (0,1,1), so it only wins
-   by landing later in the cascade; keep this file loaded last in
-   extra_css if you ever add another sheet.
-
-   with the underline gone, colour is the only thing marking a link, so the
-   saturated #123f8f above is doing all the work — don't dial it back toward
-   navy or links stop separating from the #2a2f32 body text.
-   --------------------------------------------------------------------------- */
-
-.md-typeset a {
-    text-decoration: none;
+/* "previous" or "next": small mono capitals, softer */
+.md-footer__direction {
+    position: static;
+    font: 700 0.55rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 1;
+    color: var(--md-default-fg-color--light);
 }
 
-/* hover: bring the underline back as the hover cue, and deepen the colour.
-   --md-accent-fg-color is --bright (#040507), which makes a hovered link look
-   like plain body text. deepen the blue instead — 4.7:1 -> 6.6:1 on #aeb5b8.
-   the accent var itself is left alone for the rest of the theme (search,
-   admonitions, nav) that also reads it. */
-
-.md-typeset a:hover,
-.md-typeset a:focus {
-    text-decoration: underline;
-    text-decoration-thickness: 0.12em;
-    text-underline-offset: 0.18em;
+/* the file's name: mono, like in the menu */
+.md-footer__title .md-ellipsis {
+    font: 400 0.65rem var(--font-mono);
 }
 
-body[data-md-color-scheme="default"] .md-typeset a:hover,
-body[data-md-color-scheme="default"] .md-typeset a:focus {
-    color: #0a2a63;
+/* the arrow in front of the previous file */
+.md-footer__link--prev .md-ellipsis::before {
+    content: "← ";
 }
 
-/* ---------------------------------------------------------------------------
-   logo: the source png is a flat white silhouette, so it disappears against
-   the light background. brightness(0) flattens any opaque pixel to black,
-   which is what --bright (#040507) is in the light palette.
-   applies to both the header logo and the mobile drawer logo.
-   --------------------------------------------------------------------------- */
+/* the arrow after the next file, and its direction after its name */
+.md-footer__link--next {
+    margin-left: auto;
 
-.md-logo img {
-    transition: filter 0.3s ease;
+    /* the name first, then "next" */
+    & .md-footer__direction {
+        order: 1;
+    }
+
+    /* the arrow */
+    & .md-ellipsis::after {
+        content: " →";
+    }
 }
 
+/* on phones the line is smaller, so both names fit on one line more often */
+@media screen and (max-width: 44.984375em) {
+
+    /* the direction */
+    .md-footer__direction {
+        font-size: 0.6rem;
+    }
+
+    /* the file's name */
+    .md-footer__title .md-ellipsis {
+        font-size: 0.6rem;
+    }
+
+    /* less room between the two and around them */
+    .md-footer__inner {
+        gap: 0.3rem 0.8rem;
+        padding-top: 0.4rem;
+    }
+}
+
+/* BACK TO TOP: a ring like the theme button, with a label */
+body .md-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    height: 1.9rem;
+    padding: 0 0.8rem;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: var(--pill-radius);
+    box-shadow: none;
+    background-color: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--foreground);
+    font: 700 0.55rem / 1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s, transform 0.25s var(--ease-out), opacity 0.25s;
+
+    /* the theme's round arrow goes */
+    & svg {
+        display: none;
+    }
+
+    /* the arrow, in the label's font */
+    &::before {
+        content: "↑";
+    }
+}
+
+/* pointed at: filled in, the colours flipped, like the footer's chips */
+body .md-top:focus-visible {
+    background-color: var(--foreground);
+    color: var(--background);
+}
+
+/* (with a mouse only, so it doesn't stay filled after a tap) */
+@media (hover: hover) and (pointer: fine) {
+    body .md-top:hover {
+        background-color: var(--foreground);
+        color: var(--background);
+    }
+}
+
+/* FOOTER (partials/copyright.html): the bar of the other sites */
+.md-footer-meta {
+    margin-top: 1.5em;
+    padding: 0.5em 0.875em;
+    background-color: var(--background);
+    font-size: 16px;
+
+    /* the narrowest phones: less room on the sides, so the bar keeps its one line */
+    @media (max-width: 19.375em) {
+        padding-inline: 0.5em;
+    }
+
+    /* stops above the floating headings button */
+    @media screen and (max-width: 59.984375em) {
+        padding-bottom: 5em;
+    }
+}
+
+/* the bar: one filled pill */
+.md-footer-meta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em 1em;
+    padding: 0.375em 0.375em 0.375em 1em;
+    border-radius: var(--pill-radius);
+    background: var(--foreground);
+    color: var(--background);
+
+    /* folded phones: a bit less room, so it fits on one line */
+    @media (max-width: 19.375em) {
+        gap: 0.5em;
+        padding-left: 0.75em;
+    }
+
+    /* narrower still: the halves stack */
+    @media (max-width: 17.1875em) {
+        justify-content: center;
+        padding: 0.5em;
+        border-radius: 1.25em;
+    }
+}
+
+/* the name and the year on one baseline */
+.md-copyright {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.375em;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+
+    /* the name: heavy capitals in archivo, like the titles, only small */
+    & b {
+        font: 900 0.875em / 1 var(--font-display);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    /* the year: small and faded */
+    & small {
+        font: 400 0.6875em / 1 var(--font-mono);
+        opacity: 0.55;
+    }
+}
+
+/* the socials: small round chips side by side, like the chips in the other sites' bar */
+.md-social {
+    display: flex;
+    gap: 0.375em;
+    padding: 0;
+}
+
+/* a social: a round chip that turns into an outline */
+.md-social__link {
+    display: grid;
+    place-items: center;
+    width: 1.625em;
+    height: 1.625em;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--background);
+    box-shadow: inset 0 0 0 var(--line-width) var(--background);
+    color: var(--foreground);
+    transition: background-color 0.3s, color 0s 0.15s;
+
+    /* its icon, small in the middle */
+    & svg {
+        width: 0.8125em;
+        max-height: 0.8125em;
+        fill: currentColor;
+    }
+
+}
+
+/* reached with the keyboard: an outline */
+html .md-footer-meta.md-typeset .md-social__link:focus-visible {
+    background: transparent;
+    color: var(--background);
+}
+
+/* pointed at, only where there is a mouse, so a tap does not leave it outlined on a phone */
+@media (hover: hover) and (pointer: fine) {
+    html .md-footer-meta.md-typeset .md-social__link:hover {
+        background: transparent;
+        color: var(--background);
+    }
+}
+
+/* the blinking block after a command */
+.rotate-notice .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 0.25em;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+/* the caret: on, then off */
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* PHONE ON ITS SIDE: asks to turn it upright, never on a computer or with the keyboard open */
+.rotate-notice {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-rotate);
+    padding: 0.5em;
+    background: var(--background);
+    color: var(--foreground);
+    font: 400 16px / 1.5 var(--font-mono);
+    touch-action: none;
+    overscroll-behavior: contain;
+
+    /* the frame: the site's line around the icon and the text, side by side in the middle */
+    .rotate-notice-frame {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5em;
+        padding: 1em;
+        border: var(--line);
+    }
+
+    /* the phone: a rounded outline that turns upright and back */
+    .rotate-notice-icon {
+        position: relative;
+        flex: none;
+        width: 2.75em;
+        height: 5em;
+        border: 0.125em solid var(--foreground);
+        border-radius: 0.6em;
+        animation: rotate-phone 2.8s ease-in-out infinite;
+
+        /* the speaker at the top of the phone */
+        & span {
+            position: absolute;
+            top: 0.375em;
+            left: 50%;
+            width: 0.875em;
+            height: 0.125em;
+            background: var(--foreground);
+            transform: translateX(-50%);
+        }
+    }
+
+    /* the three lines of text sit tight */
+    .rotate-notice-text p {
+        margin: 0;
+    }
+
+    /* the command line */
+    .rotate-notice-prompt {
+        font-weight: 700;
+    }
+
+    /* the big line */
+    .rotate-notice-title {
+        margin: 0.375em 0 0.25em;
+        font: 900 clamp(1.75em, 6vw, 2.75em) / 1 var(--font-display);
+        letter-spacing: -0.03em;
+    }
+
+    /* the small hint under it, softer */
+    .rotate-notice-hint {
+        font-size: 0.75em;
+        opacity: 0.7;
+    }
+}
+
+/* a phone held sideways: ask to rotate it back */
+@media (orientation: landscape) and (pointer: coarse) and (min-width: 520px) and (max-width: 1000px) and (max-height: 500px) {
+    .rotate-notice {
+        display: flex;
+    }
+}
+
+/* rotate-phone: turns the phone on the rotate notice upright and back */
+@keyframes rotate-phone {
+
+    0%,
+    15% {
+        transform: rotate(-90deg);
+    }
+
+    45%,
+    85% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(-90deg);
+    }
+}
+
+/* LOGO: the logo is a white drawing, black on the light page */
 body[data-md-color-scheme="default"] .md-logo img {
     filter: brightness(0);
 }
 
-/* ---------------------------------------------------------------------------
-   active item in the left sidebar: solid pill
-   the theme rule is already (0,3,0), so the scheme attribute + body -> (0,4,1)
-   --------------------------------------------------------------------------- */
-
-body[data-md-color-scheme="slate"] .md-nav--primary .md-nav__item .md-nav__link--active {
-    background-color: #AEB5B8;
-    color: #131313;
-}
-
-/* inverted, same as the portfolio flips --grey and --black */
-body[data-md-color-scheme="default"] .md-nav--primary .md-nav__item .md-nav__link--active {
-    background-color: #2A2F32;
-    color: #AEB5B8;
-}
-
-/* ---------------------------------------------------------------------------
-   active item in the right-hand table of contents: text only, uses --bright
-   --------------------------------------------------------------------------- */
-
-body[data-md-color-scheme="slate"] .md-nav--secondary .md-nav__item .md-nav__link--active {
-    color: #e3e3e3;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-
-body[data-md-color-scheme="default"] .md-nav--secondary .md-nav__item .md-nav__link--active {
-    color: #040507;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-
-/* ---------------------------------------------------------------------------
-   search dialog: keep it dark in light mode
-
-   the modern variant renders the search panel inside a *shadow root* on a
-   bare <div> appended to <body>. nothing in it can be selected from here —
-   the internal class names are single letters and change every build. the one
-   thing that crosses a shadow boundary is an inherited custom property, and
-   the panel reads its own namespace rather than the --md-* palette, which is
-   why every override further up this file leaves it untouched:
-
-     --color-foreground / --color-background / --color-background-subtle /
-     --color-backdrop      (space-separated rgb triples, not hex)
-
-   `var(--color-` appears nowhere in the theme's main.css, so these four are
-   consumed by the search panel and nothing else — redefining them site-wide
-   in light mode has no other effect. values copied from the slate palette.
-   --------------------------------------------------------------------------- */
-
-body[data-md-color-scheme="default"] {
-    --color-foreground: 255 255 255;
-    --color-background: 22 23 26;
-    --color-background-subtle: 33 34 38;
-    --color-backdrop: 11 12 15;
-}
-
-/* the panel's accent (result hover, search-term <mark>, the badge) resolves to
-   --color-highlight: var(--md-accent-fg-color), declared *inside* the shadow
-   root, so it can't be overridden there — only the value it inherits can be.
-   in light mode that's --bright (#040507), which is invisible on the now-dark
-   panel — the highlighted search terms inside each result read as black.
-
-   this reaches the shadow host: every <div> the theme itself puts directly in
-   <body> carries data-md-component (skip, announce, container, dialog), so
-   excluding those leaves only the host. deliberately NOT also :not([class]) —
-   the host gains a class in some builds, and matching on its absence silently
-   breaks the whole rule. */
-
-body[data-md-color-scheme="default"] > div:not([data-md-component]) {
-    --md-accent-fg-color: #8fb0ea;
-    --md-accent-fg-color--transparent: #8fb0ea1a;
-
-    /* nearly every text node in the panel sets its own colour from
-       --color-foreground, but anything that doesn't would inherit the light
-       page's #2a2f32 and vanish against the dark panel. */
-    color: hsla(225deg, 15%, 90%, 0.82);
-}
-
-/* ---------------------------------------------------------------------------
-   mobile navigation drawer: keep it dark in light mode
-
-   scoped to the same breakpoint the theme uses to turn .md-sidebar--primary
-   into a drawer, so the desktop sidebar keeps the light palette. the drawer
-   is ordinary DOM, so re-pointing the --md-* vars on the container is enough
-   — everything inside inherits. values are the slate palette's.
-   --------------------------------------------------------------------------- */
-
+/* MOBILE DRAWER: the same rows, the title on the surface colour */
 @media screen and (max-width: 76.234375em) {
-    body[data-md-color-scheme="default"] .md-sidebar--primary {
-        --md-hue: 225deg;
-        --md-default-fg-color: hsla(var(--md-hue), 15%, 90%, 0.82);
-        --md-default-fg-color--light: hsla(var(--md-hue), 15%, 90%, 0.56);
-        --md-default-fg-color--lighter: hsla(var(--md-hue), 15%, 90%, 0.32);
-        --md-default-fg-color--lightest: hsla(var(--md-hue), 15%, 90%, 0.12);
-        --md-default-bg-color: hsla(var(--md-hue), 15%, 5%, 1);
-        --md-default-bg-color--light: hsla(var(--md-hue), 15%, 5%, 0.54);
-        --md-default-bg-color--lighter: hsla(var(--md-hue), 15%, 5%, 0.26);
-        --md-default-bg-color--lightest: hsla(var(--md-hue), 15%, 5%, 0.07);
-        --md-typeset-color: var(--md-default-fg-color);
-        --md-accent-fg-color: #8fb0ea;
-
-        /* .md-nav__link has no colour rule of its own — it inherits an
-           already-resolved rgb() from <body>, which sits above this element,
-           so re-pointing the vars alone leaves the text dark. inherited
-           colour is a computed value, not a live reference. */
-        color: var(--md-typeset-color);
+    .md-nav--primary .md-nav__title {
+        background-color: var(--surface);
+        box-shadow: none;
+        border-bottom: var(--line);
     }
 
-    /* the active pill higher up this file inverts for light mode (#2a2f32 on
-       #aeb5b8). inside a dark drawer that's dark-on-dark — use the slate
-       pairing instead. the extra .md-sidebar--primary makes this (0,5,1)
-       against that rule's (0,4,1). */
-    body[data-md-color-scheme="default"]
-        .md-sidebar--primary
-        .md-nav--primary
-        .md-nav__item
-        .md-nav__link--active {
-        background-color: #aeb5b8;
-        color: #131313;
+    /* no slash where the menu button sits between the logo and the name */
+    .md-header__button.md-logo::after {
+        content: none;
+    }
+}
+
+/* TEXT ROLL (textRoll.js): the words of links and pills roll over */
+.roll {
+    display: inline-block;
+    overflow: hidden;
+    margin-block: var(--roll-trim, 0);
+    line-height: 1.4;
+    vertical-align: top;
+}
+
+.roll > span {
+    display: block;
+    text-shadow:
+        0 1.4em,
+        0 -1.4em;
+    white-space: nowrap;
+    transition: transform 340ms var(--fill-ease);
+}
+
+.md-footer__title,
+.md-path__link {
+    --roll-trim: -0.1em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(a, button):hover .roll > span {
+        transform: translateY(calc(var(--roll, -1) * 1.4em));
+    }
+}
+
+/* DIRECTIONAL FILL (directionFill.js): squares fill from the side the mouse comes in */
+.has-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.fill {
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: invert(1);
+    backdrop-filter: invert(1);
+    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+:is(.has-fill:focus-visible, .has-fill:has(:focus-visible)) > .fill {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+}
+
+/* NOTICES: page not found and no mail app */
+.notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+body .md-typeset .md-button {
+    padding: 0.35rem 1rem;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: var(--pill-radius);
+    background: transparent;
+    color: var(--foreground);
+    font: 900 0.75rem / 1.2 var(--font-display);
+    text-decoration: none;
+    opacity: 1;
+    transition: background-color 0.15s, color 0.15s;
+    --roll-trim: -0.1em;
+
+    &.md-button--primary,
+    &:is(:hover, :focus-visible) {
+        background: var(--foreground);
+        color: var(--background);
     }
 
-    /* the logo is a white silhouette flattened to black for the light page.
-       the drawer is dark again, so hand the white back. */
-    body[data-md-color-scheme="default"] .md-sidebar--primary .md-logo img {
-        filter: none;
+    &.md-button--primary:is(:hover, :focus-visible) {
+        background: transparent;
+        color: var(--foreground);
+    }
+}
+
+.mail-hint {
+    position: fixed;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 1055;
+    width: min(19rem, calc(100vw - 2.4rem));
+    padding: 1rem;
+    border: var(--line);
+    background: var(--background);
+    box-shadow: 0.2rem 0.2rem 0 var(--line-color);
+
+    & > p {
+        margin: 0 0 0.8rem;
+    }
+}
+
+/* PRELOADER: covers the page until the script takes over */
+.cover {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    width: 100%;
+    height: 100%;
+    visibility: hidden;
+}
+
+.cover.is-covering {
+    visibility: visible;
+}
+
+.is-loading .cover {
+    visibility: visible;
+    background: var(--background);
+    animation: uncover 0s 6s forwards;
+}
+
+@keyframes uncover {
+    to {
+        visibility: hidden;
+    }
+}
+
+/* the count of the preloader */
+.cover-number {
+    position: fixed;
+    inset: 0;
+    z-index: 1111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    mix-blend-mode: difference;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    font: 900 min(38svh, 23vw)/0.8 var(--font-text);
+    font-stretch: 125%;
+    letter-spacing: -0.05em;
+    font-feature-settings: "tnum";
+    transition:
+        opacity 160ms ease,
+        visibility 0s 160ms;
+}
+
+.cover-number.is-counting {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+}
+
+.cover-number i {
+    margin-left: 0.3em;
+    transform: translateY(-1.35em);
+    font: 700 0.2em/1 var(--font-mono);
+    letter-spacing: 0;
+}
+
+/* CURSOR: a small dot, the thin edge keeps it visible on light boxes */
+.cursor {
+    position: fixed;
+    inset: -4px auto auto -4px;
+    z-index: 2147483647;
+    display: none;
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--foreground);
+    box-shadow: 0 0 0 1px var(--background);
+    pointer-events: none;
+    will-change: translate;
+    transition:
+        scale 160ms var(--ease-out),
+        opacity 160ms ease;
+}
+
+.cursor.is-on-link {
+    scale: 1.6;
+}
+
+.cursor.is-on-fill {
+    background: var(--background);
+    box-shadow: 0 0 0 1px var(--foreground);
+}
+
+.cursor.is-away,
+.cursor.is-on-field {
+    opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .has-cursor {
+        --site-cursor: none;
+    }
+
+    .has-cursor .cursor {
+        display: block;
+    }
+
+    .has-cursor,
+    .has-cursor *:not(input, textarea) {
+        cursor: none !important;
     }
 }

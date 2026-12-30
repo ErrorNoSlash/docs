@@ -1,3 +1,8 @@
+---
+share: DS Network
+description: "How my small Minecraft network for Java and Bedrock works."
+---
+
 # DS Network
 
 A small **Minecraft network** for me and my friends, running on the [homelab](homelab.md). **Java and Bedrock** players join on the same address, a **Velocity** proxy sends them to the world they pick, and a **whitelist** keeps strangers out: new players ask on [join.errornoslash.be](https://join.errornoslash.be), I get a push on my phone, and one tap lets them in.

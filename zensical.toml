@@ -4,7 +4,7 @@
 site_name = "Documentation"
 
 # description included in the HTML head
-site_description = "This is my docs site new projects documentaton will be available here."
+site_description = "How my projects work: websites, my NixOS setup, homelab and Minecraft servers."
 
 # author attribute, used in the HTML head
 site_author = "Dias Stas"

@@ -1,3 +1,8 @@
+---
+share: Admin cheatsheet
+description: "Every command for the staff of DS Network."
+---
+
 # Admin cheatsheet
 
 For staff on [DS Network](ds-network.md). Each rank can also do everything below it, including the [player commands](ds-players.md).

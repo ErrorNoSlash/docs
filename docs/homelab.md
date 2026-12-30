@@ -1,3 +1,8 @@
+---
+share: Homelab
+description: "How my home server runs on NixOS and Docker, with every part of it in git."
+---
+
 # Homelab
 
 My home server, **`thalamus`**. It runs **NixOS** for the machine itself and **Docker** for the apps on top, and every part of it lives in git: if it isn't in a repo, it isn't on the server. Secrets are encrypted with **[sops](https://github.com/getsops/sops)** and never touch the disk in plain text, nothing is reachable from the internet except through one reverse proxy, and admin pages only exist at home or over **Tailscale**.

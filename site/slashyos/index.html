@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -6,7 +8,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="This is my docs site new projects documentaton will be available here.">
+        <meta name="description" content="My NixOS configuration for a desktop and a laptop, from one flake.">
       
       
         <meta name="author" content="Dias Stas">
@@ -15,31 +17,36 @@
         <link rel="canonical" href="https://docs.errornoslash.be/slashyos/">
       
       
-        <link rel="prev" href="./..">
       
+      
+        <link rel="prev" href="../blog/">
+      
+      
+        <link rel="next" href="../homelab/">
       
       
         
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="zensical-0.0.51">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
-        <title>SlashyOS - Documentation</title>
+        <title>slashyos.md - Documentation</title>
       
     
     
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.62c9b9cc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.537d608f.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.dfe2e883.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -49,23 +56,34 @@
       
     
     
-      
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Outfit:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
-        <style>:root{--md-text-font:"Outfit";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
     
-    
+    <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Documentation">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="SlashyOS - Dias Stas">
+  <meta property="og:description" content="My NixOS configuration for a desktop and a laptop, from one flake.">
+  <meta property="og:url" content="https://docs.errornoslash.be/slashyos/">
+  <meta property="og:image" content="https://docs.errornoslash.be/assets/social-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="The front page of the documentation of Dias Stas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://docs.errornoslash.be/assets/social-card.png?v=2">
+  <meta name="theme-color" content="#040507">
+
+  <script src="../javascripts/firstPaint.js" data-root="./.."></script><link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="../assets/fonts/sometype-mono-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
   </head>
   
   
@@ -81,20 +99,21 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#slashyos" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
     </div>
     
     
+  <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
+  <canvas class="cover" id="cover" aria-hidden="true"></canvas>
+
+  
       
 
   
@@ -106,9 +125,10 @@
   <img src="../assets/homelab-logo.png" alt="Documentation">
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -120,7 +140,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SlashyOS
+              slashyos.md
             
           </span>
         </div>
@@ -133,7 +153,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
@@ -143,7 +163,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -160,9 +180,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -178,6 +199,7 @@
   
 </header>
     
+
     <div class="md-container" data-md-component="container">
       
       
@@ -223,7 +245,7 @@
   <span class="md-ellipsis">
     
   
-  Welcome
+  index.md
 
     
   </span>
@@ -237,6 +259,213 @@
     
       
       
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  websites
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  websites
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../personal-website/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  personal-website.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  contact.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  blog.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  systems
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  systems
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
   
   
     
@@ -258,7 +487,7 @@
   <span class="md-ellipsis">
     
   
-  SlashyOS
+  slashyos.md
 
     
   </span>
@@ -275,7 +504,7 @@
   <span class="md-ellipsis">
     
   
-  SlashyOS
+  slashyos.md
 
     
   </span>
@@ -496,6 +725,190 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../homelab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  homelab.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  servers
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  servers
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ds-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ds-network.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ds-players/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ds-players.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ds-admins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ds-admins.md
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -752,54 +1165,120 @@
   
 
 
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="./.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    index.md
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="././" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    systems
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
+  <noscript>
+    <div class="admonition warning">
+      <p class="admonition-title">JavaScript is off</p>
+      <p>You can still read everything here. Only the search, the theme button and the animations need JavaScript.</p>
+    </div>
+  </noscript>
+  
                   
+
 
 <h1 id="slashyos">SlashyOS<a class="headerlink" href="#slashyos" title="Permanent link">&para;</a></h1>
 <p>A personal, <strong>multi-host</strong> NixOS configuration spanning an AMD desktop and a Framework laptop. It's built with <a href="https://flake.parts/"><code>flake-parts</code></a> and <a href="https://github.com/vic/import-tree"><code>import-tree</code></a>, so every <code>.nix</code> file under <code>modules/</code> is auto-imported — no manual wiring, just drop a file in and it's part of the flake.</p>
-<p>Both machines run <a href="https://github.com/YaLTeR/niri"><strong>niri</strong></a> (a scrollable-tiling Wayland compositor) with the <a href="https://github.com/noctalia-dev/noctalia-shell"><strong>Noctalia</strong></a> shell, both wrapped declaratively via <a href="https://github.com/BirdeeHub/nix-wrapper-modules"><code>nix-wrapper-modules</code></a> instead of imperative dotfiles, and are themed system-wide by <a href="https://github.com/nix-community/stylix"><strong>Stylix</strong></a> — from the boot splash to the TTY to every app.</p>
+<p>Both machines run <strong><a href="https://github.com/YaLTeR/niri">niri</a></strong> (a scrollable-tiling Wayland compositor) with the <strong><a href="https://github.com/noctalia-dev/noctalia-shell">Noctalia</a></strong> shell. niri, Noctalia, kitty, btop, git and fastfetch are wrapped declaratively via <a href="https://github.com/BirdeeHub/nix-wrapper-modules"><code>nix-wrapper-modules</code></a> instead of imperative dotfiles, and everything is themed by <strong><a href="https://github.com/nix-community/stylix">Stylix</a></strong> from a single per-host wallpaper — from the boot splash and login screen to the shell and every app.</p>
 <p>Shared configuration is written <strong>once</strong>: a <code>slashyos</code> base bundle pulls in everything common (system <em>and</em> home-manager level), and each host adds only its hardware, bootloader, and a handful of per-host values. Adding an app to both machines is a one-line change.</p>
 <div class="admonition info">
 <p class="admonition-title">Repository</p>
-<p>Source lives at <a href="https://gitlab.com/nixos-projects/slashyos">Gitlab</a> · NixOS 26.05 · 2 hosts</p>
+<p>Source lives at <a href="https://gitlab.com/nixos-projects/slashyos">GitLab</a> · wallpapers at <a href="https://gitlab.com/nixos-projects/wallpapers">nixos-projects/wallpapers</a> · NixOS 26.05 · 2 hosts</p>
 </div>
 <h2 id="flake-structure">Flake structure<a class="headerlink" href="#flake-structure" title="Permanent link">&para;</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>SlashyOS/
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── flake.nix                     # inputs + flake-parts entrypoint
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── modules/
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│   ├── parts.nix                 # systems, `flake.variables` option, nix fmt formatter
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── devshells/
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   │   └── devshells.nix         # `devShells` outputs (python, frontendServer)
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── features/                 # reusable modules, grouped by concern
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   │   ├── appearance/           # stylix, sddm, plymouth, fastfetch
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   │   ├── desktop/              # niri, noctalia (+ noctalia.json)
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   │   ├── system/               # base bundle, common, common-home, shell, nvf, yazi, ntfy, virtualisation
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   │   ├── pallidus/             # host-exclusive: lanzaboote, sunshine
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   │   └── theseus/              # host-exclusive: grub
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   └── hosts/
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│       ├── pallidus/             # 🖥️ AMD desktop
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│       │   ├── default.nix       # nixosSystem definition
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│       │   ├── pallidus.nix      # host config: imports + hostname + bootloader
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│       │   ├── hardware.nix      # generated hardware scan
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│       │   ├── desktop-hardware.nix
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│       │   ├── home.nix          # host-only home-manager extras
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│       │   └── variables.nix     # this host&#39;s values
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│       └── theseus/              # 💻 Framework AMD laptop
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│           ├── default.nix
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│           ├── theseus.nix
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│           ├── hardware.nix
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│           ├── laptop-hardware.nix
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│           ├── home.nix
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│           └── variables.nix
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>└── config/
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    ├── Wallpapers/               # wallpaper collection (+ greyscale/)
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    └── fastfetch/image/          # fastfetch logos
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── .gitlab-ci.yml                # CI: `nix flake check` + formatting on every push
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── modules/
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│   ├── parts.nix                 # systems, `flake.variables` option, nix fmt formatter
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│   ├── checks.nix                # flake checks: deadnix, statix
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>│   ├── devshells/
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   │   └── devshells.nix         # `devShells` outputs (python, frontendServer, docs, zola, cisco)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   ├── features/                 # reusable modules, grouped by concern
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│   │   ├── appearance/           # stylix, ly, plymouth
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   │   ├── desktop/              # niri, noctalia (+ noctalia.json)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   │   └── system/               # base bundle, vars, common, common-home, common-hardware,
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   │                             # lockdown, shell, starship, ssh, nvf, yazi, ntfy, virtualisation
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── wrappedPrograms/          # kitty, btop, git, fastfetch
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   └── hosts/
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│       ├── pallidus/             # AMD desktop
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│       │   ├── default.nix       # nixosSystem definition
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│       │   ├── pallidus.nix      # host config: imports + `slashyos.vars` + bootloader
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│       │   ├── hardware.nix      # generated hardware scan
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│       │   ├── desktop-hardware.nix  # desktop-only hardware (LACT, NTFS)
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│       │   ├── lanzaboote.nix    # Secure Boot
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│       │   ├── sunshine.nix      # game streaming (available, not enabled)
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│       │   ├── home.nix          # host-only home-manager extras
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│       │   └── variables.nix     # this host's values
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│       └── theseus/              # Framework AMD laptop
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│           ├── default.nix
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│           ├── theseus.nix
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>│           ├── hardware.nix
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>│           ├── laptop-hardware.nix   # laptop-only hardware (fans, fingerprint, power)
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│           ├── grub.nix          # GRUB theme
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>│           ├── home.nix
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>│           └── variables.nix
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>└── config/
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    ├── ssh/                      # public keys per host
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    ├── banner.svg                # README banner
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    └── pfp.png                   # profile picture (Noctalia)
 </span></code></pre></div>
 <p>Anything under <code>modules/</code> is auto-imported regardless of subfolder — the folders are purely for humans. A module only becomes active on a host when that host's config imports it by name.</p>
 <h2 id="module-layers">Module layers<a class="headerlink" href="#module-layers" title="Permanent link">&para;</a></h2>
-<p>Deduplication works in three layers:</p>
+<p>Deduplication works in layers:</p>
 <table>
 <thead>
 <tr>
@@ -812,21 +1291,26 @@
 <tr>
 <td><strong>Base bundle</strong></td>
 <td><code>slashyos</code> (<code>features/system/default.nix</code>)</td>
-<td>Imports everything every machine gets: <code>common</code>, <code>commonHome</code>, niri, sddm, stylix, shell, fastfetch, plymouth, ntfy, nvf, yazi, virtualisation</td>
+<td>Imports everything every machine gets: <code>vars</code>, <code>commonHardware</code>, <code>common</code>, <code>commonHome</code>, kitty, btop, git, ssh, niri, ly, stylix, lockdown, shell, starship, fastfetch, plymouth, ntfy, nvf, yazi, virtualisation</td>
+</tr>
+<tr>
+<td><strong>Shared hardware</strong></td>
+<td><code>commonHardware</code></td>
+<td>Both machines are AMD: firmware, microcode, amdgpu in initrd, <code>amd_pstate</code>, latest kernel, graphics (+32-bit), Bluetooth, Wooting, zram, fstrim, fwupd</td>
 </tr>
 <tr>
 <td><strong>Shared system</strong></td>
 <td><code>common</code></td>
-<td>NixOS-level config both hosts share: nix settings, locale, pipewire, portals, Steam, users, firewall, …</td>
+<td>NixOS-level config both hosts share: nix settings, locale, keyboard, pipewire, portals, Steam, Thunar, LocalSend, Tailscale, printing, users</td>
 </tr>
 <tr>
 <td><strong>Shared home</strong></td>
 <td><code>commonHome</code></td>
-<td>Home-manager config both hosts share: user dirs, packages, kitty, VSCodium, git, btop, mangohud</td>
+<td>Home-manager config both hosts share: user dirs, packages, Flatpaks, Zen Browser, VSCodium, Obsidian</td>
 </tr>
 </tbody>
 </table>
-<p>A host file then reads as <em>"the OS, plus this hardware, plus this bootloader"</em>:</p>
+<p>A host file then reads as <em>"the OS, plus this hardware, plus this bootloader"</em>, and hands its values to the shared modules with one line:</p>
 <div class="language-nix highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># modules/hosts/theseus/theseus.nix</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  self<span class="o">.</span>nixosModules<span class="o">.</span>slashyos
@@ -835,41 +1319,43 @@
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  self<span class="o">.</span>nixosModules<span class="o">.</span>laptopHardware
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  self<span class="o">.</span>nixosModules<span class="o">.</span>grub
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">];</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>slashyos<span class="o">.</span><span class="ss">vars</span> <span class="o">=</span> self<span class="o">.</span>variables<span class="o">.</span>theseus<span class="p">;</span>
 </span></code></pre></div>
 <p><strong>Where does a change go?</strong></p>
 <ul>
-<li>App / setting for <strong>both machines</strong> → <code>common.nix</code> (system) or <code>common-home.nix</code> (user)</li>
+<li>App / setting for <strong>both machines</strong> → <code>common.nix</code> (system) or <code>common-home.nix</code> (user); hardware for both → <code>common-hardware.nix</code></li>
 <li>App for <strong>one machine</strong> → that host's <code>home.nix</code></li>
 <li>New feature for both → new file under <code>features/</code>, add one line to the <code>slashyos</code> bundle</li>
-<li>New machine → copy the closest host folder (~5 short files) — see <a href="#usage">Usage</a></li>
+<li>New machine → copy the closest host folder — see <a href="#usage">Usage</a></li>
 </ul>
 <h2 id="tags">Tags<a class="headerlink" href="#tags" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th style="text-align: center;">Tag</th>
+<th>Tag</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;">🟢</td>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span></td>
 <td>Enabled / active</td>
 </tr>
 <tr>
-<td style="text-align: center;">🛠️</td>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span></td>
 <td>Declaratively wrapped via <code>nix-wrapper-modules</code></td>
 </tr>
 <tr>
-<td style="text-align: center;">🔐</td>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></td>
 <td>Security-related (Secure Boot, etc.)</td>
 </tr>
 <tr>
-<td style="text-align: center;">🖥️</td>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span></td>
 <td>Desktop-only (<code>pallidus</code>)</td>
 </tr>
 <tr>
-<td style="text-align: center;">💻</td>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zM20.054 15.987H3.946"/></svg></span></td>
 <td>Laptop-only (<code>theseus</code>)</td>
 </tr>
 </tbody>
@@ -879,56 +1365,61 @@
 <thead>
 <tr>
 <th>Host</th>
-<th style="text-align: center;">Platform</th>
+<th>Platform</th>
 <th>Machine</th>
 <th>Bootloader</th>
-<th style="text-align: center;">Keyboard</th>
+<th>Keyboard</th>
 <th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>pallidus</code></td>
-<td style="text-align: center;"><code>x86_64-linux</code></td>
-<td>🖥️ AMD desktop</td>
-<td><code>systemd-boot</code> + 🔐 Lanzaboote</td>
-<td style="text-align: center;"><code>gb,fr</code></td>
-<td>Dual-boots Windows 11</td>
+<td><code>x86_64-linux</code></td>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span> AMD desktop</td>
+<td><code>systemd-boot</code> + <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> Lanzaboote</td>
+<td><code>gb,fr</code></td>
+<td>Dual-boots Windows 11, LACT for GPU tuning</td>
 </tr>
 <tr>
 <td><code>theseus</code></td>
-<td style="text-align: center;"><code>x86_64-linux</code></td>
-<td>💻 Framework AMD (AI 300)</td>
+<td><code>x86_64-linux</code></td>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zM20.054 15.987H3.946"/></svg></span> Framework AMD (AI 300)</td>
 <td>GRUB</td>
-<td style="text-align: center;"><code>us,fr</code></td>
-<td>Tuned via <code>nixos-hardware</code>, zram, power-profiles-daemon</td>
+<td><code>us,fr</code></td>
+<td>Tuned via <code>nixos-hardware</code>, fingerprint reader, fan control, power-profiles-daemon</td>
 </tr>
 </tbody>
 </table>
 <p>Each host is a separate entry in <code>flake.nixosConfigurations</code>. You build the one matching the machine — see <a href="#usage">Usage</a>.</p>
 <h2 id="per-host-variables">Per-host variables<a class="headerlink" href="#per-host-variables" title="Permanent link">&para;</a></h2>
-<p>Values that differ between machines (hostname, wallpaper, login background, fastfetch logo, username, keyboard layout) live in each host's <code>variables.nix</code> under <code>flake.variables.&lt;host&gt;</code>:</p>
+<p>Values that differ between machines (username, hostname, SSH key, keyboard layout, wallpaper) live in each host's <code>variables.nix</code> under <code>flake.variables.&lt;host&gt;</code>:</p>
 <div class="language-nix highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># modules/hosts/theseus/variables.nix</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>flake<span class="o">.</span>variables<span class="o">.</span><span class="ss">theseus</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  <span class="ss">username</span> <span class="o">=</span> <span class="s2">&quot;dias&quot;</span><span class="p">;</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  <span class="ss">hostname</span> <span class="o">=</span> <span class="s2">&quot;theseus&quot;</span><span class="p">;</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  <span class="ss">kbLayout</span> <span class="o">=</span> <span class="s2">&quot;us,fr&quot;</span><span class="p">;</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  <span class="ss">wallpaper</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">${</span>self<span class="si">}</span><span class="s2">/config/Wallpapers/japan.png&quot;</span><span class="p">;</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  <span class="c1"># ...</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  <span class="ss">username</span> <span class="o">=</span> <span class="s2">"dias"</span><span class="p">;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  <span class="ss">hostname</span> <span class="o">=</span> <span class="s2">"theseus"</span><span class="p">;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  <span class="ss">sshKey</span> <span class="o">=</span> <span class="s2">"framework"</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  <span class="ss">kbLayout</span> <span class="o">=</span> <span class="s2">"us,fr"</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  <span class="ss">wallpaper</span> <span class="o">=</span> <span class="s2">"</span><span class="si">${</span>inputs<span class="o">.</span>wallpapers<span class="si">}</span><span class="s2">/japan.jpg"</span><span class="p">;</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">};</span>
 </span></code></pre></div>
-<p>The <code>flake.variables</code> output is declared as an option in <code>parts.nix</code>, which is what lets each host contribute its own set without collisions. Shared modules that need a host-specific value look it up by the machine's hostname:</p>
-<div class="language-nix highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="ss">image</span> <span class="o">=</span> self<span class="o">.</span>variables<span class="o">.</span><span class="si">${</span>config<span class="o">.</span>networking<span class="o">.</span>hostName<span class="si">}</span><span class="o">.</span>wallpaper<span class="p">;</span>
+<p>The <code>flake.variables</code> output is declared as an option in <code>parts.nix</code>, which is what lets each host contribute its own set without collisions. Each host then passes its set into the NixOS config through the typed <code>slashyos.vars</code> option from <code>vars.nix</code>:</p>
+<div class="language-nix highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># modules/hosts/theseus/theseus.nix</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>slashyos<span class="o">.</span><span class="ss">vars</span> <span class="o">=</span> self<span class="o">.</span>variables<span class="o">.</span>theseus<span class="p">;</span>
 </span></code></pre></div>
-<p>So a single <code>stylix.nix</code> themes both hosts, each with its own wallpaper. To add a value, add the key to every host's <code>variables.nix</code>.</p>
+<p>Shared modules read it from <code>config</code>, and <code>vars.nix</code> also sets <code>networking.hostName</code> from it:</p>
+<div class="language-nix highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="ss">image</span> <span class="o">=</span> config<span class="o">.</span>slashyos<span class="o">.</span>vars<span class="o">.</span>wallpaper<span class="p">;</span>
+</span></code></pre></div>
+<p>So a single <code>stylix.nix</code> themes both hosts, each with its own wallpaper. Because the option is typed, a missing or misspelled key fails the build with a clear error. To add a value, declare it in <code>vars.nix</code> and add it to every host's <code>variables.nix</code>.</p>
 <h2 id="desktop-environment">Desktop environment<a class="headerlink" href="#desktop-environment" title="Permanent link">&para;</a></h2>
 <h3 id="niri">niri<a class="headerlink" href="#niri" title="Permanent link">&para;</a></h3>
 <ul>
-<li>🟢🛠️ Scrollable-tiling Wayland compositor, wrapped declaratively (<code>programs.niri</code> + <code>wrapper-modules</code>).</li>
-<li><code>phinger-cursors-dark</code> cursor theme, size 32, throughout the stack.</li>
-<li>Rounded window corners (12px), blur, 8px gaps, focus ring in Stylix accent colors.</li>
-<li>Keyboard layout is per-host, <span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-shift">Shift</kbd></span> to toggle.</li>
-<li>💻 The Framework's built-in panel (<code>eDP-1</code>) runs at fractional scale <code>1.2</code>; Electron apps go native Wayland (<code>NIXOS_OZONE_WL</code>) so they stay crisp, and Steam's UI is scaled to match.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span> Scrollable-tiling Wayland compositor, wrapped declaratively (<code>programs.niri</code> + <code>wrapper-modules</code>). The base config is a flake package; each host layers its Stylix colors, cursor and keyboard layout on top.</li>
+<li>Rounded window corners (12px), background blur, 8px gaps, focus ring in Stylix colors.</li>
+<li><code>phinger-cursors-dark</code> cursor, size 32. Flat mouse acceleration.</li>
+<li>Keyboard layout is per-host, <span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-shift">Shift</kbd></span> to toggle. Workspace keys work on both QWERTY and AZERTY.</li>
+<li>Electron apps run natively on Wayland (<code>NIXOS_OZONE_WL</code>); X11 apps go through <code>xwayland-satellite</code>.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zM20.054 15.987H3.946"/></svg></span> Closing the laptop lid locks the screen.</li>
 </ul>
 <p><strong>Keybinds</strong> <em>(shared across hosts; <code>Mod</code> = <span class="keys"><kbd class="key-super">Super</kbd></span>)</em></p>
 <table>
@@ -944,8 +1435,16 @@
 <td>Toggle Noctalia launcher</td>
 </tr>
 <tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-i">I</kbd></span> / <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-w">W</kbd></span> / <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-q">Q</kbd></span></td>
+<td>Noctalia settings / wallpaper selector / session menu</td>
+</tr>
+<tr>
 <td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span></td>
 <td>Open <code>kitty</code></td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-w">W</kbd></span></td>
+<td>Open Zen Browser</td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-d">D</kbd></span></td>
@@ -956,70 +1455,132 @@
 <td>Open <code>thunar</code></td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-w">W</kbd></span></td>
-<td>Open <code>brave</code></td>
-</tr>
-<tr>
 <td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span></td>
 <td>Open <code>emote</code> (emoji picker)</td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span> / <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-s">S</kbd></span></td>
-<td>Screenshot full / region → clipboard</td>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-1">1</kbd></span> … <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-0">0</kbd></span> / <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-1">1</kbd></span> … <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-0">0</kbd></span></td>
+<td>Go to / move column to workspace</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-h">H</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-j">J</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-k">K</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-l">L</kbd></span> or arrows</td>
+<td>Move focus</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-h">H</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-j">J</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-k">K</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-l">L</kbd></span></td>
+<td>Move the window or column</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-h">H</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-j">J</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-k">K</kbd></span> <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-l">L</kbd></span></td>
+<td>Resize column width / window height</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-s">S</kbd></span></td>
+<td>Screenshot region (<span class="keys"><kbd class="key-space">Space</kbd></span> saves + copies, <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> copies)</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-s">S</kbd></span></td>
+<td>Screenshot whole screen → clipboard</td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-q">Q</kbd></span></td>
 <td>Close window</td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-e">E</kbd></span></td>
-<td>Quit niri</td>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-f">F</kbd></span> / <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-f">F</kbd></span></td>
+<td>Fullscreen / toggle floating</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-g">G</kbd></span> / <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-c">C</kbd></span> / <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-r">R</kbd></span></td>
+<td>Maximize / center / cycle preset width of column</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-tab">Tab</kbd></span></td>
+<td>Toggle overview</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-l">L</kbd></span></td>
+<td>Toggle <a href="#boot-security">lockdown mode</a></td>
 </tr>
 <tr>
 <td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-escape">Esc</kbd></span></td>
 <td>Show hotkey overlay</td>
 </tr>
 <tr>
-<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-tab">Tab</kbd></span></td>
-<td>Toggle overview</td>
+<td><span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-e">E</kbd></span></td>
+<td>Quit niri</td>
 </tr>
 </tbody>
 </table>
+<p>Media, volume and brightness keys work everywhere, including the lock screen.</p>
 <h3 id="noctalia">Noctalia<a class="headerlink" href="#noctalia" title="Permanent link">&para;</a></h3>
 <ul>
-<li>🟢🛠️ Shell / bar / launcher for niri, wrapped as a package and toggled via niri keybinds (launcher, settings, wallpaper, session menu). Themed via <code>noctalia.json</code>.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span> Shell / bar / launcher / notifications / lock screen for niri, wrapped as a package and toggled via niri keybinds.</li>
+<li>Settings come from <code>noctalia.json</code> (an export from Noctalia's settings window), with a few overrides in <code>noctalia.nix</code> so a fresh export can't undo them: colors from Stylix instead of the wallpaper, the avatar from <code>config/pfp.png</code>, and the wallpaper picker pointed at the <code>wallpapers</code> input.</li>
+<li>Colors come from Stylix through a "Stylix" color scheme written by <code>stylix.nix</code>: <code>base00</code> for the background, a 25% mix of <code>base00</code> and <code>base01</code> for boxes and cards, <code>base0D</code> as the accent. They're re-applied on every rebuild and boot.</li>
+<li>Idle handling: screen off after 10 minutes, lock after 11, suspend after 30; locks on suspend.</li>
 </ul>
 <h3 id="theming-stylix">Theming (Stylix)<a class="headerlink" href="#theming-stylix" title="Permanent link">&para;</a></h3>
 <ul>
-<li>🟢 <a href="https://github.com/nix-community/stylix"><strong>Stylix</strong></a> drives system-wide theming — colors, fonts, and icons — from each host's wallpaper (<code>polarity = "dark"</code>).</li>
-<li>Covers <strong>everything</strong>: apps, <code>btop</code>, the Plymouth boot splash, and the TTY console, so the whole boot-to-desktop journey shares one palette per host.</li>
-<li>Papirus icon theme (dark), 80% terminal/application opacity.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <strong><a href="https://github.com/nix-community/stylix">Stylix</a></strong> generates the color palette from each host's wallpaper (<code>polarity = "dark"</code>) and themes the whole system with it.</li>
+<li>Covers GTK and Qt apps, Zen Browser, the Plymouth boot splash, the TTY console and the Ly login screen. The wrapped kitty, btop and niri read their colors from Stylix too, and Noctalia gets a mapped version of the palette.</li>
+<li><code>JetBrainsMono Nerd Font</code> as the monospace font, Papirus-Dark icons, <code>phinger-cursors-dark</code> cursor, 80% terminal/application opacity.</li>
+<li>View the current palette with <code>xdg-open /etc/stylix/palette.html</code> (or <code>cat /etc/stylix/palette.json</code>).</li>
 </ul>
 <h2 id="boot-security">Boot &amp; security<a class="headerlink" href="#boot-security" title="Permanent link">&para;</a></h2>
 <p><strong>Shared</strong></p>
 <ul>
-<li>🟢 <strong>Plymouth</strong> — Stylix-generated boot splash (wallpaper-derived background, logo, spinner) with silent boot: quiet kernel params, hidden initrd logs.</li>
-<li>🟢 <strong>SDDM</strong> — Wayland session via the <code>kwin</code> compositor, <code>sddm-astronaut-theme</code> (left-aligned form, per-host greyscale background, <code>Electroharmonix</code> font).</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <strong>Plymouth</strong> — Stylix-themed boot splash with silent boot: quiet kernel params, hidden initrd logs.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <strong>Ly</strong> — TUI login manager with the <code>colormix</code> animation in Stylix colors and a big clock. Logging in unlocks GNOME Keyring; fingerprint login is disabled so the keyring always gets your password.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> <strong>SSH</strong> — GNOME Keyring is the SSH agent, so keys unlock at login. Hosts that shouldn't be public live in <code>~/.ssh/config.d/</code> on each machine, outside the repo.</li>
+<li>
+<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> <strong>Lockdown mode</strong> — <code>lockdown</code> (or <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-l">L</kbd></span>) for when you step away somewhere you don't trust. While on, it locks the screen now and after 1 minute idle, blocks newly plugged-in USB devices (<a href="https://usbguard.github.io/">USBGuard</a>; built-in devices keep working), turns off Wi-Fi and Bluetooth, mutes the mic, clears the clipboard and forgets the cached <code>sudo</code> password. Turning it off restores Wi-Fi, Bluetooth and the mic to how they were, and tells you about any USB device that was blocked (replug it to use it).</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lockdown</code></td>
+<td>Toggle</td>
+</tr>
+<tr>
+<td><code>lockdown on</code> / <code>off</code></td>
+<td>Turn on / off</td>
+</tr>
+<tr>
+<td><code>lockdown status</code></td>
+<td><code>on</code>, <code>off</code>, or <code>off (restore pending)</code> after a reboot during lockdown — <code>lockdown off</code> (or <span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-l">L</kbd></span>) puts things back</td>
+</tr>
+</tbody>
+</table>
+</li>
 </ul>
-<p><strong>pallidus</strong> 🖥️</p>
+<p><strong>pallidus</strong> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span></p>
 <ul>
-<li>🟢🔐 <a href="https://github.com/nix-community/lanzaboote"><strong>Lanzaboote</strong></a> — Secure Boot with a signed kernel/bootloader; <code>sbctl</code> included for key management (keys live on the machine, not in the repo).</li>
-<li><code>systemd-boot</code>, 5 generations kept, EFI variables writable, dedicated Windows 11 boot entry.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> <strong><a href="https://github.com/nix-community/lanzaboote">Lanzaboote</a></strong> — Secure Boot with a signed kernel/bootloader; <code>sbctl</code> included for key management (keys live on the machine, not in the repo).</li>
+<li><code>systemd-boot</code>, 5 generations kept, EFI variables writable, Windows 11 boot entry.</li>
 </ul>
-<p><strong>theseus</strong> 💻</p>
+<p><strong>theseus</strong> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zM20.054 15.987H3.946"/></svg></span></p>
 <ul>
-<li>🟢 <strong>GRUB</strong> (EFI, <code>device = nodev</code>) with the <code>grub-of-tsushima</code> theme; Stylix's GRUB target disabled so the theme applies.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <strong>GRUB</strong> (EFI, <code>device = nodev</code>) with the <code>grub-of-tsushima</code> theme; Stylix's GRUB target disabled so the theme applies.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span> <strong>Fingerprint reader</strong> (<code>fprintd</code>) for <code>sudo</code> and other PAM prompts.</li>
 </ul>
 <h2 id="shell-cli">Shell &amp; CLI<a class="headerlink" href="#shell-cli" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>fish</strong> — default shell, fastfetch greeting.</li>
-<li><strong>starship</strong> — prompt, with username/hostname disabled.</li>
+<li><strong>starship</strong> — two-line prompt in the style of <a href="https://github.com/nix-tricks/nix-prompt">nix-prompt</a>, in Stylix colors: a badge with the repo name inside git (<code>user@host</code> over SSH or as root, the hostname otherwise; the icon blinks after a failed command), the path, and a git badge with branch, state and <code>__git_ps1</code>-style markers (<code>*</code> modified, <code>+</code> staged, <code>%</code> untracked, plus commits ahead/behind).</li>
 <li><strong><a href="https://github.com/nix-community/nh">nh</a></strong> — pretty <code>nixos-rebuild</code> wrapper, pointed at the repo, with weekly auto-clean (see <a href="#maintenance">Maintenance</a>).</li>
 <li><strong>direnv + nix-direnv</strong> — per-project <a href="#dev-shells">dev shells</a> that auto-activate on <code>cd</code>.</li>
+<li><strong>zoxide</strong> — replaces <code>cd</code> with a smarter version that remembers directories. <strong>fzf</strong> — fuzzy search keybindings and completion.</li>
 <li><strong><a href="https://github.com/nix-community/comma">comma</a></strong> — <code>, anything</code> runs a nixpkgs program without installing it.</li>
-<li><strong>fastfetch</strong> — custom system-info fetch with a per-host logo (<code>kitty-direct</code>).</li>
-<li><strong>nvf</strong> — declaratively configured Neovim. <strong>yazi</strong> — terminal file manager.</li>
-<li><strong>ntfy</strong> — a user service subscribes to <a href="https://ntfy.sh">ntfy</a> and relays to desktop notifications (reads <code>~/.config/ntfy/client.yml</code>, deliberately unmanaged so credentials stay out of the repo).</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span> <strong>fastfetch</strong> — custom system-info fetch with an ASCII ringed-planet logo, <code>SlashyOS 1.0</code> as the OS, and the install's age in days.</li>
+<li><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span> <strong>git</strong> — wrapped with name, email and defaults.</li>
+<li><strong>nvf</strong> — declaratively configured Neovim (LSP, Telescope, Treesitter; Nix and Python). <strong>yazi</strong> — terminal file manager. <strong>micro</strong> — default <code>$EDITOR</code>.</li>
+<li><strong>ntfy</strong> — a user service subscribes to the <code>priority-ntfy</code> topic on the <a href="https://ntfy.sh">ntfy</a> server and relays messages to desktop notifications with a sound. The client config is generated by Nix; the access token never touches the repo — <a href="https://secretspec.dev">secretspec</a> reads it from the GNOME keyring and passes it in as <code>$NTFY_TOKEN</code>.</li>
 </ul>
 <p><strong>Aliases</strong></p>
 <table>
@@ -1038,6 +1599,18 @@
 <td><code>fu</code></td>
 <td><code>nix flake update</code> (on this flake)</td>
 </tr>
+<tr>
+<td><code>gc</code></td>
+<td><code>sudo nh clean all --keep 2 --no-gcroots</code></td>
+</tr>
+<tr>
+<td><code>lint</code></td>
+<td><code>deadnix</code> + <code>statix check</code> on the repo</td>
+</tr>
+<tr>
+<td><code>lintfix</code></td>
+<td><code>deadnix -e</code> + <code>statix fix</code>, then shows a <code>git diff --stat</code></td>
+</tr>
 </tbody>
 </table>
 <p><strong>Formatting</strong> — the flake exposes <code>nixfmt-tree</code> as its formatter; <code>nix fmt</code> from the repo root formats the whole tree.</p>
@@ -1053,30 +1626,48 @@
 <tbody>
 <tr>
 <td><code>python</code></td>
-<td>Python 3 with numpy, pandas, matplotlib, pillow, jupyter, pytest, pip/setuptools/wheel</td>
+<td>Python 3 with numpy, pandas, matplotlib, pillow, jupyter, pytest, dbus-python (need a PyPI-only package? <code>python -m venv .venv</code> in the project)</td>
 </tr>
 <tr>
 <td><code>frontendServer</code></td>
-<td>Node.js 24</td>
+<td>Node.js 24, prints the Node and npm versions on entry (frontend dev servers, React)</td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td><code>uv</code> + Python 3 for <a href="https://zensical.org">Zensical</a> (<code>uvx zensical serve</code>)</td>
+</tr>
+<tr>
+<td><code>zola</code></td>
+<td><a href="https://www.getzola.org">Zola</a> static site generator</td>
+</tr>
+<tr>
+<td><code>cisco</code></td>
+<td>Networking tools: PuTTY, minicom, <code>bind</code>, <code>tcpdump</code>, <code>nmap</code> (Wireshark is installed system-wide on <code>theseus</code>)</td>
 </tr>
 </tbody>
 </table>
-<div class="language-fish highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c"># one-off</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>nix develop ~/SlashyOS#python
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c"># per project — auto-activates on cd, and creates a GC root</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">echo</span> <span class="s2">&quot;use flake ~/SlashyOS#python&quot;</span> <span class="o">&gt;</span> .envrc <span class="o">&amp;&amp;</span> direnv allow
+<div class="language-fish highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># one-off</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>nix develop ~/SlashyOS#python
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c"># per project — auto-activates on cd, and creates a GC root</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">echo</span> <span class="s2">"use flake ~/SlashyOS#python"</span> <span class="o">&gt;</span> .envrc <span class="o">&amp;&amp;</span> direnv allow
 </span></code></pre></div>
 <h2 id="maintenance">Maintenance<a class="headerlink" href="#maintenance" title="Permanent link">&para;</a></h2>
 <p>Garbage collection is automated <strong>without ever nuking dev shells</strong>:</p>
 <ul>
 <li><code>nh clean</code> runs <strong>weekly</strong>: keeps the last 5 generations and anything newer than 3 days, and runs with <code>--no-gcroots</code> so direnv's dev-shell roots are never removed.</li>
+<li><code>gc</code> cleans by hand, down to the last 2 generations.</li>
 <li><code>nix.settings</code> sets <code>keep-outputs</code> + <code>keep-derivations</code>, so build-time dependencies of rooted shells survive GC — nothing gets re-downloaded after a clean.</li>
 <li><code>auto-optimise-store</code> hardlinks duplicate store files to claw disk back.</li>
-<li>The <a href="https://nix-community.cachix.org">nix-community cache</a> is added as an extra substituter (covers lanzaboote and friends).</li>
+<li><code>lint</code> / <code>lintfix</code> find and remove dead code (<a href="https://github.com/astro/deadnix">deadnix</a>) and anti-patterns (<a href="https://github.com/oppiliappan/statix">statix</a>).</li>
+</ul>
+<p><strong>Checks &amp; CI</strong></p>
+<ul>
+<li><code>nix flake check</code> evaluates both hosts (nothing is built) and runs the deadnix and statix checks from <code>checks.nix</code>. Run it before pushing to catch a broken config for the machine you're not on.</li>
+<li><code>.gitlab-ci.yml</code> runs the same <code>nix flake check</code>, plus a formatting check (<code>nix fmt</code> must leave no diff), on every push that touches Nix code.</li>
 </ul>
 <h2 id="applications">Applications<a class="headerlink" href="#applications" title="Permanent link">&para;</a></h2>
-<p>Shared apps live in <code>commonHome</code>; host-only extras in that host's <code>home.nix</code> (pallidus adds <code>r2modman</code> and <code>pandora-launcher</code>).</p>
+<p>Shared apps live in <code>commonHome</code> and <code>common</code>; host-only extras in that host's <code>home.nix</code>.</p>
 <table>
 <thead>
 <tr>
@@ -1086,16 +1677,24 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="https://zen-browser.app/">Zen Browser</a></td>
+<td>Browser (Firefox-based, declarative profile: containers, SearXNG search, extensions, bookmarks, wipe on close)</td>
+</tr>
+<tr>
 <td><a href="https://brave.com/">Brave</a></td>
-<td>Browser</td>
+<td>Second browser</td>
 </tr>
 <tr>
 <td><a href="https://docs.xfce.org/xfce/thunar/start">Thunar</a></td>
-<td>File manager</td>
+<td>File manager (archive and removable-drive plugins)</td>
 </tr>
 <tr>
 <td><a href="https://vscodium.com/">VSCodium</a></td>
-<td>Code editor (curated extension set)</td>
+<td>Code editor (curated extension set and formatters)</td>
+</tr>
+<tr>
+<td><a href="https://obsidian.md/">Obsidian</a></td>
+<td>Notes (vault in <code>~/Documents/Obsidian</code>)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Vencord/Vesktop">Vesktop</a></td>
@@ -1106,59 +1705,108 @@
 <td>Matrix client</td>
 </tr>
 <tr>
-<td><a href="https://proton.me/pass">Proton Pass</a></td>
-<td>Password manager</td>
-</tr>
-<tr>
-<td><a href="https://proton.me/mail">Proton Mail</a></td>
+<td><a href="https://www.thunderbird.net/">Thunderbird</a></td>
 <td>Email client</td>
 </tr>
 <tr>
-<td><a href="https://wooting.io/wootility">Wootility</a></td>
-<td>Wooting keyboard configurator</td>
+<td><a href="https://proton.me/pass">Proton Pass</a> · <a href="https://proton.me/mail">Mail</a> · <a href="https://protonvpn.com/">VPN</a></td>
+<td>Password manager, email, VPN</td>
 </tr>
 <tr>
-<td><a href="https://sw.kovidgoyal.net/kitty/">kitty</a></td>
-<td>Terminal (custom config, fade tab bar)</td>
+<td><a href="https://super-productivity.com/">Super Productivity</a></td>
+<td>To-do list and time tracking</td>
 </tr>
 <tr>
-<td><a href="https://github.com/tom-james-watson/Emote">Emote</a></td>
-<td>Emoji picker (<span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span>)</td>
+<td><a href="https://github.com/jeffvli/feishin">Feishin</a></td>
+<td>Music player</td>
 </tr>
 <tr>
 <td><a href="https://www.videolan.org/">VLC</a> · <a href="https://sr.ht/~exec64/imv/">imv</a></td>
 <td>Media / image viewing</td>
 </tr>
 <tr>
+<td><a href="https://grayjay.app/">Grayjay</a></td>
+<td>Video app (Flatpak)</td>
+</tr>
+<tr>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span> <a href="https://sw.kovidgoyal.net/kitty/">kitty</a></td>
+<td>Terminal (Stylix colors, fade tab bar)</td>
+</tr>
+<tr>
+<td><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg></span> <a href="https://github.com/aristocratos/btop">btop</a></td>
+<td>System monitor (Stylix theme)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/tom-james-watson/Emote">Emote</a></td>
+<td>Emoji picker (<span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span>)</td>
+</tr>
+<tr>
 <td><a href="https://localsend.org/">LocalSend</a></td>
 <td>LAN file sharing (firewall ports opened)</td>
 </tr>
+<tr>
+<td><a href="https://wooting.io/wootility">Wootility</a></td>
+<td>Wooting keyboard configurator</td>
+</tr>
+<tr>
+<td><a href="https://virt-manager.org/">virt-manager</a></td>
+<td>Virtual machines (libvirt + QEMU/KVM, TPM, USB redirection)</td>
+</tr>
+<tr>
+<td>Steam</td>
+<td>Gamescope session, Proton-GE, GameMode</td>
+</tr>
+<tr>
+<td><a href="https://www.beyondallreason.info/">Beyond All Reason</a></td>
+<td>RTS game</td>
+</tr>
 </tbody>
 </table>
-<p>Plus: <code>btop</code> (Stylix-themed via home-manager), <code>micro</code>, <code>git</code>, Steam (Gamescope session, Proton-GE, GameMode), MangoHud.</p>
+<p><strong>Host extras</strong></p>
+<ul>
+<li><strong>pallidus</strong> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span> — <code>r2modman</code>, Pandora Launcher.</li>
+<li><strong>theseus</strong> <span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2zM20.054 15.987H3.946"/></svg></span> — Pandora Launcher, Cisco Packet Tracer 9, ONLYOFFICE, Wireshark (the <code>wireshark</code> group lets you capture without <code>sudo</code>; <code>dialout</code> gives access to USB-to-serial adapters).</li>
+</ul>
+<p>Flatpaks are managed declaratively with <a href="https://github.com/gmodena/nix-flatpak">nix-flatpak</a>: unmanaged ones are removed, and the rest update on rebuild and weekly.</p>
 <h2 id="wallpapers">Wallpapers<a class="headerlink" href="#wallpapers" title="Permanent link">&para;</a></h2>
-<p>The wallpaper collection lives in <code>config/Wallpapers/</code>, including a <code>greyscale/</code> subset — one of which (<code>ship-greyscale.jpg</code>) is used as the SDDM login background. Each host picks its own desktop wallpaper in its <code>variables.nix</code>, and Stylix derives the whole color scheme from it — desktop, apps, boot splash, and console alike.</p>
+<p>The wallpaper collection lives in its own repo, <a href="https://gitlab.com/nixos-projects/wallpapers"><code>nixos-projects/wallpapers</code></a> (including a <code>greyscale/</code> subset), pulled in as the <code>wallpapers</code> flake input with <code>flake = false</code>. Keeping the images out of the main repo keeps clones small and stops every rebuild from copying 40 MB into the Nix store. Each host picks its own wallpaper in its <code>variables.nix</code> (<code>"${inputs.wallpapers}/japan.jpg"</code>), and Stylix derives the whole color scheme from it — desktop, apps, shell, login screen, boot splash, and console alike.</p>
+<p>Noctalia's wallpaper selector (<span class="keys"><kbd class="key-super">Super</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-w">W</kbd></span>) browses the same collection. Picking a wallpaper there changes only the picture; to change the colors as well, set <code>wallpaper</code> in <code>variables.nix</code> and rebuild.</p>
+<div class="admonition tip">
+<p class="admonition-title">Adding a wallpaper</p>
+<p>Commit it to the wallpapers repo and push, then in SlashyOS run <code>nix flake update wallpapers</code> and <code>fr</code>, and commit the updated <code>flake.lock</code>.</p>
+</div>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <p>Each machine builds its own host. From the repo root:</p>
-<div class="language-fish highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># On the machine itself — hostname is inferred:</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>fr                    <span class="c"># == nh os switch  (builds the host matching this machine)</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c"># Or be explicit about which host:</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>sudo nixos-rebuild <span class="k">switch</span> --flake .#pallidus
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>sudo nixos-rebuild <span class="k">switch</span> --flake .#theseus
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="c"># Update flake inputs:</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>fu                    <span class="c"># == nix flake update (on this flake)</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c"># Format the tree:</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>nix fmt
+<div class="language-fish highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c"># On the machine itself — hostname is inferred:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>fr                    <span class="c"># == nh os switch  (builds the host matching this machine)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c"># Or be explicit about which host:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>sudo nixos-rebuild <span class="k">switch</span> --flake .#pallidus
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>sudo nixos-rebuild <span class="k">switch</span> --flake .#theseus
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c"># Update flake inputs:</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>fu                    <span class="c"># == nix flake update (on this flake)</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c"># Format, lint and check the tree:</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>nix fmt
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>lint
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>nix flake check
 </span></code></pre></div>
 <p><strong>Build without switching</strong> (safe eval/compile check, e.g. testing the laptop's config from the desktop):</p>
-<div class="language-fish highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>nixos-rebuild build --flake .#theseus     <span class="c"># drops ./result, changes nothing</span>
+<div class="language-fish highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>nixos-rebuild build --flake .#theseus     <span class="c"># drops ./result, changes nothing</span>
 </span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Files that stay out of the repo</p>
+<p>Create these by hand on each machine:</p>
+<ul>
+<li><code>~/.ssh/config.d/*</code> — private SSH hosts (addresses, ports, users). <code>chmod 600</code> them.</li>
+<li>ntfy access token — stored in the GNOME keyring through secretspec (run <code>secretspec set NTFY_TOKEN --provider keyring</code> in <code>~/.config/ntfy</code>).</li>
+<li><code>/var/lib/sbctl</code> — Secure Boot keys (<code>pallidus</code>, created with <code>sbctl</code>).</li>
+</ul>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Adding a new host</p>
-<p>To add a machine (e.g. <code>orion</code>): copy the closest existing host folder (<code>pallidus</code> for a desktop, <code>theseus</code> for a laptop), rename its per-host module attributes (<code>&lt;old&gt;Configuration/Home/Hardware</code> → <code>&lt;new&gt;…</code>), set <code>flake.variables.&lt;new&gt;</code>, drop in the machine's real <code>hardware.nix</code>, <code>git add</code> the new files, then <code>sudo nixos-rebuild switch --flake .#&lt;new&gt;</code> on that machine. Thanks to the <code>slashyos</code> bundle, the new host file is ~20 lines.</p>
+<p>To add a machine (e.g. <code>orion</code>): copy the closest existing host folder (<code>pallidus</code> for a desktop, <code>theseus</code> for a laptop), rename its per-host module attributes (<code>&lt;old&gt;Configuration/Home/Hardware</code> → <code>&lt;new&gt;…</code>), set <code>flake.variables.&lt;new&gt;</code> and <code>slashyos.vars = self.variables.&lt;new&gt;;</code> in the host file, drop in the machine's real <code>hardware.nix</code>, <code>git add</code> the new files, then <code>sudo nixos-rebuild switch --flake .#&lt;new&gt;</code> on that machine. Thanks to the <code>slashyos</code> bundle, the new host file is ~20 lines. The bundle includes <code>commonHardware</code>, which assumes an AMD machine — for anything else, move that import into the AMD hosts.</p>
 </div>
 <h2 id="inputs-credits">Inputs &amp; credits<a class="headerlink" href="#inputs-credits" title="Permanent link">&para;</a></h2>
 <table>
@@ -1183,7 +1831,7 @@
 </tr>
 <tr>
 <td><a href="https://github.com/BirdeeHub/nix-wrapper-modules">nix-wrapper-modules</a></td>
-<td>Declarative niri &amp; Noctalia wrapping</td>
+<td>Declarative wrapping of niri, Noctalia, kitty, btop, git and fastfetch</td>
 </tr>
 <tr>
 <td><a href="https://github.com/NixOS/nixos-hardware">nixos-hardware</a></td>
@@ -1205,6 +1853,22 @@
 <td><a href="https://github.com/notashelf/nvf">nvf</a></td>
 <td>Declarative Neovim</td>
 </tr>
+<tr>
+<td><a href="https://github.com/gmodena/nix-flatpak">nix-flatpak</a></td>
+<td>Declarative Flatpaks</td>
+</tr>
+<tr>
+<td><a href="https://github.com/0xc000022070/zen-browser-flake">zen-browser-flake</a></td>
+<td>Zen Browser (not yet in nixpkgs)</td>
+</tr>
+<tr>
+<td><a href="https://nur.nix-community.org/repos/rycee/">rycee/firefox-addons</a></td>
+<td>Store-pinned browser extensions</td>
+</tr>
+<tr>
+<td><a href="https://gitlab.com/nixos-projects/wallpapers">wallpapers</a></td>
+<td>Wallpaper collection (<code>flake = false</code>)</td>
+</tr>
 </tbody>
 </table>
 
@@ -1216,12 +1880,16 @@
 
 
 
+  
+  
+
 
 
 
 
 
                 
+
               </article>
             </div>
           
@@ -1246,7 +1914,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="./.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Welcome">
+          <a href="../blog/" class="md-footer__link md-footer__link--prev" aria-label="Previous: blog.md">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -1256,11 +1924,27 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Welcome
+                blog.md
               </div>
             </div>
           </a>
         
+        
+          
+          <a href="../homelab/" class="md-footer__link md-footer__link--next" aria-label="Next: homelab.md">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                homelab.md
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
         
       </nav>
     
@@ -1268,13 +1952,7 @@
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Dias Stas
-
-    </div>
-  
-  
+  <b>Dias Stas</b> <small>&copy;<time data-year>2026</time></small>
 </div>
       
         
@@ -1288,7 +1966,7 @@
       
     
     <a href="https://github.com/ErrorNoSlash" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -1299,7 +1977,7 @@
       
     
     <a href="https://gitlab.com/ErrorN0Slash" target="_blank" rel="noopener" title="gitlab.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="m504 204.6-.7-1.8L433.6 21c-1.4-3.6-3.9-6.6-7.2-8.6-2.4-1.6-5.1-2.5-8-2.8s-5.7.1-8.4 1.1-5.1 2.7-7.1 4.8c-1.9 2.1-3.3 4.7-4.1 7.4l-47 144H161.3l-47.1-144c-.8-2.8-2.2-5.3-4.1-7.4-2-2.1-4.4-3.7-7.1-4.8-2.6-1-5.5-1.4-8.4-1.1s-5.6 1.2-8 2.8c-3.2 2-5.8 5.1-7.2 8.6L9.8 202.8l-.8 1.8c-10 26.2-11.3 55-3.5 82 7.7 26.9 24 50.7 46.4 67.6l.3.2.6.4 106 79.5c38.5 29.1 66.7 50.3 84.6 63.9 3.7 1.9 8.3 4.3 13 4.3s9.3-2.4 13-4.3c17.9-13.5 46.1-34.9 84.6-63.9l106.7-79.9.3-.3c22.4-16.9 38.7-40.6 45.6-67.5 8.6-27 7.4-55.8-2.6-82"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="m504 204.6-.7-1.8L433.6 21c-1.4-3.6-3.9-6.6-7.2-8.6-2.4-1.6-5.1-2.5-8-2.8s-5.7.1-8.4 1.1-5.1 2.7-7.1 4.8c-1.9 2.1-3.3 4.7-4.1 7.4l-47 144H161.3l-47.1-144c-.8-2.8-2.2-5.3-4.1-7.4-2-2.1-4.4-3.7-7.1-4.8-2.6-1-5.5-1.4-8.4-1.1s-5.6 1.2-8 2.8c-3.2 2-5.8 5.1-7.2 8.6L9.8 202.8l-.8 1.8c-10 26.2-11.3 55-3.5 82 7.7 26.9 24 50.7 46.4 67.6l.3.2.6.4 106 79.5c38.5 29.1 66.7 50.3 84.6 63.9 3.7 1.9 8.3 4.3 13 4.3s9.3-2.4 13-4.3c17.9-13.5 46.1-34.9 84.6-63.9l106.7-79.9.3-.3c22.4-16.9 38.7-40.6 45.6-67.5 8.6-27 7.4-55.8-2.6-82"/></svg>
     </a>
   
     
@@ -1317,7 +1995,7 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -1325,13 +2003,53 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"search":"../assets/javascripts/workers/search.b6b7e04f.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
-    
-    
-      <script src="../assets/javascripts/bundle.d7f30b55.min.js"></script>
       
-        <script src="../javascripts/extra.js"></script>
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.sections","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    <div class="cursor" data-cursor aria-hidden="true"></div><div class="rotate-notice">
+    <div class="rotate-notice-frame">
+      <div class="rotate-notice-icon" aria-hidden="true"><span></span></div>
+      <div class="rotate-notice-text">
+        <p class="rotate-notice-prompt">dias@docs:~$ rotate<span class="caret"></span></p>
+        <p class="rotate-notice-title">turn your phone upright</p>
+        <p class="rotate-notice-hint">[ this site is made for portrait ]</p>
+      </div>
+    </div>
+  </div>
+  
+      <script src="../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../javascripts/helpers.js"></script>
+      
+        <script src="../javascripts/preloader.js"></script>
+      
+        <script src="../javascripts/cursor.js"></script>
+      
+        <script src="../javascripts/themeReveal.js"></script>
+      
+        <script src="../javascripts/theme.js"></script>
+      
+        <script src="../javascripts/search.js"></script>
+      
+        <script src="../javascripts/docs.js"></script>
+      
+        <script src="../javascripts/outline.js"></script>
+      
+        <script src="../javascripts/dotTabs.js"></script>
+      
+        <script src="../javascripts/textRoll.js"></script>
+      
+        <script src="../javascripts/directionFill.js"></script>
+      
+        <script src="../javascripts/copy.js"></script>
+      
+        <script src="../javascripts/mailHint.js"></script>
       
     
+
   </body>
 </html>

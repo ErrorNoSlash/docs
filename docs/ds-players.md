@@ -1,3 +1,8 @@
+---
+share: Player cheatsheet
+description: "Every command and mod for players on DS Network."
+---
+
 # Player cheatsheet
 
 Everything you can do on [DS Network](ds-network.md). Type commands in chat; Java and Bedrock both work.

@@ -1,3 +1,8 @@
+---
+share: Contact
+description: "How my link page is built in plain HTML, CSS and JavaScript."
+---
+
 # Contact
 
 My link-in-bio page at **[contact.errornoslash.be](https://contact.errornoslash.be)**: every way to reach me, in one place. Like the [personal website](personal-website.md) it's **plain HTML, CSS and JavaScript** with **no build step**, in the same black-and-white brutalist style, plus a small **terminal** to browse the links by typing.

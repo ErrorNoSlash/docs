@@ -1,3 +1,8 @@
+---
+share: SlashyOS
+description: "My NixOS configuration for a desktop and a laptop, from one flake."
+---
+
 # SlashyOS
 
 A personal, **multi-host** NixOS configuration spanning an AMD desktop and a Framework laptop. It's built with [`flake-parts`](https://flake.parts/) and [`import-tree`](https://github.com/vic/import-tree), so every `.nix` file under `modules/` is auto-imported — no manual wiring, just drop a file in and it's part of the flake.

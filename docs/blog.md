@@ -1,3 +1,8 @@
+---
+share: Blog
+description: "How my blog is built with Zola and the Terminus theme."
+---
+
 # Blog
 
 My blog at **[blog.errornoslash.be](https://blog.errornoslash.be)**, where I write about the projects I make. It's built with **[Zola](https://www.getzola.org)**, a static site generator that is one binary with no runtime, on top of the **[Terminus](https://github.com/ebkalderon/terminus)** theme with my own colours and fonts layered over it. Posts are **Markdown**, written in my editor or in **Pages CMS**, and every push to `main` goes live through **GitHub Actions**.
