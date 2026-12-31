@@ -112,6 +112,8 @@ zensical serve
 │   │   ├── theme.js           # the theme button, its icon turns from a sun into a moon
 │   │   ├── helpers.js, themeReveal.js, copy.js  # the same files as on my other sites
 │   │   ├── outline.js         # the menu as a file tree with an arrow (left)
+│   │   ├── readPercent.js     # its title says how much you have read
+│   │   ├── menuMorph.js       # a menu that grows out of its button (shared with the blog)
 │   │   ├── dotTabs.js         # the dot in "on this page" (right)
 │   │   ├── search.js          # the search panel in the site's look
 │   │   └── docs.js            # the footer year and the file name in "on this page"

@@ -587,7 +587,7 @@ html:not([data-theme="light"]) .theme-mark {
     color: var(--md-default-fg-color--light);
 }
 
-/* with the outline: the title turns into how far you've read (outline.js) */
+/* with the outline: the title turns into how far you've read (readPercent.js) */
 .md-nav--primary > .md-nav__list.has-title::before {
     content: none;
 }
@@ -615,34 +615,8 @@ html:not([data-theme="light"]) .theme-mark {
         font-variant-numeric: tabular-nums;
     }
 
-    & button {
-        display: block;
-        height: 1.5rem;
-        color: inherit;
-        font: inherit;
-        cursor: pointer;
-
-        &:is(:hover, :focus-visible) {
-            color: var(--foreground);
-        }
-    }
-
     &.is-reading > span {
         transform: translateY(-50%);
-    }
-}
-
-/* while you read the sections of the page stand in the menu, a press on the title brings the pages back */
-.outline-section,
-.is-sections > .md-nav__item:not(.outline-section) {
-    display: none;
-}
-
-.is-sections > .outline-section {
-    display: block;
-
-    &.is-part > .md-nav__link {
-        padding-left: 1.85rem;
     }
 }
 

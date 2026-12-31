@@ -2,6 +2,23 @@
 const growTime = 380;
 const shrinkTime = 240;
 
+// every row you see, once
+function menuRows(panel) {
+    return [...panel.querySelectorAll("a, label, .md-nav__title, .outline-title")].filter(function (row) { return row.offsetWidth && !row.parentElement.closest("a, label"); });
+}
+
+// rows come in one after the other, the line beside them grows along
+function bringRows(rows, line) {
+    const step = Math.min(26, 340 / rows.length), time = 280, delay = 110;
+    rows.forEach(function (row, index) {
+        row.animate([{ opacity: 0, transform: "translate(-0.6rem, 0.4rem)" }, { opacity: 1, transform: "none" }], { duration: time, delay: delay + index * step, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" });
+    });
+    if (!line) return;
+    // its box is empty and stands under the list, the line hangs out above it
+    const height = line.parentElement.offsetHeight + "px";
+    line.animate([{ clipPath: `inset(-${height} -3rem ${height} -3rem)` }, { clipPath: `inset(-${height} -3rem 0px -3rem)` }], { duration: time + rows.length * step, delay: delay, easing: "ease-out", fill: "backwards" });
+}
+
 // one thing that opens: its button and its panel
 function makeGrowing(button, panel) {
     const frame = document.createElement("div");
@@ -44,26 +61,12 @@ function makeGrowing(button, panel) {
         });
     }
 
-    // the rows come in one after the other, the line beside them grows along
-    function showRows() {
-        const rows = [...panel.querySelectorAll("a, label, .md-nav__title, .outline-title")].filter(function (row) { return row.offsetWidth && !row.parentElement.closest("a, label"); });
-        const step = Math.min(26, 340 / rows.length), easing = "cubic-bezier(0.2, 0.8, 0.2, 1)";
-        rows.forEach(function (row, index) {
-            row.animate([{ opacity: 0, transform: "translate(-0.6rem, 0.4rem)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: 110 + index * step, easing: easing, fill: "backwards" });
-        });
-        const line = panel.querySelector(".outline-lines-box");
-        if (!line) return;
-        // its box is empty and stands under the list, the line hangs out above it
-        const height = line.parentElement.offsetHeight + "px";
-        line.animate([{ clipPath: `inset(-${height} -3rem ${height} -3rem)` }, { clipPath: `inset(-${height} -3rem 0px -3rem)` }], { duration: 280 + rows.length * step, delay: 120, easing: "ease-out", fill: "backwards" });
-    }
-
     return {
         open: function () {
             panel.classList.add("is-growing");
             if (!button.getBoundingClientRect().width) return panel.classList.remove("is-growing");
             move(panel, 1, function () { panel.classList.remove("is-growing"); });
-            showRows();
+            bringRows(menuRows(panel), panel.querySelector(".outline-lines-box"));
         },
         // shown: what shrinks, the panel itself or a copy of it
         close: function (shown = panel) {

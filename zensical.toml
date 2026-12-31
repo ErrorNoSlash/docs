@@ -55,6 +55,7 @@ extra_javascript = [
   "javascripts/search.js",
   "javascripts/docs.js",
   "javascripts/outline.js",
+  "javascripts/readPercent.js",
   "javascripts/dotTabs.js",
   "javascripts/textRoll.js",
   "javascripts/hoverFill.js",
