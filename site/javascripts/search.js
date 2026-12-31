@@ -38,6 +38,11 @@ const searchLook = `
         transform: none !important;
     }
 
+    /* the shut filters keep a pixel, the row needs it */
+    dialog > div:last-child > div:first-child {
+        margin-right: -1px;
+    }
+
     /* the row: the button and the field are drawn by the goo */
     .goo-row {
         position: relative;
@@ -52,7 +57,7 @@ const searchLook = `
     .goo {
         position: absolute;
         top: 50%;
-        right: calc(var(--goo-size) / 2);
+        right: calc(var(--goo-size) / 2 - 1px);
         width: 1px;
         height: 1px;
         overflow: visible;
@@ -197,9 +202,10 @@ function makeSearchGoo(root) {
         lens.style.transform = `translateX(${(travel * (1 - part)).toFixed(2)}px)`;
         input.style.opacity = filter.style.opacity = shown;
         panel.style.setProperty("--shown", shown);
-        // the button of the page is away while the drop is there
-        document.documentElement.classList.toggle("search-open", dialog.open || part > 0.02);
-        if (part <= 0.02) dialog.classList.remove("is-closing");
+        // the button of the page is away until the drop lies exactly on it
+        const isHome = Math.abs(travel * part) < 0.4;
+        document.documentElement.classList.toggle("search-open", dialog.open || !isHome);
+        if (isHome) dialog.classList.remove("is-closing");
     });
 
     // over the button of the page, as wide as there is room for
