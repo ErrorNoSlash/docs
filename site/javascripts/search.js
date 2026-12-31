@@ -1,22 +1,22 @@
 /*the look of the search panel, put inside the shadow root of zensical*/
 const searchLook = `
-    // the site's own cursor in here too
+    /* the site's own cursor in here too */
     *:not(input) {
         cursor: var(--site-cursor, auto) !important;
     }
 
-    // the sizes and font of the panel
+    /* the sizes and font of the panel */
     dialog[aria-label="Search"] {
         --font-family: var(--font-display);
         --border-radius-2: 0;
     }
 
-    // the panel stands where the search button of the page is, its size comes from placePanel
+    /* the panel stands where the search button of the page is, its size comes from placePanel */
     dialog {
         transition-duration: 1.2s !important;
     }
 
-    // a browser may take a closed window away at once (firefox does), it stays until the drop is a button again
+    /* a browser may take a closed window away at once (firefox does), it stays until the drop is a button again */
     dialog.is-closing {
         display: flex !important;
         pointer-events: none !important;
@@ -38,7 +38,7 @@ const searchLook = `
         transform: none !important;
     }
 
-    // the row: the button and the field are drawn by the goo
+    /* the row: the button and the field are drawn by the goo */
     .goo-row {
         position: relative;
         flex: none;
@@ -48,7 +48,7 @@ const searchLook = `
         border: 0 !important;
     }
 
-    // the drop that pulls apart into a button and the field (goo.js)
+    /* the drop that pulls apart into a button and the field (goo.js) */
     .goo {
         position: absolute;
         top: 50%;
@@ -78,14 +78,14 @@ const searchLook = `
         display: none;
     }
 
-    // the same icon as in the button of the page
+    /* the same icon as in the button of the page */
     .goo-row > button svg {
         width: calc(var(--goo-size) / 2);
         height: calc(var(--goo-size) / 2);
         opacity: 1;
     }
 
-    // the filter stands in the end of the field
+    /* the filter stands in the end of the field */
     .goo-row > button:last-child {
         position: absolute !important;
         right: 4px;
@@ -97,7 +97,7 @@ const searchLook = `
         padding: 0 calc(var(--goo-size) + 4px) 0 calc(var(--goo-size) * 0.4) !important;
     }
 
-    // the results drop down under it, once there is something to look for
+    /* the results drop down under it, once there is something to look for */
     .goo-row + div {
         margin-top: 12px;
         border: var(--line-width) solid var(--line-color);
@@ -110,71 +110,71 @@ const searchLook = `
         display: none;
     }
 
-    // the filters, next to the results
+    /* the filters, next to the results */
     dialog > div:last-child > div:last-child {
         margin-top: calc(var(--goo-size) + 12px);
     }
 
-    // what you type: mono, like a prompt
+    /* what you type: mono, like a prompt */
     input {
         font-family: var(--font-mono);
         font-size: 15px;
         letter-spacing: 0;
     }
 
-    // the close and filter buttons: square, like the cells around them
+    /* the close and filter buttons: square, like the cells around them */
     button {
         border-radius: 0;
     }
 
-    // "5 results": small mono capitals, like the labels on the page
+    /* "5 results": small mono capitals, like the labels on the page */
     [role="status"] {
         font: 700 11px var(--font-mono);
         letter-spacing: 0.08em;
         text-transform: uppercase;
     }
 
-    // a result: a square row
+    /* a result: a square row */
     [role="option"],
     [role="option"]::before {
         border-radius: 0;
     }
 
-    // the picked result: the thin line in the text colour, no fill
+    /* the picked result: the thin line in the text colour, no fill */
     [role="option"][aria-selected="true"],
     [role="option"]:hover {
         box-shadow: inset 0 0 0 var(--line-width) var(--foreground);
     }
 
-    // the fill the panel puts behind the picked result: gone, the line says it
+    /* the fill the panel puts behind the picked result: gone, the line says it */
     [role="option"]::before {
         opacity: 0 !important;
     }
 
-    // a result's title: heavy, like the headings
+    /* a result's title: heavy, like the headings */
     [role="option"] h2 {
         font-weight: 800;
     }
 
-    // where a result is: small mono, like the breadcrumbs
+    /* where a result is: small mono, like the breadcrumbs */
     [role="option"] menu {
         font-family: var(--font-mono);
         text-transform: lowercase;
     }
 
-    // the words you searched for: the text colour with a thin line under them
+    /* the words you searched for: the text colour with a thin line under them */
     mark {
         color: var(--foreground);
         font-weight: 600;
     }
 
-    // that line: as thin as the site's
+    /* that line: as thin as the site's */
     u {
         text-decoration-thickness: var(--line-width);
         text-underline-offset: 0.2em;
     }
 
-    // code in a result: a square chip, like in the text
+    /* code in a result: a square chip, like in the text */
     code {
         border-radius: 0;
         font-family: var(--font-mono);
@@ -192,7 +192,8 @@ function makeSearchGoo(root) {
     row.insertAdjacentHTML("afterbegin", '<svg class="goo" aria-hidden="true"><path/></svg>');
 
     const goo = makeGoo([row.querySelector(".goo path")], { size: size, corner: size / 2, gap: gap, left: -300, right: 0 }, function (part) {
-        const shown = clamp((part - 0.72) / 0.26);
+        // the word shows once the icon is past it
+        const shown = 1 - clamp(travel * (1 - part) / 30);
         lens.style.transform = `translateX(${(travel * (1 - part)).toFixed(2)}px)`;
         input.style.opacity = filter.style.opacity = shown;
         panel.style.setProperty("--shown", shown);
