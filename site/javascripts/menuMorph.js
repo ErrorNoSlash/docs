@@ -52,7 +52,10 @@ function makeGrowing(button, panel) {
             row.animate([{ opacity: 0, transform: "translate(-0.6rem, 0.4rem)" }, { opacity: 1, transform: "none" }], { duration: 280, delay: 110 + index * step, easing: easing, fill: "backwards" });
         });
         const line = panel.querySelector(".outline-lines-box");
-        if (line) line.animate([{ clipPath: "inset(0 -2rem 100% -2rem)" }, { clipPath: "inset(0 -2rem 0 -2rem)" }], { duration: 280 + rows.length * step, delay: 120, easing: "ease-out", fill: "backwards" });
+        if (!line) return;
+        // its box is empty and stands under the list, the line hangs out above it
+        const height = line.parentElement.offsetHeight + "px";
+        line.animate([{ clipPath: `inset(-${height} -3rem ${height} -3rem)` }, { clipPath: `inset(-${height} -3rem 0px -3rem)` }], { duration: 280 + rows.length * step, delay: 120, easing: "ease-out", fill: "backwards" });
     }
 
     return {

@@ -751,6 +751,7 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
     padding: 0;
     border: var(--line-width) solid var(--line-color);
     background: color-mix(in srgb, var(--background) var(--cover, 0%), transparent);
+    box-shadow: 0.15rem 0.15rem 0 var(--line-color);
     overflow: hidden;
     pointer-events: none;
 }
