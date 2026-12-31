@@ -1,4 +1,4 @@
-/*a menu grows out of its button and shrinks back into it, like the menu of the portfolio (shared by the docs and the blog)*/
+/*a menu grows out of its button and shrinks back into it, the same in the docs and the blog*/
 const growTime = 380;
 const shrinkTime = 240;
 

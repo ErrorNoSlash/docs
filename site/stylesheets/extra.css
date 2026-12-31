@@ -502,7 +502,7 @@ html:not([data-theme="light"]) .theme-mark {
 }
 
 /* the ¶ next to a heading, the copy buttons and the welcome cards: no line */
-.md-typeset :is(.headerlink, .md-clipboard),
+.md-typeset .headerlink,
 .md-typeset .grid.cards a {
     text-decoration: none;
 }
