@@ -31,7 +31,7 @@
 {#- the covers come first, so nothing shows before them -#}
 {% block header %}
   <div class="cover-number" id="cover-number" aria-hidden="true"><span>0</span><i>%</i></div>
-  <canvas class="cover" id="cover" aria-hidden="true"></canvas>
+  <div class="cover" aria-hidden="true"></div>
 
   {{ super() }}
 {% endblock %}

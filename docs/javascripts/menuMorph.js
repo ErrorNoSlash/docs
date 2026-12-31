@@ -102,7 +102,7 @@ const drawerToggle = document.querySelector("#__drawer"), headingsToggle = docum
 if (drawerToggle) followMenu(document.querySelector('[data-md-component="drawer"]'), document.querySelector(".md-sidebar--primary"), drawerToggle, "", function () { return drawerToggle.checked; });
 if (headingsToggle) followMenu(document.querySelector(".md-sidebar-button"), document.querySelector(".md-sidebar--secondary .md-sidebar__inner"), headingsToggle, "", function () { return headingsToggle.checked; });
 
-// the blog: the menu on phones is a popover, it is gone at once when it closes, so a copy shrinks
+// a closed popover is gone at once, so a copy shrinks (blog)
 const blogMenu = document.querySelector("#nav-menu");
 if (blogMenu && blogMenu.showPopover) {
     const growing = makeGrowing(document.querySelector(".main-menu-dropdown-button"), blogMenu);

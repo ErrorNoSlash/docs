@@ -11,12 +11,12 @@ const searchLook = `
         --border-radius-2: 0;
     }
 
-    /* the panel stands where the search button of the page is, its size comes from placePanel */
+    /* the panel stands on the search button, placePanel gives its size */
     dialog {
         transition-duration: 1.2s !important;
     }
 
-    /* a browser may take a closed window away at once (firefox does), it stays until the drop is a button again */
+    /* firefox removes a closed window at once, it stays until the drop is a button again */
     dialog.is-closing {
         display: flex !important;
         pointer-events: none !important;
@@ -186,7 +186,7 @@ const searchLook = `
     }
 `;
 
-// the round search button of the page is a drop that pulls apart into a button and the field
+// the search button is a drop that pulls apart into a button and the field
 function makeSearchGoo(root) {
     const dialog = root.querySelector('dialog[aria-label="Search"]');
     const panel = dialog.lastElementChild, input = dialog.querySelector("input");

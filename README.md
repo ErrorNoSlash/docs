@@ -107,7 +107,9 @@ zensical serve
 │   ├── ds-network.md          # the Minecraft network
 │   ├── stylesheets/extra.css  # the look of my other sites on zensical's layout
 │   ├── javascripts/
-│   │   ├── preloader.js       # the blog's preloader
+│   │   ├── pageCover.js       # the cover over a page and how it moves (shared)
+│   │   ├── loading.js         # how a preloader counts (shared)
+│   │   ├── preloader.js       # the tiles (shared)
 │   │   ├── cursor.js          # the blog's cursor
 │   │   ├── theme.js           # the theme button, its icon turns from a sun into a moon
 │   │   ├── helpers.js, themeReveal.js, copy.js  # the same files as on my other sites

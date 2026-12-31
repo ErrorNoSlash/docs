@@ -40,11 +40,25 @@
     --font-text: var(--font-display);
     --background: #040507;
     --foreground: #ececec;
+    --scheme: dark;
+    color-scheme: var(--scheme);
 }
 
 :root[data-theme="light"] {
+    --scheme: light;
     --background: #e4e4e4;
     --foreground: #1a1a1a;
+}
+
+/* or a dark page fills the see-through frames of browser add-ons with white */
+:root > * {
+    color-scheme: only light;
+}
+
+input,
+.md-typeset pre > code,
+.md-typeset__scrollwrap {
+    color-scheme: var(--scheme);
 }
 
 /* COLOURS */
@@ -318,13 +332,13 @@ html:not([data-theme="light"]) .theme-mark {
     font-weight: 700;
     text-transform: lowercase;
 
-    /* the command before it, inside the name's box so a narrow screen cuts it off with "…" too */
+    /* the command before it, cut off with "…" on a narrow screen */
     & .md-ellipsis::before {
         content: "dias@docs:~$ less";
     }
 }
 
-/* the theme button: a round button with the text colour's line, one of the few round things */
+/* the theme button */
 [data-md-component="palette"] label.md-icon:not([hidden]) {
     display: grid;
     place-items: center;
@@ -343,7 +357,7 @@ html:not([data-theme="light"]) .theme-mark {
     height: 0.85rem;
 }
 
-/* the search: a round button, a press pulls it apart into a button and a field (search.js) */
+/* the search: a press pulls it apart into a button and a field (search.js) */
 .md-header .md-search__button.md-search__button {
     display: grid;
     place-items: center;
@@ -457,7 +471,7 @@ html:not([data-theme="light"]) .theme-mark {
     color: var(--foreground);
 }
 
-/* the page title: the heaviest archivo, in capitals, like the big titles on the other sites */
+/* the page title, like the big titles on the other sites */
 .md-typeset h1 {
     font-weight: 900;
     text-transform: uppercase;
@@ -1267,7 +1281,7 @@ html .md-footer-meta.md-typeset .md-social__link:hover:not(:focus-visible) {
     }
 }
 
-/* PHONE ON ITS SIDE: asks to turn it upright, never on a computer or with the keyboard open */
+/* PHONE ON ITS SIDE: asks to turn it upright */
 .rotate-notice {
     display: none;
     position: fixed;
@@ -1501,18 +1515,12 @@ body .md-typeset .md-button {
     }
 }
 
-/* PRELOADER: covers the page until the script takes over */
+/* PRELOADER: tiles that fill in and shrink away (preloader.js) */
 .cover {
     position: fixed;
     inset: 0;
     z-index: 1110;
-    width: 100%;
-    height: 100%;
     visibility: hidden;
-}
-
-.cover.is-covering {
-    visibility: visible;
 }
 
 .is-loading .cover {
@@ -1527,14 +1535,30 @@ body .md-typeset .md-button {
     }
 }
 
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 1110;
+    overflow: hidden;
+    background: var(--background);
+
+    &.is-leaving {
+        background: none;
+    }
+
+    & > div {
+        position: absolute;
+        background: var(--foreground);
+        opacity: 0;
+        will-change: transform, opacity;
+    }
+}
+
 /* the count of the preloader */
 .cover-number {
     position: fixed;
     inset: 0;
     z-index: 1111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: #fff;
     mix-blend-mode: difference;
     opacity: 0;
@@ -1547,19 +1571,29 @@ body .md-typeset .md-button {
     transition:
         opacity 160ms ease,
         visibility 0s 160ms;
-}
 
-.cover-number.is-counting {
-    opacity: 1;
-    visibility: visible;
-    transition: none;
-}
+    &.is-counting {
+        opacity: 1;
+        visibility: visible;
+        transition: none;
+    }
 
-.cover-number i {
-    margin-left: 0.3em;
-    transform: translateY(-1.35em);
-    font: 700 0.2em/1 var(--font-mono);
-    letter-spacing: 0;
+    /* one for every step, they flip (loading.js) */
+    & > div {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+    }
+
+    & i {
+        margin-left: 0.3em;
+        transform: translateY(-1.35em);
+        font: 700 0.2em/1 var(--font-mono);
+        letter-spacing: 0;
+    }
 }
 
 /* CURSOR: a small dot, the thin edge keeps it visible on light boxes */
@@ -1612,7 +1646,7 @@ body .md-typeset .md-button {
     }
 }
 
-/* a heading you jump to stops under the top bar, also before the page knows it is the target */
+/* a heading you jump to stops under the top bar */
 .md-typeset :is(h1, h2, h3, h4, h5, h6)[id] {
     scroll-margin-top: 72px;
 }
