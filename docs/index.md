@@ -65,4 +65,4 @@ Every project gets its own section here, with the repository README staying as a
 
 ## About this site
 
-Built with [Zensical](https://zensical.org) and deployed to GitHub Pages via GitHub Actions. The site itself is a project too — its source lives in the [docs repository](https://github.com/errornoslash/docs).
+Built with [Zensical](https://zensical.org) and deployed to GitHub Pages via GitHub Actions, in English and [Dutch](/nl/). The site itself is a project too — its source lives in the [docs repository](https://github.com/errornoslash/docs).

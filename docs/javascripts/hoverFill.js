@@ -1,5 +1,5 @@
 /*colour fills what the mouse points at, from the side the mouse comes in*/
-const fillSquares = ".md-search__button, .md-typeset .grid.cards > ul > li, .md-typeset .md-button, .md-top, .md-social__link";
+const fillSquares = ".md-search__button, .lang-toggle, .md-typeset .grid.cards > ul > li, .md-typeset .md-button, .md-top, .md-social__link";
 const fillTime = 340;
 const fillEase = "cubic-bezier(0.65, 0, 0.35, 1)";
 

@@ -339,6 +339,17 @@ html:not([data-theme="light"]) .theme-mark {
     .md-header__title {
         margin-inline: 0.2rem;
     }
+
+    /* the buttons closer together */
+    .md-header .lang-toggle.lang-toggle,
+    [data-md-component="palette"] label.md-icon:not([hidden]) {
+        margin-inline: 0 0.15rem;
+    }
+
+    /* the longest title on one line */
+    .md-typeset h1 {
+        font-size: 1.3rem;
+    }
 }
 
 /* the name of the page, once you scroll */
@@ -365,6 +376,21 @@ html:not([data-theme="light"]) .theme-mark {
     border: var(--line-width) solid var(--foreground);
     border-radius: 50%;
     overflow: hidden;
+}
+
+/* the other language, as round as the theme button */
+.md-header__button.lang-toggle {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin: 0 0.4rem 0 0;
+    padding: 0;
+    border: var(--line-width) solid var(--foreground);
+    border-radius: 50%;
+    font: 700 0.6rem / 1 var(--font-mono);
+    opacity: 1;
 }
 
 /* its icon a little smaller, so it sits inside the ring */
@@ -1481,7 +1507,7 @@ body[data-md-color-scheme="default"] .md-logo img {
 }
 
 /* a press pushes a button in a little */
-body :is(.md-typeset .md-button, .md-footer .md-social__link, .md-search__button, [data-md-component="palette"] label.md-icon) {
+body :is(.md-typeset .md-button, .md-footer .md-social__link, .md-search__button, .lang-toggle, [data-md-component="palette"] label.md-icon) {
     transition: background-color 0.15s, color 0.15s, scale 0.15s var(--ease-out);
 
     &:active {

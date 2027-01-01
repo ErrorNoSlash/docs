@@ -6,7 +6,7 @@ const searchLook = `
     }
 
     /* the sizes and font of the panel */
-    dialog[aria-label="Search"] {
+    dialog[aria-modal="true"] {
         --font-family: var(--font-display);
         --border-radius-2: 0;
     }
@@ -188,7 +188,7 @@ const searchLook = `
 
 // the search button is a drop that pulls apart into a button and the field
 function makeSearchGoo(root) {
-    const dialog = root.querySelector('dialog[aria-label="Search"]');
+    const dialog = root.querySelector('dialog[aria-modal="true"]');
     const panel = dialog.lastElementChild, input = dialog.querySelector("input");
     const row = input.parentElement.parentElement, lens = row.querySelector("button"), filter = row.lastElementChild;
     const gap = 12;
@@ -248,7 +248,7 @@ function makeSearchGoo(root) {
 function themeSearch() {
     document.querySelectorAll("body > div").forEach(function (host) {
         const root = host.shadowRoot;
-        if (!root || !root.querySelector('dialog[aria-label="Search"]') || root.querySelector("style[data-site-look]")) return;
+        if (!root || !root.querySelector('dialog[aria-modal="true"]') || root.querySelector("style[data-site-look]")) return;
         const style = document.createElement("style");
         style.dataset.siteLook = "";
         style.textContent = searchLook;

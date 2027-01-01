@@ -24,7 +24,7 @@ My blog at **[blog.errornoslash.be](https://blog.errornoslash.be)**, where I wri
 blog/
 ├── zola.toml           # site config: taxonomies, feeds, search, menu, socials
 ├── content/
-│   ├── blog/           # the posts, one Markdown file each
+│   ├── blog/           # the posts, a Markdown file for each language
 │   ├── archive/        # every post by year
 │   └── projects/       # the projects page
 ├── templates/          # my copies of a few theme templates (Zola uses them instead)
@@ -50,6 +50,7 @@ Terminus is a **git submodule** and stays untouched. Everything that's mine sits
 | `static/js/helpers.js`, `cursor.js`, `themeReveal.js`, `copy.js` | the same files as on my [other sites](personal-website.md#shared-with-the-other-sites) |
 | `static/images/blog-cover.png` | the share image |
 | `templates/base.html` | the theme's base, plus the fonts, the preloader and the cursor |
+| `templates/partials/menu.html` | the menu, plus the button to the other language |
 | `templates/partials/footer.html` | the socials as square cells and the copyright bar |
 | `templates/page.html` | a cleaner "more posts": one card for the newer post, one for the older |
 
@@ -67,6 +68,7 @@ The look matches the [personal website](personal-website.md) and the [contact pa
 
 ## Features
 
+- :lucide-languages: **English and Dutch**: English is the default, the same page in Dutch is under `/nl/`.
 - :lucide-search: **Search** over every post, from an index Zola builds.
 - :lucide-tag: **Tags and categories**, each with its own page and its own feed.
 - :lucide-rss: **RSS/Atom feeds** for the whole blog.
@@ -88,6 +90,8 @@ tags = ["nix", "zola"]
 
 Post body here.
 ```
+
+The Dutch version is the same file with `.nl.md` at the end and the same slug: `my-post.md` and `my-post.nl.md`. A post without one is only in the English list. The words around the posts (*read more*, *older posts*) are in `zola.toml`, under `[translations]` and `[languages.nl.translations]`.
 
 ## Running it
 

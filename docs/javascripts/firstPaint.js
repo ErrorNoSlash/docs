@@ -5,6 +5,7 @@ if (location.protocol === "http:" && location.hostname !== "localhost" && locati
 
 try {
     const html = document.documentElement;
+    html.dataset.time = 1300; // these pages are small, so the preloader is quicker
     const navigation = performance.getEntriesByType("navigation")[0];
 
     if (navigation && navigation.type === "back_forward") html.classList.add("has-loaded");

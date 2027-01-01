@@ -33,7 +33,7 @@ def own_mermaid(folder):
     if not (folder / "assets/mermaid.min.js").is_file():
         sys.exit("assets/mermaid.min.js is missing")
     found = 0
-    for path in folder.glob("assets/javascripts/bundle*.js"):
+    for path in folder.rglob("bundle*.js"):
         code = path.read_text(encoding="utf-8")
         code, count = re.subn(r"https://unpkg\.com/mermaid@[^\"]+", "/assets/mermaid.min.js", code)
         found += count

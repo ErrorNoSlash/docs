@@ -11,3 +11,8 @@ content:
     # editor rewrote Zensical syntax (!!! boxes, ++keys++, links) and added
     # an empty front matter block that broke the build.
     format: code
+  - name: nl
+    label: Documentatie (Nederlands)
+    type: collection
+    path: nl
+    format: code

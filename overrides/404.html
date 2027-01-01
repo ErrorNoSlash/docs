@@ -1,11 +1,18 @@
 {% extends "main.html" %}
 
 {% block content %}
+  {% if config.theme.language == "nl" %}
+  <h1>404: Pagina niet gevonden</h1>
+  <pre><code>$ less ./deze-pagina
+error: dit bestand bestaat niet</code></pre>
+  <p>Deze pagina bestaat niet. Misschien een typfout in het adres, of ze is verhuisd. In het menu staat elke pagina.</p>
+  {% else %}
   <h1>404: Page not found</h1>
   <pre><code>$ less ./this-page
 error: no such file</code></pre>
   <p>This page does not exist. Maybe a typo in the address, or it moved. The menu still has every page.</p>
+  {% endif %}
   <p class="notice-actions">
-    <a class="md-button md-button--primary" href="{{ '.' | url }}">back home</a>
+    <a class="md-button md-button--primary" href="{{ '.' | url }}">{{ "naar home" if config.theme.language == "nl" else "back home" }}</a>
   </p>
 {% endblock %}

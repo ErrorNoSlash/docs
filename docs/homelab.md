@@ -30,6 +30,7 @@ nixos-config/
     └── features/
         └── system/
             ├── networking.nix    # firewall: what is open, and for which network
+            ├── quiet.nix         # a slow, cool processor at night, the heavy jobs at noon
             ├── security.nix      # SSH and other hardening
             ├── services.nix      # Tailscale and other system services
             └── ...
@@ -88,12 +89,12 @@ For the private ones, the DNS record points at the server's **home address** ins
 
 ## Services
 
-Every app sits on one shared Docker network, `Internal`, together with the proxy. Databases get a small network of their own that only their app can see (`docker_immich-db`, `docker_nextcloud-db`, …), so the proxy never reaches a database directly.
+Every app sits on one shared Docker network, `Internal`, together with the proxy. Databases get a small network of their own that only their app can see (`docker_immich-db`, `docker_nextcloud-db`, …), so the proxy never reaches a database directly. Two addresses are fixed: the proxy's, because apps trust exactly that one, and Authentik's, because the proxy looks it up only once.
 
 | Service | What for |
 | ------- | -------- |
 | **Nginx Proxy Manager** | reverse proxy and certificates |
-| **Authentik** | single sign-on for apps that support it, and the login in front of apps that don't |
+| **Authentik** | single sign-on for apps that support it, and the login in front of apps that don't; the login page, the dashboard and the admin pages look like my [portfolio](personal-website.md), with only custom CSS (`authentik.css` in its folder) |
 | **Anubis** | a proof-of-work check that keeps scrapers out |
 | **Glance** | the start page: services with their status, server stats, news |
 | **Beszel** | CPU, memory, disk and container stats over time |

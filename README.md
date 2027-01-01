@@ -46,7 +46,7 @@ pip install zensical
 zensical serve
 ```
 
-`zensical build --clean` writes the finished site to `site/`, which is what GitHub Actions publishes after three small steps: `assets/harden.py` closes the pages off, `assets/diagrams.py` draws the diagrams into the pages (so nobody loads the 1.6 MB library), and `assets/pack.py` makes the scripts and styles small.
+`zensical build --clean` writes the finished site to `site/`, which is what GitHub Actions publishes after four small steps: `assets/dutch.py` builds the Dutch pages (`nl/`) to `site/nl`, `assets/harden.py` closes the pages off, `assets/diagrams.py` draws the diagrams into the pages (so nobody loads the 1.6 MB library), and `assets/pack.py` makes the scripts and styles small.
 
 </details>
 
@@ -55,7 +55,7 @@ zensical serve
 
 <br>
 
-1. **Write it** as `docs/<project>.md`, in an editor or in [Pages CMS](https://pagescms.org) (it opens the docs as plain Markdown, `.pages.yml`). Start with a `# Title`, a short intro and a `!!! info "Repository"` box, like the other pages.
+1. **Write it** as `docs/<project>.md`, in an editor or in [Pages CMS](https://pagescms.org) (it opens the docs as plain Markdown, `.pages.yml`). Start with a `# Title`, a short intro and a `!!! info "Repository"` box, like the other pages. The Dutch one goes in `nl/` under the same name; without it the Dutch site shows the English page.
 2. **Put it in the menu**: add `{ "<project>.md" = "<project>.md" }` to `nav` in `zensical.toml`, under its folder (`websites`, `systems` or `servers`). The menu shows it as a file on the line.
 3. **Give it a card** on the welcome page (`docs/index.md`), and a card here: add it to `pages` in the `SITE` block at the top of [`assets/build.py`](assets/build.py) and run `python3 assets/build.py`.
 4. **Push.** GitHub Actions builds and deploys it in about a minute.
@@ -69,7 +69,7 @@ zensical serve
 
 | to change | edit |
 | --- | --- |
-| the pages | `docs/*.md` |
+| the pages | `docs/*.md` in English, `nl/*.md` in Dutch (the same file names) |
 | the menu and its order | `nav` in `zensical.toml` |
 | colours, fonts, lines, the outline and the grep box | `docs/stylesheets/extra.css` |
 | the menu outline (left) | `docs/javascripts/outline.js` |
@@ -97,7 +97,9 @@ zensical serve
 ├── overrides/
 │   ├── 404.html               # a missing address
 │   ├── main.html              # the covers, cursor and notices of my other sites
+│   ├── partials/alternate.html # the button to the other language
 │   └── partials/copyright.html # the name and year in the footer bar
+├── nl/                        # the same pages in Dutch
 ├── docs/
 │   ├── index.md               # the welcome page, a card per project
 │   ├── personal-website.md    # the portfolio
@@ -109,7 +111,7 @@ zensical serve
 │   ├── mail.md                # for visitors without a mail app
 │   ├── stylesheets/extra.css  # the look of my other sites on zensical's layout
 │   ├── javascripts/
-│   │   ├── firstPaint.js      # runs first: the saved theme and the preloader
+│   │   ├── firstPaint.js      # runs first: the saved theme, and how long the preloader takes
 │   │   ├── pageCover.js       # the cover over a page and how it moves (shared)
 │   │   ├── loading.js         # how a preloader counts (shared)
 │   │   ├── preloader.js       # the tiles (shared)

@@ -5,14 +5,14 @@ description: "How my small Minecraft network for Java and Bedrock works."
 
 # DS Network
 
-A small **Minecraft network** for me and my friends, running on the [homelab](homelab.md). **Java and Bedrock** players join on the same address, a **Velocity** proxy sends them to the world they pick, and a **whitelist** keeps strangers out: new players ask on [join.errornoslash.be](https://join.errornoslash.be), I get a push on my phone, and one tap lets them in.
+A small **Minecraft network** for me and my friends, running on the [homelab](homelab.md). **Java and Bedrock** players join on the same address, a **Velocity** proxy sends them to the world they pick, and a **whitelist** keeps strangers out: new players ask on [join.errornoslash.be](https://join.errornoslash.be/en/), I get a push on my phone, and one tap lets them in.
 
 !!! info "Repository"
     [github.com/ErrorNoSlash/mc-site](https://github.com/ErrorNoSlash/mc-site) · site on GitHub Pages · API in Node · Velocity plugin in Java
 
 New here? The [player cheatsheet](ds-players.md) explains the commands and mods; staff have the [admin cheatsheet](ds-admins.md).
 
-Both editions join on **`mc.errornoslash.be`**; the site at [join.errornoslash.be](https://join.errornoslash.be) shows the status of every world and has the form to ask to join.
+Both editions join on **`mc.errornoslash.be`**; the site at [join.errornoslash.be](https://join.errornoslash.be/en/) shows the status of every world and has the form to ask to join.
 
 | Edition | Port |
 | ------- | ---- |
@@ -48,7 +48,7 @@ mc-site/
 ├── api/               # the whitelist API (Node 26, no dependencies) + Dockerfile
 ├── velocity-plugin/   # the DS Whitelist plugin (Velocity 4, Java 25)
 ├── server/            # the Minecraft compose file, its fish scripts and config/
-├── assets/            # the README's animated SVGs and the script that builds them
+├── assets/            # the texts in both languages, and the README's animated SVGs
 └── .github/           # deploy, test and plugin workflows, Dependabot
 ```
 
@@ -92,11 +92,12 @@ Everything runs as one Docker stack on `thalamus`, pinned to exact versions:
 
 ## The site
 
-[join.errornoslash.be](https://join.errornoslash.be) is plain HTML, CSS and JavaScript on GitHub Pages, and looks like the game's title screen, with pixel fonts (**Minecraft**, **Monocraft** and **Pixelify Sans**).
+[join.errornoslash.be](https://join.errornoslash.be/en/) is plain HTML, CSS and JavaScript on GitHub Pages, and looks like the game's title screen, with pixel fonts (**Minecraft**, **Monocraft** and **Pixelify Sans**).
 
-- :lucide-activity: **Live status** of the proxy and every world: online, players, and who is on. A world I turned off on purpose shows as **OFF** with a reason, an archived world under *archived*.
+- :lucide-activity: **Live status** of the proxy and every world: online, players, and who is on. A world that sleeps has three z's and wakes up when someone joins, one I turned off on purpose shows as **OFF** with a reason, an archived world under *archived*.
 - :lucide-library: **The worlds stand on a bookshelf**, a book each: point at one and its cover turns open with who plays there, click it for the rest.
-- :lucide-box: **An autumn meadow of blocks** turns behind the page, drawn live with WebGL, with splash texts like the title screen. A slow device gets a less sharp picture, and a still one if that isn't enough.
+- :lucide-box: **An autumn meadow of blocks** turns behind the page, past a sun that stays in its place, drawn live with WebGL, with splash texts like the title screen. A slow device gets a less sharp picture, and a still one if that isn't enough.
+- :lucide-languages: **Dutch and English**: it opens in Dutch, a button in the menu goes to English. The texts sit in `assets/words.txt`, see [Two languages](personal-website.md#two-languages).
 - :lucide-pencil-line: **The request form**, and a lookup to see whether your request went through.
 - :lucide-app-window: **Popups grow out of the button** you press, and shrink back into it.
 - :lucide-smartphone: Works on every screen, from phones to 4K.

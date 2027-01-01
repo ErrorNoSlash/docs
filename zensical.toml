@@ -187,6 +187,12 @@ toggle.name = "Switch to dark mode"
 [project.extra]
 generator = false
 
+# the other language, the button next to the theme button (overrides/partials/alternate.html)
+[[project.extra.alternate]]
+name = "Nederlands"
+link = "/nl/"
+lang = "nl"
+
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
 link = "https://github.com/ErrorNoSlash"

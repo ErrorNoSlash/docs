@@ -38,8 +38,10 @@ jobs:
           pip install --require-hashes --only-binary :all: -r .github/requirements.txt
       # Pages CMS can add an empty front matter block (two --- lines) at the
       # top of a page, which Zensical rejects. Strip it before building.
-      - run: perl -0pi -e 's/\A---[ \t]*\r?\n---[ \t]*\r?\n//' docs/*.md
+      - run: perl -0pi -e 's/\A---[ \t]*\r?\n---[ \t]*\r?\n//' docs/*.md nl/*.md
       - run: zensical build --clean
+      # the Dutch pages (nl/), to site/nl
+      - run: python3 assets/dutch.py
       # every page only loads its own files and scripts
       - run: python3 assets/harden.py site
       # the diagrams are drawn here, so a visitor doesn't load the library; without them the site still works

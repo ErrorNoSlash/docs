@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 
+{% set is_dutch = config.theme.language == "nl" %}
+
 {#- the head: the share card, the fonts and whether the preloader already played -#}
 {% block extrahead %}
   {#- social share card (og:image) for docs.errornoslash.be -#}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.site_name }}">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="{{ 'nl_BE' if is_dutch else 'en_GB' }}">
   <meta property="og:title" content="{{ (page.meta.share if page and page.meta and page.meta.share else config.site_name) | escape }} - Dias Stas">
   <meta property="og:description" content="{{ (page.meta.description if page and page.meta and page.meta.description else config.site_description) | escape }}">
   {% if page and page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
@@ -40,8 +42,8 @@
 {% block content %}
   <noscript>
     <div class="admonition warning">
-      <p class="admonition-title">JavaScript is off</p>
-      <p>You can still read everything here. Only the search, the theme button and the animations need JavaScript.</p>
+      <p class="admonition-title">{{ 'JavaScript staat uit' if is_dutch else 'JavaScript is off' }}</p>
+      <p>{{ 'Je kan hier nog altijd alles lezen. Alleen het zoeken, de themaknop en de animaties hebben JavaScript nodig.' if is_dutch else 'You can still read everything here. Only the search, the theme button and the animations need JavaScript.' }}</p>
     </div>
   </noscript>
   {{ super() }}
@@ -57,8 +59,8 @@
       <div class="rotate-notice-icon" aria-hidden="true"><span></span></div>
       <div class="rotate-notice-text">
         <p class="rotate-notice-prompt">dias@docs:~$ rotate<span class="caret"></span></p>
-        <p class="rotate-notice-title">turn your phone upright</p>
-        <p class="rotate-notice-hint">[ this site is made for portrait ]</p>
+        <p class="rotate-notice-title">{{ 'draai je telefoon rechtop' if is_dutch else 'turn your phone upright' }}</p>
+        <p class="rotate-notice-hint">[ {{ 'deze site is gemaakt voor staand' if is_dutch else 'this site is made for portrait' }} ]</p>
       </div>
     </div>
   </div>

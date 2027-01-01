@@ -2,7 +2,7 @@
 const readStart = 90, readEnd = 30; // not the same, so it never flickers
 
 outlineList.classList.add("has-title");
-outlineList.insertAdjacentHTML("afterbegin", '<li class="outline-title" role="presentation"><span><span>~/docs</span><span aria-hidden="true"><b>0</b>% read</span></span></li>');
+outlineList.insertAdjacentHTML("afterbegin", `<li class="outline-title" role="presentation"><span><span>~/docs</span><span aria-hidden="true"><b>0</b>% ${document.documentElement.lang === "nl" ? "gelezen" : "read"}</span></span></li>`);
 const readTitle = outlineList.querySelector(".outline-title"), readNumber = readTitle.querySelector("b");
 let pageRoom = 0;
 let isReading = false;

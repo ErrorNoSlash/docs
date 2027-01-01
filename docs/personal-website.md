@@ -5,7 +5,7 @@ description: "How my portfolio is built in plain HTML, CSS and JavaScript, witho
 
 # Personal website
 
-My portfolio at **[hello.errornoslash.be](https://hello.errornoslash.be)**: who I am, what I build and how to reach me. It's **plain HTML, CSS and JavaScript** with **no build step** and no framework, in a **neobrutalist** style: square blocks, two fonts, black, white and grey.
+My portfolio at **[hello.errornoslash.be](https://hello.errornoslash.be/en/)**: who I am, what I build and how to reach me. It's **plain HTML, CSS and JavaScript** with **no build step** and no framework, in a **neobrutalist** style: square blocks, two fonts, black, white and grey.
 
 !!! info "Repository"
     [github.com/ErrorNoSlash/portfolio](https://github.com/ErrorNoSlash/portfolio) · vanilla HTML, CSS and JS · GitHub Pages
@@ -39,6 +39,7 @@ portfolio/
 ├── fonts/              # Archivo and Sometype Mono, served from the site itself
 ├── images/             # photos in a few widths, and the share images in cards/
 ├── styles/style.css    # fonts, colours, layout, movement
+├── assets/words.txt    # every text in Dutch and English
 └── scripts/            # one small file per feature
     ├── shared/         # on more than one page
     ├── home/           # only the home page
@@ -55,10 +56,11 @@ portfolio/
 
 ### :lucide-mouse-pointer-2: Moving around
 
+- **Dutch and English**: the site opens in Dutch, the `en` button goes to the same page in English.
 - **A nav that follows you**: the prompt types the command of the screen you're on and a row of bars shows how far you are. You can drag it too.
 - **On phones** the nav folds into just that bar while you scroll down, and opens when you scroll up. The menu grows out of its button.
 - **A page transition** of squares in about a second. The next page already starts loading when you point at a link.
-- **A preloader** of tiles, only once per browser.
+- **A preloader** of tiles, only once per browser. The pictures, the fonts and the other pages come in while it plays.
 - **Liquid pictures**: the mouse drags through the pixels and they flow back.
 - **The tab title** types and deletes small commands, like a shell prompt.
 
@@ -67,7 +69,7 @@ portfolio/
 | Where | Detail |
 | ----- | ------ |
 | landing | the letters get wider near the mouse, and a click throws the astronaut apart |
-| projecten | the bar near the mouse opens, a second click goes to its page |
+| projecten | the bar near the mouse opens from a tall picture to a wide one, a second click goes to its page |
 | over | the story lights up word by word while you scroll |
 | contact | the mail window builds a `$ mail -s "…"` command as you type |
 | footer | my signature writes itself |
@@ -115,7 +117,11 @@ No build step while working. Serve the folder (needed for the 404 page and the l
 python3 -m http.server 8000
 ```
 
-Every push goes to GitHub Pages; the deploy only makes the scripts and styles smaller (`assets/pack.py`). The custom domain is a `CNAME` record, `hello` → `errornoslash.github.io`, plus the `CNAME` file in the repo.
+Every push goes to GitHub Pages; the deploy only adds the English pages (`assets/languages.py`) and makes the scripts and styles smaller (`assets/pack.py`). The custom domain is a `CNAME` record, `hello` → `errornoslash.github.io`, plus the `CNAME` file in the repo.
+
+## Two languages
+
+The pages in the repo are Dutch. `assets/words.txt` holds every text with its English version on the line below it, and the deploy uses it to write the English pages to `/en/`. A text without a translation stays Dutch and gives a warning in the workflow, so a push never fails on it. [Contact](contact.md) and the [DS Network](ds-network.md) site work the same way, there the pages in the repo are the English ones.
 
 ## Customizing
 
@@ -124,6 +130,7 @@ Every push goes to GitHub Pages; the deploy only makes the scripts and styles sm
 | a project | its `.work-row` in `#projecten`, its page in `pages/projects/`, its row in `pages/projects/index.html` |
 | the landing intro | the `.hero-foot` block in `#home` |
 | the story and skills | the `.about` block in `#over` |
+| a text | the page (Dutch), and the same line with its translation in `assets/words.txt` |
 | the tab title | `tabCommands` at the top of `scripts/home/tabTitle.js` |
 | the astronaut | the constants at the top of `scripts/home/heroParticles.js` |
 | the page transition | `coverTime` and `uncoverTime` in `scripts/shared/pageTransition.js` |

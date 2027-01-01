@@ -1,0 +1,3 @@
+{#- the button to the same page in the other language -#}
+{% set other = config.extra.alternate[0] %}
+<a class="md-header__button lang-toggle" href="{{ other.link }}{{ page.url if page and page.url }}" hreflang="{{ other.lang }}" lang="{{ other.lang }}" title="{{ other.name }}" aria-label="{{ other.lang }}, {{ other.name }}">{{ other.lang }}</a>
