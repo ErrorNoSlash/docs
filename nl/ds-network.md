@@ -96,7 +96,7 @@ Alles draait als één Docker-stack op `thalamus`, vastgezet op exacte versies:
 
 - :lucide-activity: **Live status** van de proxy en elke wereld: online, spelers, en wie erop zit. Een wereld die slaapt heeft drie z'tjes en wordt wakker als iemand binnenkomt, een wereld die ik zelf uitzette staat op **UIT** met een reden, en een gearchiveerde wereld staat bij het archief.
 - :lucide-library: **De werelden staan in een boekenkast**, elk een boek: wijs er een aan en de kaft draait open met wie er speelt, klik erop voor de rest.
-- :lucide-box: **Een herfstweide uit blokken** draait achter de pagina, voorbij een zon die op haar plaats blijft, live getekend met WebGL, met splash-teksten zoals op het titelscherm. Een traag toestel krijgt een minder scherp beeld, en een stilstaand als dat niet genoeg is.
+- :lucide-box: **Een herfstweide uit blokken** draait achter de pagina, voorbij een zon die op haar plaats blijft, live getekend met WebGL, met splash-teksten zoals op het titelscherm. Een traag toestel krijgt een minder scherp beeld, en een stilstaand als dat niet genoeg is. De grond bedekt de pagina tot de weide er staat.
 - :lucide-languages: **Nederlands en Engels**: de site opent in het Nederlands, een knop in het menu gaat naar het Engels. De teksten staan in `assets/words.txt`, zie [Twee talen](personal-website.md#two-languages).
 - :lucide-pencil-line: **Het aanvraagformulier**, en een plek om te zien of je aanvraag gelukt is.
 - :lucide-app-window: **Popups groeien uit de knop** waarop je drukt, en krimpen er weer in.

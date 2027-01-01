@@ -5,6 +5,7 @@ const pixelSize = 16;
 const looseEdge = 0.2; // how much of the screen the loose squares are
 const flipSteps = 24;
 const logoDetail = 16; // pixels per square of the logo
+const pageDrawn = Promise.resolve(); // nothing here needs time to draw
 
 let pageFlip = null;
 
