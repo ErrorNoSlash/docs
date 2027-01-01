@@ -1,6 +1,13 @@
 /* the look of the other sites on top of zensical */
 
-/* FONTS (served from this site, the same files as the other sites) */
+/* FONTS (served from this site): Atkinson to read, Archivo for the titles and Sometype Mono for code */
+@font-face {
+    font-family: "Atkinson";
+    src: url("../assets/fonts/atkinson.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
 @font-face {
     font-family: "Archivo";
     src: url("../assets/fonts/archivo.woff2") format("woff2");
@@ -9,9 +16,9 @@
     font-display: swap;
 }
 
-/* its rare signs, only fetched when a page has one */
+/* its rare signs, a family of its own: two files in one make every text slower */
 @font-face {
-    font-family: "Archivo";
+    font-family: "Archivo More";
     src: url("../assets/fonts/archivo-more.woff2") format("woff2");
     font-weight: 400 900;
     font-stretch: 62% 125%;
@@ -36,9 +43,9 @@
 /* the same names as on the other sites, and the fonts for the theme */
 :root {
     --z-rotate: 1120;
-    --md-text-font: "Archivo";
+    --md-text-font: "Atkinson";
     --md-code-font: "Sometype Mono";
-    --font-display: "Archivo", "Arial Black", Arial, sans-serif;
+    --font-display: "Archivo", "Archivo More", "Arial Black", Arial, sans-serif;
     --font-mono: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace;
     --line-width: 0.0625rem;
     /* the round ends of the few pills */
@@ -47,7 +54,6 @@
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --fill-ease: cubic-bezier(0.65, 0, 0.35, 1);
     /* the covers are drawn before zensical knows the theme */
-    --font-text: var(--font-display);
     --background: #040507;
     --foreground: #ececec;
     --scheme: dark;
@@ -439,23 +445,39 @@ html:not([data-theme="light"]) .theme-mark {
     }
 }
 
-/* READING: bigger text, normal letter spacing and air between the parts */
+/* READING: bigger text, short lines and air between the parts */
 .md-content__inner.md-typeset {
-    font-size: 0.8rem;
-    line-height: 1.75;
+    --reading-width: 41em; /* about 75 letters, longer lines make you lose your place */
+    font-size: 0.85rem;
+    line-height: 1.7;
     letter-spacing: 0;
+
+    & > :is(p, ul, ol, dl) {
+        max-width: var(--reading-width);
+    }
 
     & :is(p, li, td, th, dd, code) {
         letter-spacing: 0;
     }
 
     & :is(table:not([class]), .admonition, details) {
-        font-size: 0.72rem;
-        line-height: 1.65;
+        font-size: 0.775rem;
+        line-height: 1.6;
     }
 
     & :is(ul, ol) li {
         margin-bottom: 0.4em;
+    }
+
+    /* on a phone a table slides sideways instead of cutting its words in half */
+    @media screen and (max-width: 44.984375em) {
+        & td code {
+            white-space: nowrap;
+        }
+
+        & td:last-child:not(:first-child) {
+            min-width: 14em;
+        }
     }
 
     & h2 {
@@ -507,7 +529,7 @@ html:not([data-theme="light"]) .theme-mark {
     }
 }
 
-/* bold text: semibold archivo, so it stands out without shouting */
+/* bold text: semibold, so it stands out without shouting */
 .md-typeset strong {
     font-weight: 600;
 }
@@ -1576,7 +1598,7 @@ body .md-typeset .md-button {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    font: 900 min(38svh, 23vw)/0.8 var(--font-text);
+    font: 900 min(38svh, 23vw)/0.8 var(--font-display);
     font-stretch: 125%;
     letter-spacing: -0.05em;
     font-feature-settings: "tnum";

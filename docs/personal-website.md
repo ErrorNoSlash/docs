@@ -94,7 +94,7 @@ My sites look like one family because they share code. These files are the same 
 | `helpers.js` | the frame loop, easing, on screen or not | all five |
 | `copy.js` | copy buttons | all five |
 | `themeReveal.js` | the circle of new colours | portfolio, contact, blog, docs |
-| `cursor.js` | the dot that follows the mouse | portfolio, contact, blog |
+| `cursor.js` | the dot that follows the mouse | portfolio, contact (blog and docs have a smaller one) |
 | `pageTransition.js`, `card.js` | the squares between pages, small cards | portfolio, contact, DS Network |
 | `popup.js`, `popupMorph.js` | menus that grow out of their button | portfolio, DS Network |
 | `ledTicker.js`, `pixelDistortion.js`, `signature.js` | led text, liquid pictures, the signature | portfolio, contact |

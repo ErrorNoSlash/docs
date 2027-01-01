@@ -95,6 +95,7 @@ zensical serve
 ├── .pages.yml                 # Pages CMS: the docs as plain Markdown
 ├── .github/workflows/docs.yml # build and deploy on every push to main
 ├── overrides/
+│   ├── 404.html               # a missing address
 │   ├── main.html              # the covers, cursor and notices of my other sites
 │   └── partials/copyright.html # the name and year in the footer bar
 ├── docs/
@@ -104,15 +105,18 @@ zensical serve
 │   ├── blog.md                # the blog
 │   ├── slashyos.md            # SlashyOS
 │   ├── homelab.md             # the home server
-│   ├── ds-network.md          # the Minecraft network
+│   ├── ds-network.md          # the Minecraft network, ds-players.md and ds-admins.md explain it to them
+│   ├── mail.md                # for visitors without a mail app
 │   ├── stylesheets/extra.css  # the look of my other sites on zensical's layout
 │   ├── javascripts/
+│   │   ├── firstPaint.js      # runs first: the saved theme and the preloader
 │   │   ├── pageCover.js       # the cover over a page and how it moves (shared)
 │   │   ├── loading.js         # how a preloader counts (shared)
 │   │   ├── preloader.js       # the tiles (shared)
-│   │   ├── cursor.js          # the blog's cursor
+│   │   ├── cursor.js          # the small cursor (shared with the blog)
 │   │   ├── theme.js           # the theme button, its icon turns from a sun into a moon
-│   │   ├── helpers.js, themeReveal.js, copy.js  # the same files as on my other sites
+│   │   ├── helpers.js, lenis.min.js, smoothScroll.js, themeReveal.js, copy.js, mailHint.js  # as on my other sites
+│   │   ├── textRoll.js, hoverFill.js, goo.js  # the hover effects and the drops
 │   │   ├── outline.js         # the menu as a file tree with an arrow (left)
 │   │   ├── readPercent.js     # its title says how much you have read
 │   │   ├── menuMorph.js       # a menu that grows out of its button (shared with the blog)

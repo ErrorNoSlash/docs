@@ -113,7 +113,7 @@ The whitelist lives **at the proxy**, not on each world, so one list covers the 
 - Built in GitHub Actions with a **signed build-provenance attestation**, so a jar can be checked before it goes on the server:
 
     ```fish
-    gh attestation verify ds-whitelist-1.7.1.jar -R ErrorNoSlash/mc-site
+    gh attestation verify ds-whitelist-VERSION.jar -R ErrorNoSlash/mc-site
     ```
 
 ## The admin page

@@ -29,7 +29,10 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 def draw(chrome, address):
     """The drawings on a page, in their order."""
     flags = ["--headless", "--no-sandbox", "--disable-gpu", "--window-size=1200,1000", "--virtual-time-budget=20000"]
-    printed = subprocess.run([chrome, *flags, "--dump-dom", address], capture_output=True, text=True, timeout=120)
+    try:
+        printed = subprocess.run([chrome, *flags, "--dump-dom", address], capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        return []
     return DRAWING.findall(printed.stdout)
 
 

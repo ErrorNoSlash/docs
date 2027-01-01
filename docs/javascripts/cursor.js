@@ -25,7 +25,7 @@ document.addEventListener("mouseout", function (e) {
     cursor.classList.add("is-away");
 });
 
-// the search opens above everything, so the cursor has to go up there too
+// a menu or the search opens above everything, so the cursor has to go up there too
 function liftCursor() {
     if (cursor.matches(":popover-open")) cursor.hidePopover();
     cursor.showPopover();
@@ -34,6 +34,7 @@ function liftCursor() {
 if (cursor.showPopover) {
     cursor.popover = "manual";
     liftCursor();
+    document.addEventListener("toggle", function (e) { if (e.target !== cursor && e.newState === "open") liftCursor(); }, true);
     document.addEventListener("click", function (e) { if (e.target.closest(".md-search, [for='__search']")) requestAnimationFrame(liftCursor); }, true);
     document.addEventListener("keydown", function (e) { if (e.ctrlKey || e.metaKey || e.key.length === 1) requestAnimationFrame(liftCursor); }, true);
 }
