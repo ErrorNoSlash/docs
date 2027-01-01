@@ -97,7 +97,9 @@ My sites look like one family because they share code. These files are the same 
 | `copy.js` | copy buttons | all five |
 | `themeReveal.js` | the circle of new colours | portfolio, contact, blog, docs |
 | `cursor.js` | the dot that follows the mouse | portfolio, contact (blog and docs have a smaller one) |
-| `pageTransition.js`, `card.js` | the squares between pages, small cards | portfolio, contact, DS Network |
+| `pageTransition.js` | opens the next page under a cover | all five |
+| `pageFlip.js` | that cover: squares with the ds logo (DS Network has its own, `blockFlip.js`) | portfolio, contact, blog, docs |
+| `card.js` | small cards | portfolio, contact, DS Network |
 | `popup.js`, `popupMorph.js` | menus that grow out of their button | portfolio, DS Network |
 | `ledTicker.js`, `pixelDistortion.js`, `signature.js` | led text, liquid pictures, the signature | portfolio, contact |
 
@@ -133,7 +135,7 @@ The pages in the repo are Dutch. `assets/words.txt` holds every text with its En
 | a text | the page (Dutch), and the same line with its translation in `assets/words.txt` |
 | the tab title | `tabCommands` at the top of `scripts/home/tabTitle.js` |
 | the astronaut | the constants at the top of `scripts/home/heroParticles.js` |
-| the page transition | `coverTime` and `uncoverTime` in `scripts/shared/pageTransition.js` |
+| the page transition | `coverTime` and `uncoverTime` in `scripts/shared/pageFlip.js` |
 | colours and lines | the CSS variables at the top of `styles/style.css` |
 
 ## Credits

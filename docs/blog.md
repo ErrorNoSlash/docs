@@ -64,7 +64,7 @@ Terminus is a **git submodule** and stays untouched. Everything that's mine sits
 | `errorno-dark` (default) | `#040507` | `#ececec` |
 | `errorno-light` | `#e4e4e4` | `#1a1a1a` |
 
-The look matches the [personal website](personal-website.md) and the [contact page](contact.md): Sometype Mono for text and code, Archivo for titles, square boxes with few lines, only a few round things (the theme button, *read more* and the footer bar), the same preloader on a first visit, and the same round cursor on desktop.
+The look matches the [personal website](personal-website.md) and the [contact page](contact.md): Sometype Mono for text and code, Archivo for titles, square boxes with few lines, only a few round things (the theme button, *read more* and the footer bar), the same preloader on a first visit, the same squares between pages and the same round cursor on desktop.
 
 ## Features
 

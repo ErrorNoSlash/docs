@@ -113,6 +113,8 @@ zensical serve
 │   ├── javascripts/
 │   │   ├── firstPaint.js      # runs first: the saved theme, and how long the preloader takes
 │   │   ├── pageCover.js       # the cover over a page and how it moves (shared)
+│   │   ├── pageFlip.js        # the squares between two pages (shared)
+│   │   ├── pageTransition.js  # opens the next page under them (shared)
 │   │   ├── loading.js         # how a preloader counts (shared)
 │   │   ├── preloader.js       # the tiles (shared)
 │   │   ├── cursor.js          # the small cursor (shared with the blog)

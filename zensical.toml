@@ -47,6 +47,8 @@ extra_javascript = [
   "javascripts/lenis.min.js",
   "javascripts/smoothScroll.js",
   "javascripts/pageCover.js",
+  "javascripts/pageFlip.js",
+  "javascripts/pageTransition.js",
   "javascripts/loading.js",
   "javascripts/preloader.js",
   "javascripts/cursor.js",

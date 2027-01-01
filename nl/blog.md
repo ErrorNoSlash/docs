@@ -64,7 +64,7 @@ Terminus is een **git-submodule** en blijft zoals het is. Alles wat van mij is, 
 | `errorno-dark` (standaard) | `#040507` | `#ececec` |
 | `errorno-light` | `#e4e4e4` | `#1a1a1a` |
 
-De stijl past bij de [persoonlijke website](personal-website.md) en de [contactpagina](contact.md): Sometype Mono voor tekst en code, Archivo voor titels, vierkante kaders met weinig lijnen, maar een paar ronde dingen (de themaknop, *lees meer* en de footerbalk), dezelfde preloader bij een eerste bezoek en dezelfde ronde cursor op desktop.
+De stijl past bij de [persoonlijke website](personal-website.md) en de [contactpagina](contact.md): Sometype Mono voor tekst en code, Archivo voor titels, vierkante kaders met weinig lijnen, maar een paar ronde dingen (de themaknop, *lees meer* en de footerbalk), dezelfde preloader bij een eerste bezoek, dezelfde vierkantjes tussen pagina's en dezelfde ronde cursor op desktop.
 
 ## Wat het kan
 

@@ -40,7 +40,7 @@ function makeGrowing(button, panel) {
         frame.style.height = bottom - top + "px";
         frame.style.borderRadius = round + "px";
         // the content waits until there is room for it
-        frame.style.setProperty("--cover", clamp(3 - amount * 3.4) * 100 + "%");
+        frame.style.setProperty("--filled", clamp(3 - amount * 3.4) * 100 + "%");
     }
 
     function move(shown, goal, done) {

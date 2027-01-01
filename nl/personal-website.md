@@ -97,7 +97,9 @@ Mijn sites lijken familie omdat ze code delen. Deze bestanden zijn hetzelfde op 
 | `copy.js` | kopieerknoppen | alle vijf |
 | `themeReveal.js` | de cirkel met nieuwe kleuren | portfolio, contact, blog, docs |
 | `cursor.js` | de stip die de muis volgt | portfolio, contact (blog en docs hebben een kleinere) |
-| `pageTransition.js`, `card.js` | de vierkantjes tussen pagina's, kleine kaarten | portfolio, contact, DS Network |
+| `pageTransition.js` | opent de volgende pagina onder een bedekking | alle vijf |
+| `pageFlip.js` | die bedekking: vierkantjes met het ds-logo (DS Network heeft een eigen, `blockFlip.js`) | portfolio, contact, blog, docs |
+| `card.js` | kleine kaarten | portfolio, contact, DS Network |
 | `popup.js`, `popupMorph.js` | menu's die uit hun knop groeien | portfolio, DS Network |
 | `ledTicker.js`, `pixelDistortion.js`, `signature.js` | ledtekst, vloeibare foto's, de handtekening | portfolio, contact |
 
@@ -133,7 +135,7 @@ De pagina's in de repo zijn Nederlands. In `assets/words.txt` staat elke tekst m
 | een tekst | de pagina (Nederlands), en dezelfde regel met zijn vertaling in `assets/words.txt` |
 | de titel van het tabblad | `tabCommands` bovenaan `scripts/home/tabTitle.js` |
 | de astronaut | de constanten bovenaan `scripts/home/heroParticles.js` |
-| de overgang tussen pagina's | `coverTime` en `uncoverTime` in `scripts/shared/pageTransition.js` |
+| de overgang tussen pagina's | `coverTime` en `uncoverTime` in `scripts/shared/pageFlip.js` |
 | kleuren en lijnen | de CSS-variabelen bovenaan `styles/style.css` |
 
 ## Met dank aan
