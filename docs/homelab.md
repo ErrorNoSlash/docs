@@ -94,7 +94,7 @@ Every app sits on one shared Docker network, `Internal`, together with the proxy
 | Service | What for |
 | ------- | -------- |
 | **Nginx Proxy Manager** | reverse proxy and certificates |
-| **Authentik** | single sign-on for apps that support it, and the login in front of apps that don't; the login page, the dashboard and the admin pages look like my [portfolio](personal-website.md), with only custom CSS (`authentik.css` in its folder) |
+| **Authentik** | single sign-on for apps that support it, and the login in front of apps that don't; the login page, the dashboard and the admin pages look like my [portfolio](personal-website.md), with custom CSS and a small script for the planet (`custom.css` and `Templates/base/noscript.html` in its folder) |
 | **Anubis** | a proof-of-work check that keeps scrapers out |
 | **Glance** | the start page: services with their status, server stats, news |
 | **Beszel** | CPU, memory, disk and container stats over time |

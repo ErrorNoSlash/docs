@@ -94,7 +94,7 @@ Elke app zit op één gedeeld Docker-netwerk, `Internal`, samen met de proxy. Da
 | Service | Waarvoor |
 | ------- | -------- |
 | **Nginx Proxy Manager** | reverse proxy en certificaten |
-| **Authentik** | één login voor apps die dat kunnen, en de login voor apps die het niet kunnen; de loginpagina, het dashboard en de beheerpagina's zien eruit als mijn [portfolio](personal-website.md), met alleen eigen CSS (`authentik.css` in zijn map) |
+| **Authentik** | één login voor apps die dat kunnen, en de login voor apps die het niet kunnen; de loginpagina, het dashboard en de beheerpagina's zien eruit als mijn [portfolio](personal-website.md), met eigen CSS en een klein script voor de planeet (`custom.css` en `Templates/base/noscript.html` in zijn map) |
 | **Anubis** | een rekenproef die scrapers buiten houdt |
 | **Glance** | de startpagina: services met hun status, serverstatistieken, nieuws |
 | **Beszel** | processor, geheugen, schijf en containers door de tijd |

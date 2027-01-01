@@ -96,7 +96,7 @@ Everything runs as one Docker stack on `thalamus`, pinned to exact versions:
 
 - :lucide-activity: **Live status** of the proxy and every world: online, players, and who is on. A world that sleeps has three z's and wakes up when someone joins, one I turned off on purpose shows as **OFF** with a reason, an archived world under *archived*.
 - :lucide-library: **The worlds stand on a bookshelf**, a book each: point at one and its cover turns open with who plays there, click it for the rest.
-- :lucide-box: **An autumn meadow of blocks** turns behind the page, past a sun that stays in its place, drawn live with WebGL, with splash texts like the title screen. A slow device gets a less sharp picture, and a still one if that isn't enough. The ground covers the page until the meadow is there.
+- :lucide-box: **An autumn meadow of blocks** turns behind the page, past a sun that stays in its place, drawn live with WebGL, with splash texts like the title screen. A slow device gets a less sharp picture, and a still one if that isn't enough. The ground covers the page until the meadow is there, and on the way to the map and the admin. The leaves are bushy like in [Better Leaves](https://modrinth.com/resourcepack/better-leaves), and the bark of trees close by has real ridges.
 - :lucide-languages: **Dutch and English**: it opens in Dutch, a button in the menu goes to English. The texts sit in `assets/words.txt`, see [Two languages](personal-website.md#two-languages).
 - :lucide-pencil-line: **The request form**, and a lookup to see whether your request went through.
 - :lucide-app-window: **Popups grow out of the button** you press, and shrink back into it.
