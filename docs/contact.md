@@ -42,6 +42,8 @@ Contact/
 ├── images/             # the portrait in two widths, icons, the share image
 ├── styles/style.css    # fonts, colours, layout, movement
 └── scripts/            # one small file per feature
+    ├── shared/         # on more than one page
+    └── home/           # only the link page
 ```
 
 ## Features
@@ -60,13 +62,13 @@ Most of this is shared with the portfolio, see [Shared with the other sites](per
 
 ## Running it
 
-No build step. Open `index.html`, or serve the folder and visit `http://localhost:8000`:
+No build step while working. Open `index.html`, or serve the folder and visit `http://localhost:8000`:
 
 ```fish
 python3 -m http.server 8000
 ```
 
-Every push is live on GitHub Pages; the custom domain is a `CNAME` record, `contact` → `errornoslash.github.io`.
+Every push goes to GitHub Pages; the deploy only makes the scripts and styles smaller (`assets/pack.py`). The custom domain is a `CNAME` record, `contact` → `errornoslash.github.io`.
 
 ## Customizing
 
@@ -74,6 +76,6 @@ Every push is live on GitHub Pages; the custom domain is a `CNAME` record, `cont
 | --------- | ---- |
 | the links | the `.link-row` links in `index.html`, `noscript.html` and `404.html` |
 | the mail address | the links above, and `mail.html` |
-| the tab title | `tabCommands` at the top of `scripts/tabTitle.js` |
+| the tab title | `tabCommands` at the top of `scripts/home/tabTitle.js` |
 | the profile picture | `images/pfp-480.webp` and `images/pfp-1020.webp` |
 | colours and lines | the CSS variables at the top of `styles/style.css` |

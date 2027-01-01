@@ -40,6 +40,9 @@ portfolio/
 ├── images/             # photos in a few widths, and the share images in cards/
 ├── styles/style.css    # fonts, colours, layout, movement
 └── scripts/            # one small file per feature
+    ├── shared/         # on more than one page
+    ├── home/           # only the home page
+    └── projects/       # the project pages
 ```
 
 ## Features
@@ -106,13 +109,13 @@ My sites look like one family because they share code. These files are the same 
 
 ## Running it
 
-No build step. Serve the folder (needed for the 404 page and the live preview on the personal-website page) and open `http://localhost:8000`:
+No build step while working. Serve the folder (needed for the 404 page and the live preview on the personal-website page) and open `http://localhost:8000`:
 
 ```fish
 python3 -m http.server 8000
 ```
 
-Every push is live on GitHub Pages. The custom domain is a `CNAME` record, `hello` → `errornoslash.github.io`, plus the `CNAME` file in the repo.
+Every push goes to GitHub Pages; the deploy only makes the scripts and styles smaller (`assets/pack.py`). The custom domain is a `CNAME` record, `hello` → `errornoslash.github.io`, plus the `CNAME` file in the repo.
 
 ## Customizing
 
@@ -121,9 +124,9 @@ Every push is live on GitHub Pages. The custom domain is a `CNAME` record, `hell
 | a project | its `.work-row` in `#projecten`, its page in `pages/projects/`, its row in `pages/projects/index.html` |
 | the landing intro | the `.hero-foot` block in `#home` |
 | the story and skills | the `.about` block in `#over` |
-| the tab title | `tabCommands` at the top of `scripts/tabTitle.js` |
-| the astronaut | the constants at the top of `scripts/heroParticles.js` |
-| the page transition | `coverTime` and `uncoverTime` in `scripts/pageTransition.js` |
+| the tab title | `tabCommands` at the top of `scripts/home/tabTitle.js` |
+| the astronaut | the constants at the top of `scripts/home/heroParticles.js` |
+| the page transition | `coverTime` and `uncoverTime` in `scripts/shared/pageTransition.js` |
 | colours and lines | the CSS variables at the top of `styles/style.css` |
 
 ## Credits

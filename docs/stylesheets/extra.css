@@ -9,6 +9,16 @@
     font-display: swap;
 }
 
+/* its rare signs, only fetched when a page has one */
+@font-face {
+    font-family: "Archivo";
+    src: url("../assets/fonts/archivo-more.woff2") format("woff2");
+    font-weight: 400 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+    unicode-range: U+00A1-00A8, U+00AA-00AC, U+00AE-00B5, U+00B8-00C8, U+00CA-00DF, U+00E1-00E6, U+00EC-00EE, U+00F0-00F5, U+00F7-00FB, U+00FD-00FF, U+201A, U+201E;
+}
+
 @font-face {
     font-family: "Sometype Mono";
     src: url("../assets/fonts/sometype-mono-400.woff2") format("woff2");
@@ -1213,7 +1223,7 @@ body .md-top:hover:not(:focus-visible) {
     /* the year: small and faded */
     & small {
         font: 400 0.6875em / 1 var(--font-mono);
-        opacity: 0.55;
+        opacity: 0.6;
     }
 }
 
@@ -1559,6 +1569,8 @@ body .md-typeset .md-button {
     position: fixed;
     inset: 0;
     z-index: 1111;
+    display: grid;
+    place-items: center;
     color: #fff;
     mix-blend-mode: difference;
     opacity: 0;
@@ -1578,13 +1590,11 @@ body .md-typeset .md-button {
         transition: none;
     }
 
-    /* one for every step, they flip (loading.js) */
+    /* one for every step, only as big as its text (loading.js) */
     & > div {
-        position: absolute;
-        inset: 0;
+        grid-area: 1 / 1;
         display: flex;
         align-items: center;
-        justify-content: center;
         opacity: 0;
     }
 

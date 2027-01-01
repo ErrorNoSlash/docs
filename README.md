@@ -46,7 +46,7 @@ pip install zensical
 zensical serve
 ```
 
-`zensical build --clean` writes the finished site to `site/`, which is what GitHub Actions publishes.
+`zensical build --clean` writes the finished site to `site/`, which is what GitHub Actions publishes after three small steps: `assets/harden.py` closes the pages off, `assets/diagrams.py` draws the diagrams into the pages (so nobody loads the 1.6 MB library), and `assets/pack.py` makes the scripts and styles small.
 
 </details>
 
@@ -120,7 +120,7 @@ zensical serve
 │   │   ├── search.js          # the search panel in the site's look
 │   │   └── docs.js            # the footer year and the file name in "on this page"
 │   └── assets/                # logo, favicon, share card, fonts
-└── assets/                    # this README's SVGs, build.py, and its fonts in src/
+└── assets/                    # this README's SVGs and build.py (fonts in src/), and the steps of the deploy
 ```
 
 </details>

@@ -102,4 +102,4 @@ zola serve                  # live reload at http://127.0.0.1:1111
 
 ## Deploy
 
-Every push to `main` runs the **Blog** workflow: check out the repo with its submodule, install the pinned Zola release, `zola build`, and publish `public/` to GitHub Pages.
+Every push to `main` runs the **Blog** workflow: check out the repo with its submodule, install the pinned Zola release, `zola build`, turn the scripts and styles of every page into one small file each (`assets/pack.py`), and publish `public/` to GitHub Pages.
