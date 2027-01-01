@@ -59,7 +59,7 @@ Everything runs as one Docker stack on `thalamus`, pinned to exact versions:
 | Container | Image / software | Job |
 | --------- | ---------------- | --- |
 | **Velocity** | `itzg/mc-proxy`, Velocity on Java 25 | the front door: every player connects here |
-| **MC-survival**, **MC-anarchy**, **MC-survival-old** | Fabric 1.21.11 | the worlds |
+| **MC-survival**, **MC-anarchy**, **MC-survival-old** | Fabric 26.3 | the worlds |
 | **MC-limbo** | NanoLimbo, 256 MB | the tiny lobby every player lands in first |
 | **MC-luckperms-db** | MariaDB 13.1 | the ranks, shared by every world |
 | **Whitelist-API** | Node 26 | requests, the whitelist, the status and the admin page |
