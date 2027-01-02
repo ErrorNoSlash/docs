@@ -100,6 +100,7 @@ My sites look like one family because they share code. These files are the same 
 | `pageTransition.js` | opens the next page under a cover | all five |
 | `pageFlip.js` | that cover: squares with the ds logo (DS Network has its own, `blockFlip.js`) | portfolio, contact, blog, docs |
 | `card.js` | small cards | portfolio, contact, DS Network |
+| `growing.js` | a box that grows out of its button and shrinks back | portfolio, contact, blog, docs |
 | `popup.js`, `popupMorph.js` | menus that grow out of their button | portfolio, DS Network |
 | `ledTicker.js`, `pixelDistortion.js`, `signature.js` | led text, liquid pictures, the signature | portfolio, contact |
 

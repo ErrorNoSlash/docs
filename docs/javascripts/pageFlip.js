@@ -23,7 +23,7 @@ function makePicture(className, width, height) {
 }
 
 // a pixel for every square, with loose ones along the side that moves over the page
-function makeSheet(columns, rows, edge, isLeavingPage) {
+function makeSheet(columns, rows, edge, square, isLeavingPage) {
     const sheet = makePicture("flip-sheet", columns, rows + edge), context = sheet.getContext("2d");
     context.fillStyle = coverColor("--cover");
     for (let row = 0; row < rows + edge; row++) {
@@ -32,7 +32,7 @@ function makeSheet(columns, rows, edge, isLeavingPage) {
             if (depth >= edge || Math.random() < (depth + 1) / (edge + 1)) context.fillRect(column, row, 1, 1);
         }
     }
-    sheet.style.height = (rows + edge) / rows * 100 + "%";
+    sheet.style.height = (rows + edge) * square + "px";
     return sheet;
 }
 
@@ -51,12 +51,16 @@ function makeLogo(columns, rows) {
 
 // one sheet slides up over the page or away from it, the logo in it stays in its place
 function flipPage(isLeavingPage, time) {
-    const columns = Math.ceil(window.innerWidth / pixelSize), rows = Math.ceil(window.innerHeight / pixelSize);
-    const edge = Math.ceil(rows * looseEdge), square = window.innerHeight / rows;
-    const sheet = makeSheet(columns, rows, edge, isLeavingPage), logo = makeBox("", "", makeLogo(columns, rows)), solid = makeBox("flip-solid", "", logo);
+    const logo = makeBox("flip-place"), solid = makeBox("flip-solid", "", logo);
     dropFlip();
-    pageFlip = makeBox("page-flip", "", sheet, solid);
+    pageFlip = makeBox("page-flip", "", solid);
     document.body.append(pageFlip);
+    // the logo and the cover have the same squares, the cover has more of them on a phone
+    const columns = Math.ceil(window.innerWidth / pixelSize), logoRows = Math.ceil(logo.offsetHeight / pixelSize), square = logo.offsetHeight / logoRows;
+    const rows = Math.ceil(pageFlip.offsetHeight / square), edge = Math.ceil(rows * looseEdge), sheet = makeSheet(columns, rows, edge, square, isLeavingPage);
+    logo.append(makeLogo(columns, logoRows));
+    solid.style.height = rows * square + "px";
+    pageFlip.prepend(sheet);
 
     // whole squares at a time, fast at once so a press never feels late
     function slide(element, start, side) {

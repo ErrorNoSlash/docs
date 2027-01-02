@@ -956,6 +956,16 @@ body .md-nav--primary .md-nav__item .md-nav__link--active .md-ellipsis {
         opacity: 1;
     }
 
+    /* open: the tab key starts in it, that needs no ring */
+    body :is(.md-sidebar--primary, .md-sidebar__inner):focus {
+        outline: none;
+    }
+
+    /* closed: the tab key passes it by */
+    body .md-sidebar--secondary [type="checkbox"]:not(:checked) ~ .md-sidebar__inner:not(.is-growing) {
+        visibility: hidden;
+    }
+
     /* the button itself: a ring in the text colour */
     body .md-sidebar--secondary .md-sidebar-button {
         border: var(--line-width) solid var(--foreground);
@@ -1147,6 +1157,15 @@ body .md-typeset .grid.cards > ul > li:has(a:is(:hover, :focus-visible)) {
             text-decoration-thickness: var(--line-width);
             text-underline-offset: 0.2em;
         }
+    }
+}
+
+/* room for a finger around the small links, nothing moves */
+@media (pointer: coarse) {
+    .md-footer__link,
+    .md-path__link {
+        padding-block: 0.4rem;
+        margin-block: -0.4rem;
     }
 }
 
@@ -1630,10 +1649,17 @@ body .md-typeset .md-button {
 }
 
 /* PRELOADER: tiles that fill in and shrink away (preloader.js) */
-.cover {
+.cover,
+.page-flip {
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto;
     z-index: 1110;
+    /* as high as without the address bar of a phone, or the bottom comes loose when that moves */
+    height: 100vh;
+    height: 100lvh;
+}
+
+.cover {
     visibility: hidden;
 }
 
@@ -1645,18 +1671,16 @@ body .md-typeset .md-button {
 }
 
 .is-arriving .cover {
-    background: var(--logo, none) 0 0 / 100% 100% no-repeat var(--cover);
+    background: var(--logo, none) 0 0 / 100% 100svh no-repeat var(--cover);
 }
 
 /* the squares, one sheet that slides (pageFlip.js) */
 .page-flip {
-    position: fixed;
-    inset: 0;
-    z-index: 1110;
     overflow: hidden;
 
-    & > *,
-    & .flip-solid > div {
+    & .flip-solid,
+    & .flip-sheet,
+    & .flip-place {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -1665,6 +1689,11 @@ body .md-typeset .md-button {
 
     & .flip-solid {
         overflow: hidden;
+    }
+
+    /* the logo in the middle of what is always in sight */
+    & .flip-place {
+        height: 100svh;
     }
 
     & canvas {

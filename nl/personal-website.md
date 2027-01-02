@@ -100,6 +100,7 @@ Mijn sites lijken familie omdat ze code delen. Deze bestanden zijn hetzelfde op 
 | `pageTransition.js` | opent de volgende pagina onder een bedekking | alle vijf |
 | `pageFlip.js` | die bedekking: vierkantjes met het ds-logo (DS Network heeft een eigen, `blockFlip.js`) | portfolio, contact, blog, docs |
 | `card.js` | kleine kaarten | portfolio, contact, DS Network |
+| `growing.js` | een vak dat uit zijn knop groeit en er weer in krimpt | portfolio, contact, blog, docs |
 | `popup.js`, `popupMorph.js` | menu's die uit hun knop groeien | portfolio, DS Network |
 | `ledTicker.js`, `pixelDistortion.js`, `signature.js` | ledtekst, vloeibare foto's, de handtekening | portfolio, contact |
 

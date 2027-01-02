@@ -84,6 +84,10 @@ def main():
                 print(f"::warning::the Dutch search still says {old}")
             code = code.replace(old, new)
         path.write_text(code, encoding="utf-8")
+    # the theme names the link behind every heading itself
+    for path in pathlib.Path("site/nl").rglob("*.html"):
+        page = path.read_text(encoding="utf-8")
+        path.write_text(page.replace('title="Permanent link"', 'title="Link naar dit stuk"'), encoding="utf-8")
     one_sitemap(pathlib.Path("site"))
 
 

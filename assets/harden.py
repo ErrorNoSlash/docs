@@ -2,7 +2,8 @@
 
 Every page gets a policy: only files of this site load, and only the inline scripts that Zensical wrote
 itself run (by fingerprint, so an added one doesn't).
-It also marks the tables and the notes in code, so extra.css can put them under each other on phones."""
+It also marks the tables and the notes in code, so extra.css can put them under each other on phones,
+and helps people who use the keyboard or a screen reader past what the theme leaves empty."""
 
 import base64
 import hashlib
@@ -49,13 +50,24 @@ def for_phones(page):
     return NOTE.sub(r'\1<span class="note-room">\2</span><span class="note">\3</span>', page)
 
 
+def for_readers(page):
+    """The tab key skips the empty links on lines of code, and a box in a list says what it means."""
+    words = ("te doen", "klaar") if '<html lang="nl"' in page else ("to do", "done")
+    page = page.replace('<a id="__codelineno', '<a tabindex="-1" aria-hidden="true" id="__codelineno')
+    return re.sub(
+        r'<input type="checkbox"(?= disabled)([^>]*)>',
+        lambda box: f'<input type="checkbox" aria-label="{words["checked" in box[1]]}"{box[1]}>',
+        page,
+    )
+
+
 def main(folder):
     pages = sorted(pathlib.Path(folder).rglob("*.html"))
     if not pages:
         sys.exit(f"no pages in {folder}")
     for path in pages:
         page = path.read_text(encoding="utf-8")
-        page = for_phones(re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", page))
+        page = for_readers(for_phones(re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', "", page)))
         head = re.search(r"<head[^>]*>", page)
         if not head:
             sys.exit(f"no <head> in {path}")

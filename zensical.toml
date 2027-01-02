@@ -55,6 +55,7 @@ extra_javascript = [
   "javascripts/themeReveal.js",
   "javascripts/theme.js",
   "javascripts/goo.js",
+  "javascripts/growing.js",
   "javascripts/menuMorph.js",
   "javascripts/search.js",
   "javascripts/docs.js",
@@ -206,6 +207,7 @@ link = "https://gitlab.com/ErrorN0Slash"
 
 [[project.extra.social]]
 icon = "material/email"
+name = "Mail"
 link = "mailto:dias.stas@pm.me"
 
 # markdown extensions are set here
