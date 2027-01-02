@@ -58,6 +58,7 @@ extra_javascript = [
   "javascripts/menuMorph.js",
   "javascripts/search.js",
   "javascripts/docs.js",
+  "javascripts/diagrams.js",
   "javascripts/outline.js",
   "javascripts/readPercent.js",
   "javascripts/dotTabs.js",
@@ -235,7 +236,7 @@ pygments_lang_class = true
 [project.markdown_extensions.pymdownx.smartsymbols]
 [project.markdown_extensions.pymdownx.superfences]
 custom_fences = [
-  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
+  { name = "mermaid", class = "diagram", format = "pymdownx.superfences.fence_code_format" }
 ]
 [project.markdown_extensions.pymdownx.tabbed]
 alternate_style = true

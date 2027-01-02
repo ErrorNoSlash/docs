@@ -165,4 +165,4 @@ Fonts: [Outfit](https://github.com/Outfitio/Outfit-Fonts) and [Space Mono](https
 
 ## Security
 
-Every page only loads files of this site and only runs its own scripts: after the build, `assets/harden.py` writes that policy into each page and points the diagrams to the copy of mermaid in `docs/assets`. `zensical serve` works without it. The build installs exact versions with their fingerprints (`.github/requirements.txt`); a new Zensical comes in through a Dependabot pull request.
+Every page only loads files of this site and only runs its own scripts: after the build, `assets/harden.py` writes that policy into each page and marks the tables and the notes in code, for phones. The diagrams are drawn by then too (`assets/diagrams.py`), with the copy of mermaid in `docs/assets`; without that step the browser draws them when you come near one. `zensical serve` works without it. The build installs exact versions with their fingerprints (`.github/requirements.txt`); a new Zensical comes in through a Dependabot pull request.
